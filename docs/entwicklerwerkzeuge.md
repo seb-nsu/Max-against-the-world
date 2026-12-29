@@ -6,7 +6,7 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 
 | Werkzeug | Wofür | Cloud | Windows-PC | Stand |
 | --- | --- | --- | --- | --- |
-| gdtoolkit 4.5.0 (`gdlint`, `gdformat`) | GDScript-Stil prüfen | `bash tools/einrichten.sh` | `tools\einrichten.ps1` | eingebaut, nur Bericht |
+| gdtoolkit 4.8.0 (`gdlint`, `gdformat`) | GDScript-Stil prüfen | `bash tools/einrichten.sh` | `tools\einrichten.ps1` | eingebaut, nur Bericht |
 | GdUnit4 6.2.3 (Addon) | Einheitstests unter `game/tests/einheit/` | ja, kopflos | ja, im Editor (Reiter „GdUnit“) oder Kommandozeile | eingebaut, ein Beispieltest |
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
 | aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |

@@ -3409,7 +3409,6 @@ func _pixel_an_den_tisch() -> void:
 ## Schalter W3_KAFFEE wechselt den Hintergrund auf „Kaffee am Boden“ (Layout hintergrund_nach); das
 ## alte Bild blendet darüber aus, statt hart zu springen.
 func _kaffee_kippt() -> void:
-	var raum := R.current
 	_hintergrund_blende("W3_KAFFEE")
 
 

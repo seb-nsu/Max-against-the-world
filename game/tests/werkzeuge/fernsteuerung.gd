@@ -35,11 +35,11 @@ var ordner := ""
 var lauf := "lauf"
 var frisch := false
 var tempo := 1.0
-var textmodus := "klick"          # klick | lesen | nie
+var textmodus := "klick"  # klick | lesen | nie
 var maus := Vector2(320, 250)
 var _ereignisse: PackedStringArray = []
 var _raum := ""
-var _t := 0.0                      # Spielzeit in Sekunden seit Start der Fernsteuerung
+var _t := 0.0  # Spielzeit in Sekunden seit Start der Fernsteuerung
 var _film := ""
 var _film_fps := 10.0
 var _film_naechstes := 0.0
@@ -49,16 +49,16 @@ var _fortschritt_t := 0.0
 var _pos_merk := {}
 var _ende := false
 var _leiste: Control
-var _zeile_t := -1.0               # Beginn der gerade gezeigten Textzeile
+var _zeile_t := -1.0  # Beginn der gerade gezeigten Textzeile
 var _zeile_text := ""
 var _verbunden := {}
 var _marke := 0.0
 var _zuletzt_gesagt := ""
 var _zeiger_an := false
-var _stapel := ""                  # Befehlsdatei für den Stapelbetrieb (datei=…)
+var _stapel := ""  # Befehlsdatei für den Stapelbetrieb (datei=…)
 var _proben := false
 var _fehler: PackedStringArray = []
-var _abbilder := {}                # Kontrollpunkt -> Abbild des Zustands
+var _abbilder := {}  # Kontrollpunkt -> Abbild des Zustands
 var _zeilen_nr := 0
 
 
@@ -85,16 +85,44 @@ func _n(name: String) -> Node:
 	return root.get_node_or_null(name)
 
 
-func _S() -> Node: return _n("Spiel")
-func _Z() -> Node: return _n("Zustand")
-func _E() -> Node: return _n("E")
-func _R() -> Node: return _n("R")
-func _C() -> Node: return _n("C")
-func _I() -> Node: return _n("I")
-func _D() -> Node: return _n("D")
-func _G() -> Node: return _n("G")
-func _B() -> Node: return _n("Bauplan")
-func _H() -> Node: return _n("Hinweise")
+func _S() -> Node:
+	return _n("Spiel")
+
+
+func _Z() -> Node:
+	return _n("Zustand")
+
+
+func _E() -> Node:
+	return _n("E")
+
+
+func _R() -> Node:
+	return _n("R")
+
+
+func _C() -> Node:
+	return _n("C")
+
+
+func _I() -> Node:
+	return _n("I")
+
+
+func _D() -> Node:
+	return _n("D")
+
+
+func _G() -> Node:
+	return _n("G")
+
+
+func _B() -> Node:
+	return _n("Bauplan")
+
+
+func _H() -> Node:
+	return _n("Hinweise")
 
 
 func _raum_knoten() -> Node:
@@ -127,6 +155,8 @@ func _spiel_warten(sek: float) -> void:
 func _ereignis(text: String) -> void:
 	_ereignisse.append("[%7.1f] %s" % [_t, text])
 	_fortschritt_t = _t
+
+
 #endregion
 
 
@@ -223,22 +253,61 @@ func _fenster_weg() -> void:
 
 func _verbinden() -> void:
 	var S := _S()
-	S.zeile_gesagt.connect(func(k: String):
-		_zuletzt_gesagt = k
-		var teile := k.split("_")
-		var wer := teile[2] if teile.size() > 3 else "?"
-		_ereignis("SAGT %s | %s: %s" % [k, wer, tr(k)]))
+	S.zeile_gesagt.connect(
+		func(k: String):
+			_zuletzt_gesagt = k
+			var teile := k.split("_")
+			var wer := teile[2] if teile.size() > 3 else "?"
+			_ereignis("SAGT %s | %s: %s" % [k, wer, tr(k)])
+	)
 	S.ersatz_gesagt.connect(func(k: String, z: String): _ereignis("ERSATZZEILE (%s) %s" % [k, z]))
-	S.figur_gewechselt.connect(func(neu): _ereignis("FIGUR jetzt %s" % (neu.script_name if is_instance_valid(neu) else "?")))
+	S.figur_gewechselt.connect(
+		func(neu):
+			_ereignis("FIGUR jetzt %s" % (neu.script_name if is_instance_valid(neu) else "?"))
+	)
 	_Z().geaendert.connect(func(n: String): _ereignis("ZUSTAND %s%s" % [n, _zustand_wert(n)]))
-	_I().item_added.connect(func(item, wer): _ereignis("INVENTAR + %s (%s)" % [_gegenstand_id(item), wer.script_name if is_instance_valid(wer) else "?"]))
-	_I().item_removed.connect(func(item, wer): _ereignis("INVENTAR - %s (%s)" % [_gegenstand_id(item), wer.script_name if is_instance_valid(wer) else "?"]))
-	_D().dialog_started.connect(func(d): _ereignis("GESPRÄCH beginnt: %s" % (d.script_name if is_instance_valid(d) else "?")))
-	_D().dialog_finished.connect(func(d): _ereignis("GESPRÄCH endet: %s" % (d.script_name if is_instance_valid(d) else "?")))
+	_I().item_added.connect(
+		func(item, wer):
+			_ereignis(
+				(
+					"INVENTAR + %s (%s)"
+					% [_gegenstand_id(item), wer.script_name if is_instance_valid(wer) else "?"]
+				)
+			)
+	)
+	_I().item_removed.connect(
+		func(item, wer):
+			_ereignis(
+				(
+					"INVENTAR - %s (%s)"
+					% [_gegenstand_id(item), wer.script_name if is_instance_valid(wer) else "?"]
+				)
+			)
+	)
+	_D().dialog_started.connect(
+		func(d):
+			_ereignis("GESPRÄCH beginnt: %s" % (d.script_name if is_instance_valid(d) else "?"))
+	)
+	_D().dialog_finished.connect(
+		func(d): _ereignis("GESPRÄCH endet: %s" % (d.script_name if is_instance_valid(d) else "?"))
+	)
 	var H := _H()
 	if H and H.has_signal("hinweis_gegeben"):
-		H.hinweis_gegeben.connect(func(schritt, stufe, neu, wartezeile, quelle):
-			_ereignis("HINWEIS Schritt %s, Stufe %s%s%s (%s)" % [schritt, stufe, "" if neu else ", Wiederholung", ", Wartezeile" if wartezeile else "", quelle]))
+		H.hinweis_gegeben.connect(
+			func(schritt, stufe, neu, wartezeile, quelle):
+				_ereignis(
+					(
+						"HINWEIS Schritt %s, Stufe %s%s%s (%s)"
+						% [
+							schritt,
+							stufe,
+							"" if neu else ", Wiederholung",
+							", Wartezeile" if wartezeile else "",
+							quelle
+						]
+					)
+				)
+		)
 	_G().system_text_shown.connect(func(m): _ereignis("SYSTEMTEXT %s" % tr(str(m))))
 	var sp := _n("Spielstand")
 	if sp:
@@ -260,6 +329,8 @@ func _gegenstand_id(item) -> String:
 		return "?"
 	var g: Dictionary = _B().gegenstand(item.script_name)
 	return str(g.get("id", item.script_name))
+
+
 #endregion
 
 
@@ -267,7 +338,9 @@ func _gegenstand_id(item) -> String:
 func _protokoll(text: String) -> void:
 	print(text)
 	var pfad := ordner + "verlauf.txt"
-	var v := FileAccess.open(pfad, FileAccess.READ_WRITE if FileAccess.file_exists(pfad) else FileAccess.WRITE)
+	var v := FileAccess.open(
+		pfad, FileAccess.READ_WRITE if FileAccess.file_exists(pfad) else FileAccess.WRITE
+	)
 	if v:
 		v.seek_end()
 		v.store_string(text + "\n")
@@ -275,7 +348,11 @@ func _protokoll(text: String) -> void:
 
 
 func _befehle_lesen(datei: String) -> Array:
-	var pfad := datei if datei.begins_with("res://") or datei.begins_with("/") or datei.contains(":") else "res://tests/klickwege/" + datei
+	var pfad := (
+		datei
+		if datei.begins_with("res://") or datei.begins_with("/") or datei.contains(":")
+		else "res://tests/klickwege/" + datei
+	)
 	var text := FileAccess.get_file_as_string(pfad)
 	if text.is_empty():
 		return []
@@ -317,7 +394,12 @@ func _stapel_lauf(datei: String) -> int:
 	if befehle.is_empty():
 		_protokoll("FEHLER Klickweg %s fehlt oder ist leer" % datei)
 		return 1
-	_protokoll("== Klickweg %s, %d Befehle, Tempo %s%s" % [datei, befehle.size(), tempo, ", mit Ladeproben" if _proben else ""])
+	_protokoll(
+		(
+			"== Klickweg %s, %d Befehle, Tempo %s%s"
+			% [datei, befehle.size(), tempo, ", mit Ladeproben" if _proben else ""]
+		)
+	)
 	var strecken := _strecken(befehle)
 	var voriger := ""
 	for i in strecken.size():
@@ -360,7 +442,12 @@ func _strecke_spielen(strecke: Array) -> bool:
 
 func _antwort_fehler(antwort: String) -> String:
 	for z in antwort.split("\n"):
-		if z.begins_with("FEHLER") or z.begins_with("STEHT") or z.begins_with("ZEITÜBERSCHREITUNG") or z.begins_with("NICHT ERFÜLLT"):
+		if (
+			z.begins_with("FEHLER")
+			or z.begins_with("STEHT")
+			or z.begins_with("ZEITÜBERSCHREITUNG")
+			or z.begins_with("NICHT ERFÜLLT")
+		):
 			return z
 	return ""
 
@@ -368,7 +455,9 @@ func _antwort_fehler(antwort: String) -> String:
 ## Lädt den vorigen Kontrollpunkt in laufender Sitzung, vergleicht ihn mit seinem Abbild und spielt
 ## die Strecke bis zum aktuellen Kontrollpunkt noch einmal. Danach muss das Abbild wieder stimmen.
 func _ladeprobe(vorher: String, jetzt: String, strecke: Array) -> bool:
-	_protokoll("-- Ladeprobe: %s in laufender Sitzung laden, Weg bis %s wiederholen" % [vorher, jetzt])
+	_protokoll(
+		"-- Ladeprobe: %s in laufender Sitzung laden, Weg bis %s wiederholen" % [vorher, jetzt]
+	)
 	var soll_jetzt: Dictionary = _abbilder[jetzt]
 	var antwort: String = await _stand(["stand", "holen", vorher])
 	_protokoll(antwort)
@@ -378,16 +467,25 @@ func _ladeprobe(vorher: String, jetzt: String, strecke: Array) -> bool:
 		return false
 	var unterschiede := _abbild_vergleichen(_abbilder[vorher], _abbild())
 	if not unterschiede.is_empty():
-		_fehler.append("Ladeprobe %s: Stand nach dem Laden weicht ab: %s" % [vorher, "; ".join(unterschiede)])
+		_fehler.append(
+			"Ladeprobe %s: Stand nach dem Laden weicht ab: %s" % [vorher, "; ".join(unterschiede)]
+		)
 		return false
 	if not await _strecke_spielen(strecke):
-		_fehler[_fehler.size() - 1] = "Ladeprobe %s → %s: %s" % [vorher, jetzt, _fehler[_fehler.size() - 1]]
+		_fehler[_fehler.size() - 1] = (
+			"Ladeprobe %s → %s: %s" % [vorher, jetzt, _fehler[_fehler.size() - 1]]
+		)
 		return false
 	# Im zweiten Durchgang stehen Max und Pixel je nach Folge-Lauf etwas anders (Max geht zu Pixel,
 	# der an anderer Stelle hinterhergelaufen ist); verglichen werden dort nur die übrigen Figuren.
 	unterschiede = _abbild_vergleichen(soll_jetzt, _abbilder[jetzt], true)
 	if not unterschiede.is_empty():
-		_fehler.append("Ladeprobe %s → %s: zweiter Durchgang endet anders: %s" % [vorher, jetzt, "; ".join(unterschiede)])
+		_fehler.append(
+			(
+				"Ladeprobe %s → %s: zweiter Durchgang endet anders: %s"
+				% [vorher, jetzt, "; ".join(unterschiede)]
+			)
+		)
 		return false
 	_protokoll("-- Ladeprobe %s → %s bestanden" % [vorher, jetzt])
 	return true
@@ -423,7 +521,14 @@ func _abbild() -> Dictionary:
 			if c.visible:
 				figuren[str(c.script_name)] = c.global_position
 	sichtbar.sort()
-	return {"raum": _raum_id(), "schalter": an, "werte": werte, "inventar": inv, "sichtbar": sichtbar, "figuren": figuren}
+	return {
+		"raum": _raum_id(),
+		"schalter": an,
+		"werte": werte,
+		"inventar": inv,
+		"sichtbar": sichtbar,
+		"figuren": figuren
+	}
 
 
 const FIGUR_TOLERANZ := 24.0
@@ -440,7 +545,9 @@ func _laeuft(c: Node) -> bool:
 	return tw is Tween and is_instance_valid(tw) and tw.is_running()
 
 
-func _abbild_vergleichen(soll: Dictionary, ist: Dictionary, ohne_spielfiguren := false) -> PackedStringArray:
+func _abbild_vergleichen(
+	soll: Dictionary, ist: Dictionary, ohne_spielfiguren := false
+) -> PackedStringArray:
 	var aus: PackedStringArray = []
 	if soll.raum != ist.raum:
 		aus.append("Raum %s statt %s" % [ist.raum, soll.raum])
@@ -459,16 +566,23 @@ func _abbild_vergleichen(soll: Dictionary, ist: Dictionary, ohne_spielfiguren :=
 			aus.append("Figur %s fehlt" % n)
 		elif (ohne_spielfiguren and n in ["Max", "Pixel"]) or n in KULISSE:
 			continue
-		elif (ist.figuren[n] as Vector2).distance_to(soll.figuren[n]) > FIGUR_TOLERANZ and n in BEGLEITER:
+		elif (
+			(ist.figuren[n] as Vector2).distance_to(soll.figuren[n]) > FIGUR_TOLERANZ
+			and n in BEGLEITER
+		):
 			# Begleiter stellen sich beim Betreten (auch durch Laden) zu Max; standen sie beim Speichern
 			# noch woanders (Zeldina direkt nach R9), springen sie. Bekannt (offene-punkte.md), kein Abbruch.
-			_protokoll("HINWEIS Begleiter %s bei %s statt %s" % [n, ist.figuren[n], soll.figuren[n]])
+			_protokoll(
+				"HINWEIS Begleiter %s bei %s statt %s" % [n, ist.figuren[n], soll.figuren[n]]
+			)
 		elif (ist.figuren[n] as Vector2).distance_to(soll.figuren[n]) > FIGUR_TOLERANZ:
 			aus.append("Figur %s bei %s statt %s" % [n, ist.figuren[n], soll.figuren[n]])
 	for n in ist.figuren:
 		if not soll.figuren.has(n):
 			aus.append("Figur %s zusätzlich" % n)
 	return aus
+
+
 #endregion
 
 
@@ -501,13 +615,22 @@ func _befehlsdatei(datei: String) -> void:
 		if _ende:
 			break
 	var alles := "\n".join(aus) + "\n"
-	var v := FileAccess.open(ordner + "verlauf.txt", FileAccess.READ_WRITE if FileAccess.file_exists(ordner + "verlauf.txt") else FileAccess.WRITE)
+	var v := FileAccess.open(
+		ordner + "verlauf.txt",
+		(
+			FileAccess.READ_WRITE
+			if FileAccess.file_exists(ordner + "verlauf.txt")
+			else FileAccess.WRITE
+		)
+	)
 	if v:
 		v.seek_end()
 		v.store_string(alles)
 		v.close()
 	_datei_schreiben(ordner + "antwort_%s.tmp" % kennung, alles)
-	DirAccess.rename_absolute(ordner + "antwort_%s.tmp" % kennung, ordner + "antwort_%s.txt" % kennung)
+	DirAccess.rename_absolute(
+		ordner + "antwort_%s.tmp" % kennung, ordner + "antwort_%s.txt" % kennung
+	)
 
 
 func _datei_schreiben(pfad: String, inhalt: String) -> void:
@@ -515,6 +638,8 @@ func _datei_schreiben(pfad: String, inhalt: String) -> void:
 	if f:
 		f.store_string(inhalt)
 		f.close()
+
+
 #endregion
 
 
@@ -539,13 +664,18 @@ func _befehl(zeile: String) -> String:
 			if z.has("fehler"):
 				return "FEHLER " + z.fehler
 			await _bewege(z.punkt)
-			return "%sZEIGER (%d,%d) über: %s" % [z.get("info", ""), maus.x, maus.y, _unter_zeiger()]
+			return (
+				"%sZEIGER (%d,%d) über: %s" % [z.get("info", ""), maus.x, maus.y, _unter_zeiger()]
+			)
 		"klick", "rklick", "dklick":
 			var z: Dictionary = await _ziel(rest, true)
 			if z.has("fehler"):
 				return "FEHLER " + z.fehler
 			await _bewege(z.punkt)
-			kopf = "%s%s (%d,%d) auf: %s\n" % [z.get("info", ""), b.to_upper(), maus.x, maus.y, _unter_zeiger()]
+			kopf = (
+				"%s%s (%d,%d) auf: %s\n"
+				% [z.get("info", ""), b.to_upper(), maus.x, maus.y, _unter_zeiger()]
+			)
 			await _klick(MOUSE_BUTTON_RIGHT if b == "rklick" else MOUSE_BUTTON_LEFT, b == "dklick")
 			await _ruhe()
 		"drueck", "los":
@@ -559,14 +689,30 @@ func _befehl(zeile: String) -> String:
 			await process_frame
 		"rad":
 			# rad x y hoch|runter [n]
-			var z: Dictionary = await _ziel("%s %s" % [teile[1], teile[2]] if teile.size() > 2 else "", false)
+			var z: Dictionary = await _ziel(
+				"%s %s" % [teile[1], teile[2]] if teile.size() > 2 else "", false
+			)
 			if z.has("fehler"):
 				return "FEHLER " + z.fehler
 			await _bewege(z.punkt)
 			var n := int(teile[4]) if teile.size() > 4 else 1
 			for i in n:
-				_maustaste(MOUSE_BUTTON_WHEEL_UP if teile.size() > 3 and teile[3] == "hoch" else MOUSE_BUTTON_WHEEL_DOWN, true)
-				_maustaste(MOUSE_BUTTON_WHEEL_UP if teile.size() > 3 and teile[3] == "hoch" else MOUSE_BUTTON_WHEEL_DOWN, false)
+				_maustaste(
+					(
+						MOUSE_BUTTON_WHEEL_UP
+						if teile.size() > 3 and teile[3] == "hoch"
+						else MOUSE_BUTTON_WHEEL_DOWN
+					),
+					true
+				)
+				_maustaste(
+					(
+						MOUSE_BUTTON_WHEEL_UP
+						if teile.size() > 3 and teile[3] == "hoch"
+						else MOUSE_BUTTON_WHEEL_DOWN
+					),
+					false
+				)
 				await process_frame
 		"inv":
 			return await _inventar_liste()
@@ -589,14 +735,25 @@ func _befehl(zeile: String) -> String:
 			var hud = _S().hud
 			var k: Control = hud._pixel if rest.to_lower().begins_with("p") else hud._max
 			await _bewege(k.get_global_rect().get_center())
-			kopf = "KLICK Porträt %s (%d,%d)%s\n" % [rest, maus.x, maus.y, " (ausgegraut)" if k.disabled else ""]
+			kopf = (
+				"KLICK Porträt %s (%d,%d)%s\n"
+				% [rest, maus.x, maus.y, " (ausgegraut)" if k.disabled else ""]
+			)
 			await _klick(MOUSE_BUTTON_LEFT)
 			await _ruhe()
 		"pfote":
 			var hud = _S().hud
 			var k: Control = hud._pfote
 			await _bewege(k.get_global_rect().get_center())
-			kopf = "KLICK Pfote (%d,%d)%s%s\n" % [maus.x, maus.y, " (ausgegraut)" if k.disabled else "", " (leuchtet)" if _H().leuchtet() else ""]
+			kopf = (
+				"KLICK Pfote (%d,%d)%s%s\n"
+				% [
+					maus.x,
+					maus.y,
+					" (ausgegraut)" if k.disabled else "",
+					" (leuchtet)" if _H().leuchtet() else ""
+				]
+			)
 			await _klick(MOUSE_BUTTON_LEFT)
 			await _ruhe()
 		"taste":
@@ -650,7 +807,9 @@ func _befehl(zeile: String) -> String:
 			_marke = _t
 			return "Marke gesetzt bei Spielzeit %.1f s" % _t
 		"zeit":
-			return "Spielzeit seit Marke: %.1f s (gesamt %.1f s, Tempo %s)" % [_t - _marke, _t, tempo]
+			return (
+				"Spielzeit seit Marke: %.1f s (gesamt %.1f s, Tempo %s)" % [_t - _marke, _t, tempo]
+			)
 		"foto":
 			return await _foto(teile)
 		"film":
@@ -690,7 +849,10 @@ func _lage_zeile(dauer := -1.0) -> String:
 	var p := _spieler()
 	var wer := "-"
 	if p and p.is_inside_tree():
-		wer = "%s (%d,%d) Skala %.2f" % [p.script_name, p.global_position.x, p.global_position.y, absf(p.scale.y)]
+		wer = (
+			"%s (%d,%d) Skala %.2f"
+			% [p.script_name, p.global_position.x, p.global_position.y, absf(p.scale.y)]
+		)
 	var hand := "-"
 	var I := _I()
 	if I and is_instance_valid(I.active):
@@ -699,7 +861,18 @@ func _lage_zeile(dauer := -1.0) -> String:
 	var lage := _lage()
 	if lage == "menue":
 		extra = " | %d Optionen (Befehl optionen)" % _optionen().size()
-	return "LAGE %s | Raum %s | %s | Kamera x=%d | Hand: %s%s%s" % [lage, _raum_id() if not _raum_id().is_empty() else "-", wer, _kamera_x(), hand, extra, (" | Dauer %.1f s" % dauer) if dauer >= 0.0 else ""]
+	return (
+		"LAGE %s | Raum %s | %s | Kamera x=%d | Hand: %s%s%s"
+		% [
+			lage,
+			_raum_id() if not _raum_id().is_empty() else "-",
+			wer,
+			_kamera_x(),
+			hand,
+			extra,
+			(" | Dauer %.1f s" % dauer) if dauer >= 0.0 else ""
+		]
+	)
 
 
 func _kamera_x() -> int:
@@ -767,7 +940,9 @@ func _maustaste(knopf: MouseButton, gedrueckt: bool, doppelt := false) -> void:
 	k.position = w
 	k.global_position = w
 	if gedrueckt:
-		k.button_mask = MOUSE_BUTTON_MASK_LEFT if knopf == MOUSE_BUTTON_LEFT else MOUSE_BUTTON_MASK_RIGHT
+		k.button_mask = (
+			MOUSE_BUTTON_MASK_LEFT if knopf == MOUSE_BUTTON_LEFT else MOUSE_BUTTON_MASK_RIGHT
+		)
 	root.push_input(k)
 
 
@@ -792,7 +967,10 @@ func _leiste_finden() -> Control:
 	var kandidaten := root.find_children("*", "Control", true, false)
 	for k in kandidaten:
 		var s: Script = k.get_script()
-		if s and s.resource_path.ends_with("simple_click_bar_custom.gd") or (s and s.resource_path.ends_with("simple_click_bar.gd")):
+		if (
+			s and s.resource_path.ends_with("simple_click_bar_custom.gd")
+			or (s and s.resource_path.ends_with("simple_click_bar.gd"))
+		):
 			_leiste = k
 			return _leiste
 	return null
@@ -890,6 +1068,8 @@ func _control_name(c: Control) -> String:
 	if c.get_class() == "TextureRect" and "script_name" in c:
 		return "Gegenstand %s" % str(c.script_name)
 	return "%s (%s)" % [c.name, c.get_class()]
+
+
 #endregion
 
 
@@ -946,7 +1126,11 @@ func _objekt_suchen(kennung: String) -> Array:
 	var genau := []
 	var aehnlich := []
 	for c in _klickbare():
-		var ids := [_objekt_kennung(c).to_lower(), str(c.script_name).to_lower(), str(c.script_name).to_snake_case()]
+		var ids := [
+			_objekt_kennung(c).to_lower(),
+			str(c.script_name).to_lower(),
+			str(c.script_name).to_snake_case()
+		]
 		if k in ids:
 			genau.append(c)
 		elif tr(str(c.description)).to_lower() == k:
@@ -977,7 +1161,10 @@ func _rechteck(poly: PackedVector2Array) -> Rect2:
 func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 	var treffer := _objekt_suchen(kennung)
 	if treffer.is_empty():
-		return {"fehler": "kein Objekt „%s“ im Raum %s (Befehl objekte zeigt alle)" % [kennung, _raum_id()]}
+		return {
+			"fehler":
+			"kein Objekt „%s“ im Raum %s (Befehl objekte zeigt alle)" % [kennung, _raum_id()]
+		}
 	var o = treffer[0]
 	for t in treffer:
 		if t.is_visible_in_tree() and t.clickable:
@@ -993,7 +1180,13 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 	var r := _rechteck(poly)
 	var sicht := Rect2(Vector2(1, 1), BILD - Vector2(2, 2))
 	if not r.intersects(sicht):
-		return {"fehler": "Objekt %s liegt außerhalb des Bildes (Bild-x %d bis %d, y %d bis %d; Kamera x=%d). Erst hinlaufen: Klick auf den Boden am Bildrand." % [kennung, r.position.x, r.end.x, r.position.y, r.end.y, _kamera_x()]}
+		return {
+			"fehler":
+			(
+				"Objekt %s liegt außerhalb des Bildes (Bild-x %d bis %d, y %d bis %d; Kamera x=%d). Erst hinlaufen: Klick auf den Boden am Bildrand."
+				% [kennung, r.position.x, r.end.x, r.position.y, r.end.y, _kamera_x()]
+			)
+		}
 	# Probepunkte: Mitte des Polygons, dann ein Raster über das Rechteck
 	var punkte: Array = []
 	var mitte := Vector2.ZERO
@@ -1003,7 +1196,9 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 	punkte.append(mitte)
 	for iy in 5:
 		for ix in 7:
-			punkte.append(r.position + Vector2((ix + 0.5) / 7.0 * r.size.x, (iy + 0.5) / 5.0 * r.size.y))
+			punkte.append(
+				r.position + Vector2((ix + 0.5) / 7.0 * r.size.x, (iy + 0.5) / 5.0 * r.size.y)
+			)
 	var gueltig: Array = []
 	for p in punkte:
 		if sicht.has_point(p) and Geometry2D.is_point_in_polygon(p, poly):
@@ -1020,7 +1215,12 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 	var zone := Rect2()
 	var l := _leiste_finden()
 	if l != null and l.is_visible_in_tree() and not l.always_visible and not _G().is_blocked:
-		zone = Rect2(Vector2(0, 0), Vector2(BILD.x, l.panel_container.size.y / 2.0 if l._is_hidden else l.panel_container.size.y))
+		zone = Rect2(
+			Vector2(0, 0),
+			Vector2(
+				BILD.x, l.panel_container.size.y / 2.0 if l._is_hidden else l.panel_container.size.y
+			)
+		)
 		if l._is_hidden:
 			zone.size.y = float(l.input_zone_height)
 	await _bewege(Vector2(maus.x, maxf(maus.y, zone.size.y + 30.0)))
@@ -1028,7 +1228,9 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 		await _spiel_warten(0.4)
 	for p in gueltig:
 		if zone.has_point(p):
-			zaehler["Inventarleiste klappt auf"] = int(zaehler.get("Inventarleiste klappt auf", 0)) + 1
+			zaehler["Inventarleiste klappt auf"] = (
+				int(zaehler.get("Inventarleiste klappt auf", 0)) + 1
+			)
 			continue
 		await _bewege(p)
 		var h = _E().hovered
@@ -1040,10 +1242,26 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 			if erster == Vector2.INF:
 				erster = p
 		else:
-			var name := ("Oberfläche " + str(c.name)) if ui else (_objekt_kennung(h) if is_instance_valid(h) else "nichts")
+			var name := (
+				("Oberfläche " + str(c.name))
+				if ui
+				else (_objekt_kennung(h) if is_instance_valid(h) else "nichts")
+			)
 			zaehler[name] = int(zaehler.get(name, 0)) + 1
-	var info := "ZIEL @%s (%s „%s“), Klickfläche im Bild x %d–%d, y %d–%d; gewinnt an %d von %d Probestellen" % [
-		_objekt_kennung(o), _objekt_art(o), tr(str(o.description)), r.position.x, r.end.x, r.position.y, r.end.y, eigene, gueltig.size()]
+	var info := (
+		"ZIEL @%s (%s „%s“), Klickfläche im Bild x %d–%d, y %d–%d; gewinnt an %d von %d Probestellen"
+		% [
+			_objekt_kennung(o),
+			_objekt_art(o),
+			tr(str(o.description)),
+			r.position.x,
+			r.end.x,
+			r.position.y,
+			r.end.y,
+			eigene,
+			gueltig.size()
+		]
+	)
 	if not zaehler.is_empty():
 		var teile: PackedStringArray = []
 		for k in zaehler:
@@ -1051,7 +1269,16 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 		info += " (sonst: %s)" % ", ".join(teile)
 	info += "\n"
 	if erster == Vector2.INF:
-		return {"fehler": info + "Objekt %s gewinnt an keiner Probestelle unter dem Zeiger: so nicht anklickbar." % kennung}
+		return {
+			"fehler":
+			(
+				info
+				+ (
+					"Objekt %s gewinnt an keiner Probestelle unter dem Zeiger: so nicht anklickbar."
+					% kennung
+				)
+			)
+		}
 	# Die Trefferstelle noch einmal anfahren (der Zeiger kommt jetzt von der letzten Probestelle):
 	# Gewinnt dann ein anderes Objekt, hängt das Ergebnis von der Mausrichtung ab.
 	var wechsel: PackedStringArray = []
@@ -1060,11 +1287,25 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 		var h2 = _E().hovered
 		if h2 == o:
 			if not wechsel.is_empty():
-				info += "ACHTUNG Mausrichtung: beim zweiten Anfahren gewann an %d Trefferstelle(n) ein anderes Objekt (%s)
-" % [wechsel.size(), ", ".join(wechsel)]
+				info += (
+					"ACHTUNG Mausrichtung: beim zweiten Anfahren gewann an %d Trefferstelle(n) ein anderes Objekt (%s)
+"
+					% [wechsel.size(), ", ".join(wechsel)]
+				)
 			return {"punkt": p, "info": info}
-		wechsel.append("(%d,%d): %s" % [p.x, p.y, _objekt_kennung(h2) if is_instance_valid(h2) else "nichts"])
-	return {"fehler": info + "Objekt %s gewinnt beim zweiten Anfahren an keiner Trefferstelle mehr (%s): Ergebnis hängt von der Mausrichtung ab." % [kennung, ", ".join(wechsel)]}
+		wechsel.append(
+			"(%d,%d): %s" % [p.x, p.y, _objekt_kennung(h2) if is_instance_valid(h2) else "nichts"]
+		)
+	return {
+		"fehler":
+		(
+			info
+			+ (
+				"Objekt %s gewinnt beim zweiten Anfahren an keiner Trefferstelle mehr (%s): Ergebnis hängt von der Mausrichtung ab."
+				% [kennung, ", ".join(wechsel)]
+			)
+		)
+	}
 
 
 ## Gegenstände der Leiste; mit `auch_verdeckte` auch die, die gerade aus dem sichtbaren Teil herausgeblättert sind
@@ -1073,8 +1314,9 @@ func _inventar_knoten(auch_verdeckte := false) -> Array:
 	for k in root.find_children("*", "Control", true, false):
 		if not k is PopochiuInventoryItem:
 			continue
-		if k.is_visible_in_tree() or (
-			auch_verdeckte and k.get_parent() != null and k.get_parent().is_visible_in_tree()
+		if (
+			k.is_visible_in_tree()
+			or (auch_verdeckte and k.get_parent() != null and k.get_parent().is_visible_in_tree())
 		):
 			aus.append(k)
 	return aus
@@ -1093,11 +1335,18 @@ func _inventar_ziel(kennung: String) -> Dictionary:
 	await _leiste_oeffnen()
 	var k := kennung.to_lower()
 	for n in _inventar_knoten(true):
-		if _gegenstand_id(n).to_lower() == k or str(n.script_name).to_lower() == k or str(n.script_name).to_snake_case() == k:
+		if (
+			_gegenstand_id(n).to_lower() == k
+			or str(n.script_name).to_lower() == k
+			or str(n.script_name).to_snake_case() == k
+		):
 			# Leiste blättert (AP-16): mit echten Klicks auf die Pfeile, bis der Gegenstand zu sehen ist
 			var info := ""
 			for versuch in 40:
-				if n.is_visible_in_tree() and Rect2(Vector2.ZERO, BILD).has_point(n.get_global_rect().get_center()):
+				if (
+					n.is_visible_in_tree()
+					and Rect2(Vector2.ZERO, BILD).has_point(n.get_global_rect().get_center())
+				):
 					break
 				var pfeil := _blaetterpfeil(n)
 				if pfeil == null:
@@ -1106,13 +1355,52 @@ func _inventar_ziel(kennung: String) -> Dictionary:
 				await _klick(MOUSE_BUTTON_LEFT)
 				info = "LEISTE geblättert\n"
 			var r: Rect2 = n.get_global_rect()
-			if not n.is_visible_in_tree() or not Rect2(Vector2.ZERO, BILD).has_point(r.get_center()):
-				return {"fehler": "Gegenstand %s liegt außerhalb des sichtbaren Teils der Leiste (bei x %d)" % [kennung, r.get_center().x]}
+			if (
+				not n.is_visible_in_tree()
+				or not Rect2(Vector2.ZERO, BILD).has_point(r.get_center())
+			):
+				return {
+					"fehler":
+					(
+						"Gegenstand %s liegt außerhalb des sichtbaren Teils der Leiste (bei x %d)"
+						% [kennung, r.get_center().x]
+					)
+				}
 			await _bewege(r.get_center())
 			if info:
-				return {"punkt": r.get_center(), "info": info + "GEGENSTAND %s „%s“ in der Leiste bei (%d,%d)\n" % [_gegenstand_id(n), tr(str(n.description)), r.get_center().x, r.get_center().y]}
-			return {"punkt": r.get_center(), "info": "GEGENSTAND %s „%s“ in der Leiste bei (%d,%d)\n" % [_gegenstand_id(n), tr(str(n.description)), r.get_center().x, r.get_center().y]}
-	return {"fehler": "Gegenstand „%s“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)" % kennung}
+				return {
+					"punkt": r.get_center(),
+					"info":
+					(
+						info
+						+ (
+							"GEGENSTAND %s „%s“ in der Leiste bei (%d,%d)\n"
+							% [
+								_gegenstand_id(n),
+								tr(str(n.description)),
+								r.get_center().x,
+								r.get_center().y
+							]
+						)
+					)
+				}
+			return {
+				"punkt": r.get_center(),
+				"info":
+				(
+					"GEGENSTAND %s „%s“ in der Leiste bei (%d,%d)\n"
+					% [
+						_gegenstand_id(n),
+						tr(str(n.description)),
+						r.get_center().x,
+						r.get_center().y
+					]
+				)
+			}
+	return {
+		"fehler":
+		"Gegenstand „%s“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)" % kennung
+	}
 
 
 ## Pfeil der Leiste, der zum Gegenstand n blättert (null, wenn es keinen gibt oder er gesperrt ist).
@@ -1140,7 +1428,19 @@ func _inventar_liste() -> String:
 	aus.append("Inventarleiste (%s):" % (p.script_name if p else "-"))
 	for n in _inventar_knoten():
 		var r: Rect2 = n.get_global_rect()
-		aus.append("  inv:%s  „%s“  bei (%d,%d) %dx%d" % [_gegenstand_id(n), tr(str(n.description)), r.get_center().x, r.get_center().y, r.size.x, r.size.y])
+		aus.append(
+			(
+				"  inv:%s  „%s“  bei (%d,%d) %dx%d"
+				% [
+					_gegenstand_id(n),
+					tr(str(n.description)),
+					r.get_center().x,
+					r.get_center().y,
+					r.size.x,
+					r.size.y
+				]
+			)
+		)
 	var C := _C()
 	for name in ["Max", "Pixel"]:
 		var c = C.get_character(name)
@@ -1150,8 +1450,12 @@ func _inventar_liste() -> String:
 				ids.append(str(_B().gegenstand(str(sn)).get("id", sn)))
 			aus.append("  Besitz %s: %s" % [name, ", ".join(ids) if not ids.is_empty() else "-"])
 	var I := _I()
-	aus.append("  In der Hand: %s" % (_gegenstand_id(I.active) if is_instance_valid(I.active) else "-"))
+	aus.append(
+		"  In der Hand: %s" % (_gegenstand_id(I.active) if is_instance_valid(I.active) else "-")
+	)
 	return "\n".join(aus)
+
+
 #endregion
 
 
@@ -1180,13 +1484,29 @@ func _optionen_liste() -> String:
 		return "Keine Gesprächs- oder Auswahlzeilen offen."
 	var aus: PackedStringArray = []
 	var d = _D().current_dialog
-	aus.append("Optionen%s:" % ((" im Gespräch " + str(d.script_name)) if is_instance_valid(d) else " (Auswahl)"))
+	aus.append(
+		(
+			"Optionen%s:"
+			% ((" im Gespräch " + str(d.script_name)) if is_instance_valid(d) else " (Auswahl)")
+		)
+	)
 	var i := 1
 	for k in opts:
 		var r: Rect2 = k.get_global_rect()
 		var feld := _menue_feld(k)
 		var sichtbar := feld.grow(1.0).encloses(r)
-		aus.append("  %d  [%s]%s%s  „%s“" % [i, str(k.option.id), " (schon gewählt)" if k.option.used else "", "" if sichtbar else " (erst nach Rollen sichtbar)", tr(str(k.option.text))])
+		aus.append(
+			(
+				"  %d  [%s]%s%s  „%s“"
+				% [
+					i,
+					str(k.option.id),
+					" (schon gewählt)" if k.option.used else "",
+					"" if sichtbar else " (erst nach Rollen sichtbar)",
+					tr(str(k.option.text))
+				]
+			)
+		)
 		i += 1
 	return "\n".join(aus)
 
@@ -1196,7 +1516,7 @@ func _option_waehlen(text: String) -> String:
 	if opts.is_empty():
 		return "FEHLER keine Optionen offen (LAGE %s)" % _lage()
 	var wahl: Control = null
-	var t := text.strip_edges().trim_prefix("\"").trim_suffix("\"")
+	var t := text.strip_edges().trim_prefix('"').trim_suffix('"')
 	if t.is_valid_int() and int(t) >= 1 and int(t) <= opts.size():
 		wahl = opts[int(t) - 1]
 	for k in opts:
@@ -1218,7 +1538,18 @@ func _option_waehlen(text: String) -> String:
 		await process_frame
 		gerollt += 1
 	var r := wahl.get_global_rect()
-	_ereignis("OPTION [%s] „%s“ angeklickt bei (%d,%d)%s" % [str(wahl.option.id), tr(str(wahl.option.text)), r.get_center().x, r.get_center().y, (" nach %d Rollschritten" % gerollt) if gerollt > 0 else ""])
+	_ereignis(
+		(
+			"OPTION [%s] „%s“ angeklickt bei (%d,%d)%s"
+			% [
+				str(wahl.option.id),
+				tr(str(wahl.option.text)),
+				r.get_center().x,
+				r.get_center().y,
+				(" nach %d Rollschritten" % gerollt) if gerollt > 0 else ""
+			]
+		)
+	)
 	await _bewege(r.get_center())
 	await _klick(MOUSE_BUTTON_LEFT)
 	return ""
@@ -1227,7 +1558,12 @@ func _option_waehlen(text: String) -> String:
 func _knoepfe() -> Array:
 	var aus := []
 	for k in root.find_children("*", "BaseButton", true, false):
-		if not k.is_visible_in_tree() or k.disabled or "option" in k or (k.get_parent() != null and "option" in k.get_parent()):
+		if (
+			not k.is_visible_in_tree()
+			or k.disabled
+			or "option" in k
+			or (k.get_parent() != null and "option" in k.get_parent())
+		):
 			continue
 		if k is PopochiuInventoryItem:
 			continue
@@ -1250,12 +1586,24 @@ func _knoepfe_liste() -> String:
 	var aus: PackedStringArray = ["Sichtbare Knöpfe:"]
 	for k in _knoepfe():
 		var r: Rect2 = k.get_global_rect()
-		aus.append("  „%s“  bei (%d,%d) %dx%d%s" % [_knopf_text(k), r.get_center().x, r.get_center().y, r.size.x, r.size.y, " [Fokus]" if k.has_focus() else ""])
+		aus.append(
+			(
+				"  „%s“  bei (%d,%d) %dx%d%s"
+				% [
+					_knopf_text(k),
+					r.get_center().x,
+					r.get_center().y,
+					r.size.x,
+					r.size.y,
+					" [Fokus]" if k.has_focus() else ""
+				]
+			)
+		)
 	return "\n".join(aus)
 
 
 func _knopf_druecken(text: String) -> String:
-	var t := text.strip_edges().trim_prefix("\"").trim_suffix("\"").to_lower()
+	var t := text.strip_edges().trim_prefix('"').trim_suffix('"').to_lower()
 	var wahl: BaseButton = null
 	for k in _knoepfe():
 		if _knopf_text(k).to_lower() == t:
@@ -1270,16 +1618,42 @@ func _knopf_druecken(text: String) -> String:
 	var c := root.gui_get_hovered_control()
 	var info := "KLICK Knopf „%s“ bei (%d,%d)" % [_knopf_text(wahl), maus.x, maus.y]
 	if c != wahl and not (is_instance_valid(c) and wahl.is_ancestor_of(c)):
-		info += " (unter dem Zeiger liegt aber: %s)" % (_control_name(c) if is_instance_valid(c) else "nichts")
+		info += (
+			" (unter dem Zeiger liegt aber: %s)"
+			% (_control_name(c) if is_instance_valid(c) else "nichts")
+		)
 	await _klick(MOUSE_BUTTON_LEFT)
 	return info
 
 
 const TASTEN := {
-	"esc": KEY_ESCAPE, "tab": KEY_TAB, "leer": KEY_SPACE, "enter": KEY_ENTER, "f5": KEY_F5, "f6": KEY_F6, "f9": KEY_F9,
-	"hoch": KEY_UP, "runter": KEY_DOWN, "links": KEY_LEFT, "rechts": KEY_RIGHT, "shift": KEY_SHIFT,
-	"a": KEY_A, "d": KEY_D, "w": KEY_W, "s": KEY_S, "x": KEY_X, "y": KEY_Y, "n": KEY_N, "j": KEY_J,
-	"1": KEY_1, "2": KEY_2, "3": KEY_3, "4": KEY_4, "f1": KEY_F1, "f11": KEY_F11, "punkt": KEY_PERIOD,
+	"esc": KEY_ESCAPE,
+	"tab": KEY_TAB,
+	"leer": KEY_SPACE,
+	"enter": KEY_ENTER,
+	"f5": KEY_F5,
+	"f6": KEY_F6,
+	"f9": KEY_F9,
+	"hoch": KEY_UP,
+	"runter": KEY_DOWN,
+	"links": KEY_LEFT,
+	"rechts": KEY_RIGHT,
+	"shift": KEY_SHIFT,
+	"a": KEY_A,
+	"d": KEY_D,
+	"w": KEY_W,
+	"s": KEY_S,
+	"x": KEY_X,
+	"y": KEY_Y,
+	"n": KEY_N,
+	"j": KEY_J,
+	"1": KEY_1,
+	"2": KEY_2,
+	"3": KEY_3,
+	"4": KEY_4,
+	"f1": KEY_F1,
+	"f11": KEY_F11,
+	"punkt": KEY_PERIOD,
 }
 
 
@@ -1309,6 +1683,8 @@ func _tastenereignis(code: Key, gedrueckt: bool) -> void:
 	e.physical_keycode = code
 	e.pressed = gedrueckt
 	Input.parse_input_event(e)
+
+
 #endregion
 
 
@@ -1318,7 +1694,12 @@ func _ueberlagerung() -> String:
 	var raum := _raum_knoten()
 	if raum:
 		for k in raum.get_children():
-			if k is CanvasLayer and k.visible and k.get_script() and (k.get_script() as Script).resource_path.contains("steuerung_hinweis"):
+			if (
+				k is CanvasLayer
+				and k.visible
+				and k.get_script()
+				and (k.get_script() as Script).resource_path.contains("steuerung_hinweis")
+			):
 				return "steuerhilfe"
 	for k in S.get_children():
 		if not (k is CanvasLayer) or k == S.hud or not k.visible:
@@ -1375,8 +1756,14 @@ func _lage() -> String:
 	if not _optionen().is_empty():
 		return "menue"
 	var p := _spieler()
-	if E.playing_queue or _S().in_szene > 0 or G.is_blocked or is_instance_valid(_D().current_dialog) \
-			or E.clicked != null or (p and p.is_moving):
+	if (
+		E.playing_queue
+		or _S().in_szene > 0
+		or G.is_blocked
+		or is_instance_valid(_D().current_dialog)
+		or E.clicked != null
+		or (p and p.is_moving)
+	):
 		return "beschaeftigt"
 	return "frei"
 
@@ -1384,10 +1771,19 @@ func _lage() -> String:
 func _lage_diagnose() -> String:
 	var E := _E()
 	var p := _spieler()
-	return "in_room=%s playing_queue=%s in_szene=%s G.blocked=%s dialog=%s clicked=%s laeuft=%s zuletzt gesagt=%s" % [
-		E.in_room, E.playing_queue, _S().in_szene, _G().is_blocked,
-		str(_D().current_dialog.script_name) if is_instance_valid(_D().current_dialog) else "-",
-		_objekt_kennung(E.clicked) if E.clicked != null else "-", p.is_moving if p else "-", _zuletzt_gesagt]
+	return (
+		"in_room=%s playing_queue=%s in_szene=%s G.blocked=%s dialog=%s clicked=%s laeuft=%s zuletzt gesagt=%s"
+		% [
+			E.in_room,
+			E.playing_queue,
+			_S().in_szene,
+			_G().is_blocked,
+			str(_D().current_dialog.script_name) if is_instance_valid(_D().current_dialog) else "-",
+			_objekt_kennung(E.clicked) if E.clicked != null else "-",
+			p.is_moving if p else "-",
+			_zuletzt_gesagt
+		]
+	)
 
 
 func _bewegung_merken() -> void:
@@ -1409,7 +1805,6 @@ func _ruhe(max_s := 180.0, ohne_textklick := false, leise := false) -> void:
 	var art_vorher := ""
 	var stabil_seit := _t
 	var bilder_stabil := 0
-	var raum_vorher := _raum
 	while true:
 		await process_frame
 		var rid := _raum_id()
@@ -1437,7 +1832,11 @@ func _ruhe(max_s := 180.0, ohne_textklick := false, leise := false) -> void:
 					_zeile_t = _t
 					bilder_stabil = 0
 					_fortschritt_t = _t
-			elif _t - stabil_seit > 0.4 and bilder_stabil >= 8 and (ohne_textklick or textmodus == "nie"):
+			elif (
+				_t - stabil_seit > 0.4
+				and bilder_stabil >= 8
+				and (ohne_textklick or textmodus == "nie")
+			):
 				return
 		elif art != "beschaeftigt":
 			if _t - stabil_seit >= 0.35 and bilder_stabil >= 8:
@@ -1448,8 +1847,15 @@ func _ruhe(max_s := 180.0, ohne_textklick := false, leise := false) -> void:
 			_ereignis("ZEITÜBERSCHREITUNG nach %.0f Spielsekunden: %s" % [max_s, _lage_diagnose()])
 			return
 		if art == "beschaeftigt" and _t - _fortschritt_t > 20.0:
-			_ereignis("STEHT seit 20 Spielsekunden ohne Fortschritt (kein Text, keine Bewegung, kein Ereignis): %s" % _lage_diagnose())
+			_ereignis(
+				(
+					"STEHT seit 20 Spielsekunden ohne Fortschritt (kein Text, keine Bewegung, kein Ereignis): %s"
+					% _lage_diagnose()
+				)
+			)
 			return
+
+
 #endregion
 
 
@@ -1458,23 +1864,50 @@ func _status() -> String:
 	var aus: PackedStringArray = []
 	aus.append(_lage_zeile())
 	var Z := _Z()
-	aus.append("Abschnitt %s | Spielzeit %.0f s | Sprache %s | Textmodus %s | Tempo %s" % [Z.abschnitt, Z.spielzeit, TranslationServer.get_locale(), textmodus, tempo])
+	aus.append(
+		(
+			"Abschnitt %s | Spielzeit %.0f s | Sprache %s | Textmodus %s | Tempo %s"
+			% [Z.abschnitt, Z.spielzeit, TranslationServer.get_locale(), textmodus, tempo]
+		)
+	)
 	var r := _raum_knoten()
 	if r:
 		var figs: PackedStringArray = []
 		for c in r.get_characters():
 			var b := _rechteck(_polygon_bild(c))
-			figs.append("%s bei Raum (%d,%d) Bild-x %d, Skala %.2f%s" % [c.script_name, c.global_position.x, c.global_position.y, (c.get_global_transform_with_canvas().origin).x, absf(c.scale.y), "" if c.visible else " (unsichtbar)"])
+			figs.append(
+				(
+					"%s bei Raum (%d,%d) Bild-x %d, Skala %.2f%s"
+					% [
+						c.script_name,
+						c.global_position.x,
+						c.global_position.y,
+						(c.get_global_transform_with_canvas().origin).x,
+						absf(c.scale.y),
+						"" if c.visible else " (unsichtbar)"
+					]
+				)
+			)
 			if b.size == Vector2.ZERO:
 				pass
 		aus.append("Figuren im Raum: " + "; ".join(figs))
 		aus.append("Raumbreite %s px" % str(r.width if "width" in r else "?"))
-	aus.append("Pfote: %s%s" % ["aktiv" if _H().pfote_aktiv() else "aus", ", leuchtet" if _H().leuchtet() else ""])
+	aus.append(
+		(
+			"Pfote: %s%s"
+			% ["aktiv" if _H().pfote_aktiv() else "aus", ", leuchtet" if _H().leuchtet() else ""]
+		)
+	)
 	aus.append("Wechsel möglich: %s" % _S().wechsel_moeglich())
 	var offen: PackedStringArray = []
 	for s in Z.offene_schritte():
 		offen.append(str(s))
-	aus.append("Offene Rätselschritte (laut Spiel): %s" % (", ".join(offen) if not offen.is_empty() else "-"))
+	aus.append(
+		(
+			"Offene Rätselschritte (laut Spiel): %s"
+			% (", ".join(offen) if not offen.is_empty() else "-")
+		)
+	)
 	var an: PackedStringArray = []
 	for k in Z.schalter:
 		if Z.schalter[k]:
@@ -1493,9 +1926,17 @@ func _status() -> String:
 func _objekte_liste() -> String:
 	var aus: PackedStringArray = []
 	var sicht := Rect2(Vector2.ZERO, BILD)
-	aus.append("Objekte im Raum %s (Kamera x=%d). Bildkoordinaten der Klickfläche:" % [_raum_id(), _kamera_x()])
+	aus.append(
+		(
+			"Objekte im Raum %s (Kamera x=%d). Bildkoordinaten der Klickfläche:"
+			% [_raum_id(), _kamera_x()]
+		)
+	)
 	var liste := _klickbare()
-	liste.sort_custom(func(a, b): return _rechteck(_polygon_bild(a)).position.x < _rechteck(_polygon_bild(b)).position.x)
+	liste.sort_custom(
+		func(a, b):
+			return _rechteck(_polygon_bild(a)).position.x < _rechteck(_polygon_bild(b)).position.x
+	)
 	for c in liste:
 		var r := _rechteck(_polygon_bild(c))
 		var wo := "x %d–%d, y %d–%d" % [r.position.x, r.end.x, r.position.y, r.end.y]
@@ -1508,7 +1949,12 @@ func _objekte_liste() -> String:
 			zusatz += " (außerhalb des Bildes)"
 		if c == _spieler():
 			zusatz += " (Spielfigur)"
-		aus.append("  @%s  %s  „%s“  %s%s" % [_objekt_kennung(c), _objekt_art(c), tr(str(c.description)), wo, zusatz])
+		aus.append(
+			(
+				"  @%s  %s  „%s“  %s%s"
+				% [_objekt_kennung(c), _objekt_art(c), tr(str(c.description)), wo, zusatz]
+			)
+		)
 	return "\n".join(aus)
 
 
@@ -1522,6 +1968,8 @@ func _lies(ausdruck: String) -> String:
 	if ex.has_execute_failed():
 		return "FEHLER beim Auswerten: %s" % ex.get_error_text()
 	return "= %s" % str(w)
+
+
 #endregion
 
 
@@ -1550,10 +1998,17 @@ func _foto(teile: PackedStringArray) -> String:
 		return "FEHLER kein Bild (headless?)"
 	var f := float(img.get_width()) / BILD.x
 	if zahlen.size() == 4:
-		var aus := Rect2i(int(zahlen[0] * f), int(zahlen[1] * f), int(zahlen[2] * f), int(zahlen[3] * f)).intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+		var aus := (
+			Rect2i(int(zahlen[0] * f), int(zahlen[1] * f), int(zahlen[2] * f), int(zahlen[3] * f))
+			. intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+		)
 		img = img.get_region(aus)
 	if not voll and f > 1.0:
-		img.resize(int(round(img.get_width() / f)), int(round(img.get_height() / f)), Image.INTERPOLATE_LANCZOS)
+		img.resize(
+			int(round(img.get_width() / f)),
+			int(round(img.get_height() / f)),
+			Image.INTERPOLATE_LANCZOS
+		)
 	var pfad := ordner + "fotos/" + name + ".png"
 	DirAccess.make_dir_recursive_absolute(pfad.get_base_dir())
 	img.save_png(pfad)
@@ -1575,7 +2030,9 @@ func _film_befehl(teile: PackedStringArray) -> String:
 		_film = ""
 		Engine.time_scale = _film_tempo
 		_datei_schreiben(ordner + "filme/" + name + "/fps.txt", str(_film_fps))
-		return "FILM aus: %d Bilder in %sfilme/%s/ (GIF mit gif_bauen.py)" % [_film_bild, ordner, name]
+		return (
+			"FILM aus: %d Bilder in %sfilme/%s/ (GIF mit gif_bauen.py)" % [_film_bild, ordner, name]
+		)
 	return "FEHLER film an NAME [fps] | film aus"
 
 
@@ -1588,6 +2045,8 @@ func _film_aufnehmen() -> void:
 		img.resize(int(BILD.x), int(BILD.y), Image.INTERPOLATE_BILINEAR)
 	_film_bild += 1
 	img.save_png(ordner + "filme/%s/b_%04d.png" % [_film, _film_bild])
+
+
 #endregion
 
 
@@ -1635,7 +2094,12 @@ func _start(teile: PackedStringArray) -> String:
 			if not _B().plaene.has(ziel) or ziel == "prolog":
 				return "FEHLER Abschnitt „%s“ unbekannt" % ziel
 			await _vorlauf_ueberspringen()
-			_ereignis("START %s (Spiel.welt_beginnen, Inventar wie vom Spiel für den Weltanfang vorgesehen)" % ziel)
+			_ereignis(
+				(
+					"START %s (Spiel.welt_beginnen, Inventar wie vom Spiel für den Weltanfang vorgesehen)"
+					% ziel
+				)
+			)
 			S.welt_beginnen(ziel)
 			await _echt_warten(0.5)
 			return ""
@@ -1695,7 +2159,10 @@ func _stand(teile: PackedStringArray) -> String:
 			return "FEHLER Speichern abgelehnt"
 		await process_frame
 		DirAccess.copy_absolute(quelle, ablage + name + ".json")
-		return "KONTROLLPUNKT %s gesichert (Raum %s, über Spielstand.speichern auf Platz %d)" % [name, _raum_id(), CHECKPOINT_PLATZ]
+		return (
+			"KONTROLLPUNKT %s gesichert (Raum %s, über Spielstand.speichern auf Platz %d)"
+			% [name, _raum_id(), CHECKPOINT_PLATZ]
+		)
 	if teile[1] == "holen":
 		if not FileAccess.file_exists(ablage + name + ".json"):
 			return "FEHLER Kontrollpunkt %s fehlt" % name
@@ -1703,7 +2170,10 @@ func _stand(teile: PackedStringArray) -> String:
 		DirAccess.copy_absolute(ablage + name + ".json", quelle)
 		var S := _S()
 		if _im_spiel() and sp.beschaeftigt():
-			return "FEHLER Spiel ist beschäftigt (%s). Das Spiel selbst lässt Laden jetzt nicht zu. Für einen sauberen Stand: Fernsteuerung beenden und neu starten (fs.py stop / start), dann im Hauptmenü stand holen %s." % [_lage_diagnose(), name]
+			return (
+				"FEHLER Spiel ist beschäftigt (%s). Das Spiel selbst lässt Laden jetzt nicht zu. Für einen sauberen Stand: Fernsteuerung beenden und neu starten (fs.py stop / start), dann im Hauptmenü stand holen %s."
+				% [_lage_diagnose(), name]
+			)
 		if not _im_spiel():
 			S.start_platz = CHECKPOINT_PLATZ
 			change_scene_to_file(STARTRAUM)
