@@ -16,6 +16,10 @@ on:
       - "tools/klick_durchspiel.py"
       - ".github/workflows/durchspielen.yml"
 
+# Nur lesen: die Jobs prüfen und laden Artefakte hoch, sie schreiben nichts ins Repo.
+permissions:
+  contents: read
+
 concurrency:
   group: durchspielen-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
@@ -26,7 +30,7 @@ jobs:
     outputs:
       liste: ${{ steps.liste.outputs.liste }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: liste
         run: echo "liste=$(python3 tools/klick_durchspiel.py --liste)" >> "$GITHUB_OUTPUT"
 
@@ -40,10 +44,10 @@ jobs:
     env:
       GODOT_VERSION: "4.7.2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Godot aus dem Cache
         id: godot_cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: godot
           key: godot-${{ env.GODOT_VERSION }}
@@ -61,7 +65,7 @@ jobs:
         run: timeout 3000 python3 tools/klick_durchspiel.py ${{ matrix.abschnitt }} --ziel "$PWD/klicktest"
       - name: Verlauf hochladen
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: klicktest-${{ matrix.abschnitt }}
           path: klicktest/

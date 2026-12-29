@@ -1228,8 +1228,15 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Kostümvarianten nur mit den Bewegungen bauen, die im Kostüm laufen können.** Der Käsemann war eine Kopie aller 80 Bewegungen von Max, 20 davon kommen vor. Jede Änderung an Max musste umsonst nachgezogen werden. Ermitteln: Räume und Schalter der Variante, dann die Gesten-Tabellen und `max_geste`, zuletzt ein Probelauf, der fehlende Bewegungen meldet.
 - **Klickwege nach Minispielen mit `bis` auf das Ergebnis warten lassen, nicht mit `warte 2`.** Ciceros neuer Abgang (R6-FA-11) machte das Ringen etwas länger, und der Klicktest Welt 2 brach im Hauptstand ab, obwohl das Spiel in Ordnung war. Jetzt wartet er, bis der Paraden-Plan in der Reisetasche liegt.
 
+## 53. Katzengang und Testprobe (29. Dezember 2026)
 
-## 53. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
+- **Gemalte Beine drehen, nicht scheren.** In der ersten Katzen-Probe wurden Minkas Beine bei großem Ausschlag geschert und dabei lang und dünn („Nudelbeine“). Gedreht mit gleicher Breite quer zum Bein bleibt die Form, die Pfote bleibt auf der Bodenlinie (`tools/nacharbeit/katzen_gang_probe.py`).
+- **Die Beinlänge begrenzt die Schrittweite.** Ohne Rutschen schafft ein Bein in der Standphase etwa die eigene Länge mal tan(30 bis 40 Grad) nach jeder Seite. Bei Pixel (Beine ~14 px) sind das 24 bis 32 px je Zyklus, bei Minka (~20 px) 32 bis 40 px. Größere `schritt_px` (PR 184: 42 bzw. 52) gehen nur, wenn die gemalten Beine weiter ausgreifen.
+- **Beim Trab `schritt_px` messen, nicht rechnen.** Der gerechnete Wert lag in der Probe um ein Fünftel über dem gemessenen (gedrehte Pfoten verschieben die unterste Pixelreihe).
+- **Ein Test schützt eine Regel erst, wenn er bei kaputtem Code anschlägt.** `tools/mutanten.py` zeigte, dass die Grenzen des Beinfaktors ungeprüft waren, obwohl alle Tests grün waren.
+- **Nach einem Wechsel des Zweigs vor den Godot-Tests importieren.** Mit veraltetem Klassen-Cache meldete `godot_tests.py --nur einheit` „Identifier CQDemo not declared“, obwohl der Code stimmte. `godot --headless --path game --import` behebt es.
+
+## 55. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
 
 - **Kontaktbogen reicht nicht.** Geteilter Kopf (Waldemar), schwebendes Buch und dritter Arm (Klon) waren im kleinen Bogen nicht zu sehen. Jedes Bild mindestens dreifach vergrößert ansehen und je Bild fragen: Ist der Kopf ganz? Wie viele Arme und Hände? Welche Hand hält den Gegenstand, und ist es dieselbe wie im Bild davor? Ist der Gegenstand derselbe wie im Stand?
 - **Ausschnitt nie durch den Kopf legen.** Animiert wird höchstens 256 x 256. Bei größeren Figuren muss der ganze bewegte Kopf im Ausschnitt liegen, sonst bleibt die obere Hälfte stehen.
