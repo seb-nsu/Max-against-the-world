@@ -371,6 +371,7 @@ func _on_room_entered() -> void:
 	if gestellt:
 		max_in_den_raum_drehen()
 	blicke_anpassen()
+	texte_anpassen()
 	ambiente_starten()
 	vordergrund_setzen()
 	props_schatten()
@@ -412,6 +413,7 @@ func _on_restore_from_savegame() -> void:
 	wird_geladen = false
 	tiefe_anwenden()
 	blicke_anpassen()
+	texte_anpassen()
 	ambiente_starten()
 	vordergrund_setzen()
 	props_schatten()
@@ -455,6 +457,23 @@ func blicke_anpassen() -> void:
 			c.blick_setzen(c.blick_fest)
 		elif is_instance_valid(C.player):
 			c.schauen_zu(C.player.global_position.x)
+
+
+## Layout „text_unter: {waldemar: 245}“: Der Text dieser Figur endet auf dieser Höhe, statt über dem Kopf zu
+## stehen. Für Figuren, die so weit oben stehen, dass über ihnen kein Platz ist.
+func texte_anpassen() -> void:
+	var unter: Dictionary = bauplan().get("text_unter", {})
+	for c in get_characters():
+		if not c is CQFigur:
+			continue
+		var y = unter.get(String(c.script_name).to_snake_case(), null)
+		if y != null:
+			var s := maxf(absf(c.scale.y), 0.01)
+			c.dialog_pos_offset = Vector2(0, (float(y) - c.position.y) / s - c.dialog_pos.y)
+			c.set_meta("text_unter", true)
+		elif c.has_meta("text_unter"):
+			c.remove_meta("text_unter")
+			c.dialog_pos_offset = Vector2.ZERO
 
 
 ## Ausgeschnittene Teile des Hintergrunds, hinter denen Figuren stehen können (Tresen, Baum):

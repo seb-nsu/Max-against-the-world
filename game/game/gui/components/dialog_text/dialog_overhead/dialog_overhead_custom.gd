@@ -11,17 +11,20 @@ func _show_dialogue(chr: PopochiuCharacter, msg := "") -> void:
 ## Oben stehen die Porträts von Max und Pixel: Eine Blase beginnt nie höher als OBEN_MIN, sonst
 ## sind die ersten Wörter verdeckt (Review Prolog und Welt 1, Fund 10). Das gilt nur, wo wirklich etwas
 ## steht: links die Porträts, rechts die Pfote. In der Mitte darf der Text höher, sonst liegt er
-## bei weit oben stehenden Figuren auf dem Gesicht (Runde 9, B41).
+## bei weit oben stehenden Figuren auf dem Gesicht (Runde 9, B41). Ragt die Figur selbst bis an den oberen
+## Rand (Smaugi, Fledermann), läge er gerade dort auf dem Gesicht: Dann bleibt es bei OBEN_MIN.
 const OBEN_MIN := 48.0
 const OBEN_FREI := 4.0
 const PORTRAETS_BIS := 110.0
 const PFOTE_AB := 590.0
+const KOPF_FREI := 20.0  # so weit unter dem oberen Rand muss der Kopf mindestens anfangen
 
 
 func _modify_size(msg: String, target_position: Vector2) -> void:
 	await super(msg, target_position)
 	var links := rich_text_label.position.x
 	var frei := links >= PORTRAETS_BIS and links + rich_text_label.size.x <= PFOTE_AB
+	frei = frei and target_position.y >= KOPF_FREI
 	var oben := OBEN_FREI if frei else OBEN_MIN
 	if rich_text_label.position.y < oben:
 		rich_text_label.position.y = minf(

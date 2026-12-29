@@ -3854,6 +3854,9 @@
     ]
    },
    "tiefe": 0.58,
+   "text_unter": {
+    "waldemar": 245.0
+   },
    "effekte": [
     {
      "art": "glitzern",

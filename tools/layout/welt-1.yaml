@@ -307,6 +307,7 @@ trollbruecke:
     xxl: [592, 207]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.)
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
+  text_unter: {waldemar: 245}   # Text auf der Brückenmauer unter ihm: über dem Kopf ist kein Platz, sonst liegt er auf Gesicht oder Buch
   figuren:
     waldemar: [395, 168]   # Füße auf der Lauffläche, nicht auf der Brüstung (Review 17.11., W1-23)
   alias:
