@@ -64,6 +64,7 @@ Stand 5. Dezember 2026. Jede Liste steht nur einmal im Repo; Workflows und PC ru
 | Screenshot-Vergleich aller Räume | `game/tests/bildschirm_vergleich.gd` | nur Linux (`xvfb-run`) | Pflicht-Check `bildschirm` | ~4 min |
 | Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt; Abschnitte: prolog, welt-1 bis welt-4, finale) |
 | Animationen prüfen (Naht, Box-Sprünge, Fußrutschen gegen `schritt_px`, Halbtransparenz, Farben) | `tools/animation_pruefen.py --figur pixel --animation walk` (Kopie aus der Spiele-Basis, 29.12.) | bei neuen oder geänderten Animationen | nein (meldet bei vielen alten Gängen Befunde) | Sekunden |
+| Fremde Sprite-Prüfungen (sprite-check, spriteproof) und Prüfbogen mit rot markierten Änderungen | `tools/sprite_pruefung.py --figur waldemar --animation musical --bogen out/` | bei neuen oder geänderten Animationen, Bogen ansehen; Node.js ab 20 für spriteproof | nein (nur Hinweise) | Sekunden je Figur, alle Figuren ~1 min |
 | Mutationsprobe: schlagen die Tests bei kaputtem Code an? | `tools/mutanten.py` | nach neuen Regeln oder Tests | nein | ~1 min |
 | Einzelne GdUnit4-Tests | `tools/einheitstests.py res://tests/einheit/…` | beim Schreiben neuer Tests | in `schnell` enthalten | Sekunden |
 
@@ -73,6 +74,40 @@ Stand 5. Dezember 2026. Jede Liste steht nur einmal im Repo; Workflows und PC ru
 - Nach einem Fehler nur den betroffenen Test wiederholen: `python3 tools/godot_tests.py --nur <name>` (der Läufer nennt den Befehl). Die ganze Ausgabe liegt unter `<temp>/cq-godot-tests/<name>.log`.
 - Godot wird überall gleich gefunden (`tools/pfade.py`: `GODOT_BIN`, Suchpfad, `~/.local/bin/godot`).
 - Lange Läufe (alle Gruppen, Klick-Durchspieltest mit `--proben`) laufen bevorzugt auf dem PC oder in GitHub Actions, nicht in einer Cloud-Sitzung.
+
+## Was die Animationsprüfungen finden und was nicht (29.12.2026)
+
+Gemessen an der Bild-für-Bild-Prüfung vom 24.12. (main f5429588), nur Bewegungen, bei denen sich mehr als der Mund bewegt: 63 mit
+Fehlern der Stufe A oder B, 27 ohne Befund.
+
+| Prüfung | mit Fehler gemeldet | ohne Befund gemeldet | Urteil |
+| --- | --- | --- | --- |
+| sprite-check und spriteproof, die sechs Prüfungen aus `KERN` in `sprite_pruefung.py` | 27 von 63 | 6 von 27 | übernommen, als Hinweis |
+| davon: abgeschnittene Teile am Zellrand | 11 von 17 bekannten | | der nützlichste Teil |
+| Bildvergleich als Zahl (geänderte Fläche über 35 %) | 53 von 63 | 23 von 27 | trennt nicht: Jede große Bewegung schlägt an |
+| Bildvergleich als Bild (rot markiert) | | | übernommen im Prüfbogen: Wechselt der Malstil, ist auch der ruhige Körper rot |
+| Vergleich mit dem Stand (Löcher, Farben, Hautflecken, Umriss) | 63 von 63 | 24 von 27 | verworfen, meldet fast jede Geste |
+| Hand-Erkenner deepghs/anime_hand_detection | | | verworfen: Bei acht Proben fehlten Hände in Handschuhen, grüne und erhobene Hände |
+
+Die Zahlen wurden vor dem Weglassen des unteren Zellrands gemessen (Füße stehen dort bei Max mit Absicht). Falsche Hände, ein
+dritter Arm und schwebende Gegenstände erkennt keine Prüfung.
+
+**SpriteQA** (Paket von Sebastian, 29.12.): Der Prüfkern braucht je Figur eigene Farben oder Masken für linke und rechte Hand.
+Unsere Hände haben dieselben Farben wie das Gesicht (bei 76 von 87 Figuren mit Hautton zu über 95 %), und getrennte Ebenen gibt es
+nicht. Ohne Marker meldeten seine Pixel- und Farbregeln 3 von 63 Bewegungen mit Fehler. Der Prüfkern ist deshalb nicht übernommen. Die
+Regel „jeden Arm einzeln durch alle Bilder verfolgen“ aus dem Prüfauftrag ist übernommen: Sie fand beim ersten Versuch an sechs Redegesten den Fächer der
+Touristin, der ohne Übergabe die Hand wechselt, und den herabhängenden Arm des Schmieds, der in einem Bild fehlt.
+
+### Prüfablauf für jede neue oder geänderte Bewegung
+
+1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens dreifach vergrößert ansehen.
+2. Den vorderen (nahen) und den hinteren (fernen) Arm getrennt durch alle Bilder verfolgen, von der Schulter bis zur Hand. Je Bild notieren:
+   sichtbar, verdeckt (wovon?) oder fehlt. Hing ein Arm eben noch da und ist nicht verdeckt, ist das ein Fehler.
+3. Je Gegenstand notieren, welche Hand ihn hält: vordere, hintere, beide, keine. Ein Wechsel ist nur mit einem sichtbaren Bild der
+   Übergabe richtig. Dass etwas die Bildmitte kreuzt, ist kein Wechsel.
+4. In der Reihenfolge prüfen, in der das Spiel die Bilder zeigt (`folge`): auch Stand → erstes Bild, letztes Bild → Stand und bei Schleifen die Naht.
+5. Kopf ganz, Kleidung und Zeichenstil wie im Stand? Rotes am ruhigen Körper im Bogen heißt: Dort wurde neu gezeichnet.
+6. Ergebnis trennen in Fehler, Verdacht (mit der harmlosen Erklärung) und nicht erkennbar. Zu jedem Fund das Bild davor, das Bild selbst und das Bild danach zeigen.
 
 ## Aseprite Wizard am PC einstellen
 
