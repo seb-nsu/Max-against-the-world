@@ -8,13 +8,17 @@ name: Testbuild
 on:
   workflow_dispatch:
 
+# Nur lesen: die Jobs prüfen und laden Artefakte hoch, sie schreiben nichts ins Repo.
+permissions:
+  contents: read
+
 jobs:
   testbuild:
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION: "4.7.2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Godot laden
         run: |
@@ -24,7 +28,7 @@ jobs:
 
       - name: Export-Vorlagen aus dem Cache
         id: vorlagen
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
           key: godot-vorlagen-${{ env.GODOT_VERSION }}-linux-windows-web
@@ -72,17 +76,17 @@ jobs:
           # Artefakte verlieren das Ausführbar-Bit: Linux-Build als tar.gz, das behält es
           tar -czf build/couch_quest_linux.tar.gz -C build/linux couch_quest.x86_64 lizenzen
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: couch-quest-testbuild-linux
           path: build/couch_quest_linux.tar.gz
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: couch-quest-testbuild-windows
           path: build/windows/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: couch-quest-testbuild-web
           path: build/web/
