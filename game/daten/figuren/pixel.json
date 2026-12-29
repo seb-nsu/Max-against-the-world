@@ -1,7 +1,7 @@
 {
  "bild": [
   164,
-  103
+  108
  ],
  "animationen": {
   "idle": {
@@ -51,7 +51,7 @@
    "schleife": true
   },
   "fauchen": {
-   "von": 326,
+   "von": 190,
    "bilder": 18,
    "ms": 70,
    "schleife": false,
@@ -90,7 +90,7 @@
    ]
   },
   "haare": {
-   "von": 21,
+   "von": 16,
    "bilder": 5,
    "ms": 90,
    "schleife": false,
@@ -117,7 +117,7 @@
    ]
   },
   "minka_umgarnen": {
-   "von": 26,
+   "von": 21,
    "bilder": 9,
    "ms": 110,
    "schleife": false,
@@ -151,7 +151,7 @@
    ]
   },
   "ohrfeige": {
-   "von": 223,
+   "von": 87,
    "bilder": 21,
    "ms": 90,
    "schleife": false,
@@ -182,7 +182,7 @@
    ]
   },
   "putzen": {
-   "von": 38,
+   "von": 30,
    "bilder": 7,
    "ms": 140,
    "schleife": true,
@@ -205,7 +205,7 @@
    ]
   },
   "talk": {
-   "von": 178,
+   "von": 81,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -233,7 +233,7 @@
    ]
   },
   "schwanz_zucken": {
-   "von": 49,
+   "von": 41,
    "bilder": 5,
    "ms": 140,
    "schleife": true,
@@ -253,7 +253,7 @@
    ]
   },
   "springen": {
-   "von": 344,
+   "von": 208,
    "bilder": 19,
    "ms": 60,
    "schleife": false,
@@ -309,13 +309,13 @@
    ]
   },
   "tragen": {
-   "von": 61,
+   "von": 46,
    "bilder": 8,
    "ms": 100,
    "schleife": true
   },
   "vom_schrank_fallen": {
-   "von": 201,
+   "von": 404,
    "bilder": 22,
    "ms": 100,
    "schleife": false,
@@ -346,28 +346,28 @@
    ]
   },
   "gehen_hinten": {
-   "von": 468,
+   "von": 332,
    "bilder": 15,
    "ms": 37,
    "schleife": true,
    "schritt_px": 40
   },
   "gehen_vorn": {
-   "von": 363,
+   "von": 227,
    "bilder": 14,
    "ms": 40,
    "schleife": true,
    "schritt_px": 40
   },
   "walk": {
-   "von": 89,
+   "von": 54,
    "bilder": 8,
    "ms": 30,
    "schleife": true,
    "schritt_px": 24
   },
   "hebel": {
-   "von": 244,
+   "von": 108,
    "bilder": 18,
    "ms": 70,
    "schleife": false,
@@ -426,7 +426,7 @@
    ]
   },
   "kabel": {
-   "von": 377,
+   "von": 241,
    "bilder": 17,
    "ms": 120,
    "schleife": false,
@@ -464,14 +464,14 @@
    ]
   },
   "kriechen": {
-   "von": 262,
+   "von": 126,
    "bilder": 16,
    "ms": 90,
    "schleife": true,
    "schritt_px": 48
   },
   "morse": {
-   "von": 394,
+   "von": 258,
    "bilder": 17,
    "ms": 120,
    "schleife": false,
@@ -499,7 +499,7 @@
    ]
   },
   "schieben": {
-   "von": 108,
+   "von": 62,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -516,7 +516,7 @@
    ]
   },
   "tasse": {
-   "von": 411,
+   "von": 275,
    "bilder": 17,
    "ms": 120,
    "schleife": false,
@@ -550,7 +550,7 @@
    ]
   },
   "talk_stehen": {
-   "von": 113,
+   "von": 64,
    "bilder": 4,
    "ms": 130,
    "schleife": true,
@@ -564,7 +564,7 @@
    ]
   },
   "kerzengerade": {
-   "von": 428,
+   "von": 292,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -591,13 +591,13 @@
    ]
   },
   "drehbuch_stibitzen": {
-   "von": 278,
+   "von": 142,
    "bilder": 28,
    "ms": 140,
    "schleife": false
   },
   "heldenpose": {
-   "von": 436,
+   "von": 300,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -627,7 +627,7 @@
    ]
   },
   "hoodie_ziehen": {
-   "von": 306,
+   "von": 170,
    "bilder": 20,
    "ms": 140,
    "schleife": false,
@@ -668,7 +668,7 @@
    ]
   },
   "entsetzt": {
-   "von": 445,
+   "von": 309,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -690,7 +690,7 @@
    ]
   },
   "gezogen": {
-   "von": 483,
+   "von": 347,
    "bilder": 14,
    "ms": 50,
    "schleife": false,
@@ -720,7 +720,7 @@
    ]
   },
   "auf_schrank": {
-   "von": 130,
+   "von": 68,
    "bilder": 2,
    "ms": 200,
    "schleife": true,
@@ -729,7 +729,7 @@
    ]
   },
   "niesen": {
-   "von": 497,
+   "von": 361,
    "bilder": 20,
    "ms": 75,
    "schleife": false,
@@ -762,7 +762,7 @@
    ]
   },
   "handtuch_schlafen": {
-   "von": 136,
+   "von": 70,
    "bilder": 2,
    "ms": 400,
    "schleife": true,
@@ -771,7 +771,7 @@
    ]
   },
   "aufstehen": {
-   "von": 517,
+   "von": 381,
    "bilder": 23,
    "ms": 65,
    "schleife": false,
@@ -804,7 +804,7 @@
    ]
   },
   "aufwachen": {
-   "von": 143,
+   "von": 426,
    "bilder": 11,
    "ms": 120,
    "schleife": false,
@@ -845,7 +845,7 @@
    ]
   },
   "hinlegen": {
-   "von": 154,
+   "von": 437,
    "bilder": 11,
    "ms": 120,
    "schleife": false,
@@ -880,7 +880,7 @@
    ]
   },
   "schnuppern": {
-   "von": 165,
+   "von": 72,
    "bilder": 5,
    "ms": 130,
    "schleife": false,
@@ -907,7 +907,7 @@
    ]
   },
   "benommen": {
-   "von": 451,
+   "von": 315,
    "bilder": 17,
    "ms": 120,
    "schleife": false,
@@ -935,13 +935,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 174,
+   "von": 77,
    "bilder": 4,
    "ms": 160,
    "schleife": true
   },
   "reden_pose": {
-   "von": 45,
+   "von": 37,
    "bilder": 4,
    "ms": 130,
    "schleife": true,

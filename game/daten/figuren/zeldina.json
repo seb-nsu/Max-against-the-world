@@ -17,36 +17,14 @@
    "schleife": true
   },
   "walk": {
-   "von": 45,
+   "von": 8,
    "bilder": 12,
    "ms": 61,
    "schleife": true,
    "schritt_px": 132
   },
-  "kiste_schwert": {
-   "von": 16,
-   "bilder": 10,
-   "ms": 130,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    7,
-    6,
-    3,
-    4,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    9
-   ]
-  },
   "talk": {
-   "von": 26,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -74,42 +52,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 32,
+   "von": 26,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
-  "reden_pose": {
-   "von": 36,
-   "bilder": 6,
-   "ms": 110,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    5,
-    5,
-    5
-   ]
-  },
   "stab_fangen": {
-   "von": 57,
+   "von": 30,
    "bilder": 18,
    "ms": 70,
    "schleife": false,
@@ -144,7 +93,50 @@
     17,
     17
    ]
+  },
+  "reden_pose": {
+   "von": 48,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true
+  },
+  "kiste_schwert": {
+   "von": 56,
+   "bilder": 12,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    11,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
- },
- "spalten": 45
+ }
 }

@@ -1704,7 +1704,7 @@ func _heureka() -> void:
 		await arc.geste("heureka_posen")
 		await _szene(["W2_KRON_ARC_0130"])
 		await _figur_laeuft(
-			"Archimedes", start, Vector2(_raum_breite() + 80, start.y), 170.0, "heureka"
+			"Archimedes", start, Vector2(_raum_breite() + 80, start.y), 300.0, "heureka"
 		)
 		Spiel.figur_hier("Archimedes", false)
 		await _szene(

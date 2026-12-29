@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 39,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "megafon": {
-   "von": 129,
+   "von": 99,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -71,7 +71,7 @@
    ]
   },
   "handy_nehmen": {
-   "von": 113,
+   "von": 83,
    "bilder": 9,
    "ms": 110,
    "schleife": false,
@@ -101,7 +101,7 @@
    ]
   },
   "sprung": {
-   "von": 48,
+   "von": 18,
    "bilder": 23,
    "ms": 100,
    "schleife": false,
@@ -132,7 +132,7 @@
    ]
   },
   "aufkleber_polieren": {
-   "von": 136,
+   "von": 106,
    "bilder": 15,
    "ms": 150,
    "schleife": false,
@@ -174,7 +174,7 @@
    ]
   },
   "ausrutschen": {
-   "von": 83,
+   "von": 53,
    "bilder": 30,
    "ms": 100,
    "schleife": false,
@@ -211,7 +211,7 @@
    ]
   },
   "gestank_flucht": {
-   "von": 122,
+   "von": 92,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -228,37 +228,37 @@
    ]
   },
   "amboss": {
-   "von": 25,
-   "bilder": 2,
+   "von": 121,
+   "bilder": 5,
    "ms": 100,
    "schleife": false,
    "folge": [
     0,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
    ]
   },
   "rennen": {
-   "von": 71,
+   "von": 41,
    "bilder": 12,
    "ms": 76,
    "schleife": true,
    "schritt_px": 300
   },
   "ruhe_gemalt": {
-   "von": 35,
+   "von": 8,
    "bilder": 4,
    "ms": 301,
    "schleife": true

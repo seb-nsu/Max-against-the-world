@@ -17,7 +17,7 @@
    "schleife": true
   },
   "armreif": {
-   "von": 35,
+   "von": 31,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -57,7 +57,7 @@
    ]
   },
   "raeuspern": {
-   "von": 44,
+   "von": 40,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -87,7 +87,7 @@
    ]
   },
   "rede": {
-   "von": 12,
+   "von": 8,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -138,7 +138,7 @@
    ]
   },
   "talk": {
-   "von": 17,
+   "von": 13,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -166,7 +166,7 @@
    ]
   },
   "toga_zupfen": {
-   "von": 53,
+   "von": 47,
    "bilder": 15,
    "ms": 120,
    "schleife": false,
@@ -209,38 +209,26 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 26,
+   "von": 22,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 30,
-   "bilder": 2,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
-   ]
+   "von": 62,
+   "bilder": 8,
+   "ms": 140,
+   "schleife": true
   },
   "redegesten": {
-   "von": 32,
+   "von": 28,
    "bilder": 3,
    "ms": 120,
    "schleife": false
   },
   "rede_hintergrund": {
-   "von": 12,
-   "bilder": 23,
+   "von": 8,
+   "bilder": 62,
    "ms": 115,
    "schleife": true,
    "folge": [
@@ -417,26 +405,22 @@
     6,
     7,
     6,
-    18,
-    18,
-    18,
-    18,
-    18,
-    19,
-    19,
-    19,
-    19,
-    19,
-    18,
-    18,
-    18,
-    18,
-    18,
-    19,
-    19,
-    19,
-    19,
-    19,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
     7,
     6,
     5,
@@ -552,16 +536,14 @@
     0,
     0,
     0,
-    18,
-    18,
-    18,
-    18,
-    18,
-    19,
-    19,
-    19,
-    19,
-    19,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
     7,
     6,
     5,
@@ -584,6 +566,5 @@
     6
    ]
   }
- },
- "spalten": 35
+ }
 }

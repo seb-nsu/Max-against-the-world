@@ -1235,3 +1235,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Beim Trab `schritt_px` messen, nicht rechnen.** Der gerechnete Wert lag in der Probe um ein Fünftel über dem gemessenen (gedrehte Pfoten verschieben die unterste Pixelreihe).
 - **Ein Test schützt eine Regel erst, wenn er bei kaputtem Code anschlägt.** `tools/mutanten.py` zeigte, dass die Grenzen des Beinfaktors ungeprüft waren, obwohl alle Tests grün waren.
 - **Nach einem Wechsel des Zweigs vor den Godot-Tests importieren.** Mit veraltetem Klassen-Cache meldete `godot_tests.py --nur einheit` „Identifier CQDemo not declared“, obwohl der Code stimmte. `godot --headless --path game --import` behebt es.
+
+## 55. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
+
+- **Kontaktbogen reicht nicht.** Geteilter Kopf (Waldemar), schwebendes Buch und dritter Arm (Klon) waren im kleinen Bogen nicht zu sehen. Jedes Bild mindestens dreifach vergrößert ansehen und je Bild fragen: Ist der Kopf ganz? Wie viele Arme und Hände? Welche Hand hält den Gegenstand, und ist es dieselbe wie im Bild davor? Ist der Gegenstand derselbe wie im Stand?
+- **Ausschnitt nie durch den Kopf legen.** Animiert wird höchstens 256 x 256. Bei größeren Figuren muss der ganze bewegte Kopf im Ausschnitt liegen, sonst bleibt die obere Hälfte stehen.
+- **Schlüsselpose mit kleiner Maske.** Erst mit `inpaint_image_pro_flash` nur Arm und Gegenstand in die Endpose setzen, dann mit `animate_image_pixminimax` Stand → Schlüsselpose. Ohne Schlüsselpose kamen drei Hände oder Gegenstände aus dem Nichts.
+- **Gegenstand im Stand zuerst.** Humberts Krug war schon im Stand falsch gezeichnet; jede Geste übernahm oder änderte ihn. Erst den Stand richten (`stufe_b_feinheiten.py`), dann Gesten daraus erzeugen.
+- **Palette mit Farbton-Gewicht angleichen.** Reiner RGB-Abstand macht aus grauen Rändern grüne oder braune Punkte.

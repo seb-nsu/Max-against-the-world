@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 37,
+   "von": 15,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,24 +45,24 @@
    ]
   },
   "reden_finger": {
-   "von": 8,
-   "bilder": 2,
+   "von": 84,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
-    1,
-    1,
-    1,
-    1,
-    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
     0
    ]
   },
   "seufzen": {
-   "von": 60,
+   "von": 38,
    "bilder": 7,
    "ms": 140,
    "schleife": false,
@@ -90,7 +90,7 @@
    ]
   },
   "umsehen": {
-   "von": 81,
+   "von": 59,
    "bilder": 10,
    "ms": 100,
    "schleife": false,
@@ -128,7 +128,7 @@
    ]
   },
   "notieren": {
-   "von": 43,
+   "von": 21,
    "bilder": 5,
    "ms": 150,
    "schleife": false,
@@ -150,7 +150,7 @@
    ]
   },
   "notizbuch_zu": {
-   "von": 17,
+   "von": 8,
    "bilder": 3,
    "ms": 150,
    "schleife": false,
@@ -164,7 +164,7 @@
    ]
   },
   "taste_geben": {
-   "von": 67,
+   "von": 45,
    "bilder": 14,
    "ms": 120,
    "schleife": false,
@@ -191,7 +191,7 @@
    ]
   },
   "abfuehren": {
-   "von": 91,
+   "von": 69,
    "bilder": 15,
    "ms": 85,
    "schleife": false,
@@ -214,14 +214,14 @@
    ]
   },
   "walk": {
-   "von": 48,
+   "von": 26,
    "bilder": 12,
    "ms": 62,
    "schleife": true,
    "schritt_px": 90
   },
   "ruhe_gemalt": {
-   "von": 33,
+   "von": 11,
    "bilder": 4,
    "ms": 358,
    "schleife": true
@@ -233,5 +233,5 @@
    "schleife": true
   }
  },
- "spalten": 43
+ "spalten": 73
 }

@@ -1,7 +1,7 @@
 {
  "bild": [
-  48,
-  48
+  64,
+  64
  ],
  "animationen": {
   "idle": {
@@ -23,7 +23,7 @@
    "schleife": true
   },
   "plustern": {
-   "von": 22,
+   "von": 12,
    "bilder": 10,
    "ms": 140,
    "schleife": true,
@@ -52,11 +52,27 @@
    ]
   },
   "springen": {
-   "von": 15,
-   "bilder": 7,
+   "von": 22,
+   "bilder": 11,
    "ms": 90,
-   "schleife": false
+   "schleife": false,
+   "flug": [
+    4,
+    8
+   ],
+   "mitte_x": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ]
   }
- },
- "spalten": 22
+ }
 }

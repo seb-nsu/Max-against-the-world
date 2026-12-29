@@ -47,10 +47,10 @@
   },
   "walk": {
    "von": 13,
-   "bilder": 12,
-   "ms": 80,
+   "bilder": 8,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 12
+   "schritt_px": 24
   }
  }
 }

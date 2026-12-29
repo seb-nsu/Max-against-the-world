@@ -151,7 +151,7 @@ func _minka_geht_hinaus() -> void:
 	var tuer := get_marker_position("VonDorfplatz")
 	# Minka sitzt vor dem Tresen auf dem Boden: erst schräg in den Raum, dann zur Tür
 	await C.Minka.laufen_zu(Vector2(C.Minka.position.x + 120.0, 300.0), 80.0)
-	await C.Minka.laufen_zu(tuer, 110.0)
+	await C.Minka.laufen_zu(tuer, 85.0)  # Beine laufen bis 87 px/s mit (PixelLab-Gang)
 	await C.Minka.ausblenden_und_weg()
 
 
