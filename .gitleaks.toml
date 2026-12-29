@@ -1,0 +1,12 @@
+# Einstellungen für Gitleaks (.github/workflows/geheimnisse.yml). Alle Regeln der Vorgabe gelten weiter.
+[extend]
+useDefault = true
+
+# Textkennungen des Spiels sind keine Schlüssel: In "W4_KAPI_MAX_0420, W4_WERB_..." liest die Regel „api“,
+# in "name_key": "UI_OBJ_..." das Wort „key“. Ausgenommen ist nur der Wert selbst, wenn er ganz aus so einer
+# Kennung besteht (Großbuchstaben, Ziffern, Unterstriche nach W0_ bis W4_, FI_ oder UI_, dazu ein Satzpunkt).
+[[allowlists]]
+description = "Textkennungen aus dem Drehbuch und ui.csv"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^(?:W[0-4]|FI|UI)(?:_[A-Z0-9]+)+\.?$''']
