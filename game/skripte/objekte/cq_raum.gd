@@ -229,7 +229,6 @@ func stufen_anwenden() -> void:
 			c.animation_prefix = praefix
 			if c.is_moving:
 				c._play_walk(c.position)
-		var dy := 0.0
 		var gestellt := false
 		if auf_treppe and praefix != "" and c.is_moving:
 			gestellt = _treppe_takt(c, st, praefix + "walk", runter, s)
