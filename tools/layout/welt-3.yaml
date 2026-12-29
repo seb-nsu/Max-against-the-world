@@ -306,13 +306,13 @@ kueche_orakel:
   farbe: '#b49a72'
   hintergrund: res://grafik/hintergruende/w3_bg_kueche_orakel_v02.png   # W3-R07 (drittes Glas ergänzt)
   hintergrund_nach:
-    R4: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # W3-R07b, Sparschwein zerbrochen
     W3_SPARSCHWEIN_ZERBROCHEN: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # R6-FA-12: schon zur Zeile W3_KUCH_NAR_0200_2
+    R4: res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v01.png   # die Oma hat die Scherben zusammengekehrt (cq_w3_kehren.gd)
   licht: "#f6f2e8"             # Simulation, warmes Küchenlicht (unter der Bildschirm-Toleranz) (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.72                 # Hinterkante y 285 an der Wand
   effekte:
-    - {art: flackern, pos: [138, 243], r: [24, 18], farbe: "#ffb347"}   # warmes Licht im Ofenfenster
+    - {art: flackern, pos: [138, 243], r: [24, 18], farbe: "#ffb347", z: 0}   # warmes Licht im Ofenfenster, hinter der Oma, wenn sie vorbeigeht
     - {art: bild, bild: res://grafik/ambiente/w3_eieruhr_v02.png, bilder: 4, pos: [439, 202], fps: 4}   # W3-B27 Eieruhr
     - {art: bild, bild: res://grafik/ambiente/w3_kuckucksuhr_v02.png, bilder: 8, pos: [212, 126], fps: 7, ablauf: einmalig, ruhe_sichtbar: true, pause: [25, 50]}   # W3-B39 Kuckucksuhr
     # W3-B38 Küchenradio spricht (Nachrichten RAD, Pixel auf der Leitung PIX); ab R4 aus dem Bild mit Scherben (AP-05)
@@ -341,7 +341,7 @@ kueche_orakel:
     sparschwein: {rect: [380, 114, 37, 28], gehe: [400, 334], vor: R4}   # ab R4 liegen nur noch Scherben
     glaeser_auf_dem_regal: {rect: [433, 110, 46, 32], gehe: [456, 330]}
     eieruhr: {rect: [426, 178, 26, 26], gehe: [440, 330]}
-    scherben: {rect: [428, 280, 56, 34], gehe: [456, 330], boden: true, nach: R4}   # erst nach dem Sparschwein (W3-R03-01)
+    scherben: {rect: [380, 330, 68, 28], gehe: [462, 334], boden: true, nach: R4}   # erst nach dem Sparschwein (W3-R03-01)
   ausgaenge:
     stadtstrasse: {rect: [487, 115, 76, 172], gehe: [525, 300]}
 buero_50:

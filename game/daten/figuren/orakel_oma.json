@@ -89,69 +89,34 @@
   },
   "kehren": {
    "von": 34,
-   "bilder": 51,
-   "ms": 90,
-   "schleife": false,
+   "bilder": 24,
+   "ms": 105,
+   "schleife": true,
    "folge": [
-    0,
-    0,
-    1,
-    2,
+    8,
+    9,
+    18,
     3,
-    4,
-    5,
+    12,
+    21,
+    22,
+    7,
+    0,
+    9,
+    10,
+    19,
+    12,
+    13,
     6,
     7,
     8,
-    9,
+    17,
     10,
     11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
+    4,
     21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40,
-    41,
-    42,
-    42,
-    42,
-    42,
-    42,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    0,
-    0
+    14,
+    7
    ]
   },
   "ofen": {
@@ -216,7 +181,7 @@
    ]
   },
   "stirn": {
-   "von": 85,
+   "von": 58,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -237,7 +202,7 @@
    ]
   },
   "zum_regal": {
-   "von": 90,
+   "von": 63,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -312,6 +277,147 @@
     2,
     1,
     0
+   ]
+  },
+  "gehen_leer": {
+   "von": 69,
+   "bilder": 11,
+   "ms": 95,
+   "schleife": true,
+   "schritt_px": 99
+  },
+  "gehen": {
+   "von": 80,
+   "bilder": 11,
+   "ms": 95,
+   "schleife": true,
+   "schritt_px": 88
+  },
+  "blech_ab": {
+   "von": 91,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "feger_holen": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "steht_leer": {
+   "von": 91,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    8
+   ]
+  },
+  "blech_auf": {
+   "von": 91,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    8,
+    7,
+    6,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "feger_weg": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  "feger_runter": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    7,
+    6,
+    5,
+    4,
+    3
+   ]
+  },
+  "feger_hoch": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "feger_unten": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    3
+   ]
+  },
+  "steht_feger": {
+   "von": 100,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    7
    ]
   }
  },

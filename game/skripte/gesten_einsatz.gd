@@ -20,6 +20,7 @@ extends RefCounted
 ##             teil_mit    wie teil, gleichzeitig mit dem Satz
 ##             am_ende     beginnt so viele Sekunden (4. Eintrag) vor dem Ende der Aufnahme (Moderwort
 ##                         niest erst auf „HAAATSCHIIII“); ohne Stimme gleich mit dem Satz
+##             regel       eigene Regie vor dem Satz (CQW3Kehren.vor_zeile: die Orakel-Oma kommt erst zu den Scherben)
 ##             vorlauf     beginnt so viele Sekunden (4. Eintrag) vor dem Satz und läuft in ihm weiter
 ##                         (Max gießt schon, wenn er „Gießen.“ sagt)
 ##           Die Zeilen-ID kann auch eine Folgeblase sein („W4_WERB_NAR_0160_2“).
@@ -702,6 +703,8 @@ static func zeile(id: String) -> void:
 			_nach(c, e[1], float(e[3]))
 		"dann":
 			c.geste(e[1], false, e[3])
+		"regel":
+			await CQW3Kehren.vor_zeile(id)
 
 
 ## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.

@@ -877,6 +877,7 @@ func _effekte_setzen() -> void:
 				n.add_child(m)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
+			n.z_index = int(e.get("z", 2))  # z 0: hinter den Figuren (Ofenfenster der Orakel-Küche)
 			for k in 2:
 				var p := Polygon2D.new()
 				var punkte := PackedVector2Array()

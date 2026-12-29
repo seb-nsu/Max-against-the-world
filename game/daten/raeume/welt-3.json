@@ -3943,7 +3943,8 @@
       24,
       18
      ],
-     "farbe": "#ffb347"
+     "farbe": "#ffb347",
+     "z": 0
     },
     {
      "art": "bild",
@@ -4021,8 +4022,8 @@
     }
    ],
    "hintergrund_nach": {
-    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png",
-    "W3_SPARSCHWEIN_ZERBROCHEN": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png"
+    "W3_SPARSCHWEIN_ZERBROCHEN": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png",
+    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v01.png"
    },
    "figuren": [
     {
@@ -4492,14 +4493,14 @@
      "script_name": "Scherben",
      "name_key": "UI_OBJ_SCHERBEN",
      "rect": [
-      428,
-      280,
-      56,
-      34
+      380,
+      330,
+      68,
+      28
      ],
      "gehe": [
-      456,
-      330
+      462,
+      334
      ],
      "ansehen": [
       {

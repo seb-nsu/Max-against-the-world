@@ -46,7 +46,8 @@ const ZEILE := {
 	"W3_KUCH_ORA_0160": ["ORA", "stirn", "halten_mit", 2.0],  # lange Pause, Handschuh an der Stirn
 	"W3_KUCH_ORA_0170": ["ORA", "zum_regal", "vor"],  # seufzt, zeigt zum Sparschwein im Regal (Max holt es selbst)
 	# W3_KUCH_NAR_0200 (Max nimmt das Sparschwein und schüttelt es): in welt_3.gd, _sparschwein_schuetteln
-	"W3_KUCH_ORA_0220": ["ORA", "haende_falten", "mit"],  # „Schicksal“; die Scherben liegen neben Max, nicht bei ihr
+	"W3_KUCH_MAX_0210": ["MAX", "talk", "regel"],  # weicht erst den Scherben aus; währenddessen holt die Oma den Feger
+	"W3_KUCH_ORA_0220": ["ORA", "kehren", "regel"],  # „kehrt zusammen“ und redet dabei (cq_w3_kehren.gd)
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)

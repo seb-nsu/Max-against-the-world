@@ -2246,7 +2246,9 @@ func option_orakel_oma_0150() -> bool:
 		return false
 	await _zettelchen_nehmen()
 	await _geben("rezeptkarte")
+	await CQW3Kehren.abwarten()
 	_loese("R4", ["W3_REGEL_2"])
+	CQW3Kehren.bilder_weg()
 	return false
 
 
@@ -2255,10 +2257,14 @@ func option_orakel_oma_0150() -> bool:
 func _sparschwein_faellt(blase: String) -> void:
 	if blase == "W3_KUCH_NAR_0200" or blase == "W3_KUCH_NAR_0200_1":
 		_sparschwein_schuetteln()
+	if blase == "W3_KUCH_MAX_0210":
+		CQW3Kehren.hingehen()
+	elif blase == "W3_KUCH_RAD_0230":
+		if Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
+			Spiel.zeile_gesagt.disconnect(_sparschwein_faellt)
+		CQW3Kehren.zurueckgehen()
 	if blase != "W3_KUCH_NAR_0200_2":
 		return
-	if Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
-		Spiel.zeile_gesagt.disconnect(_sparschwein_faellt)
 	if not _schwein_gefallen:
 		await _schwein_rutscht()
 
@@ -2281,6 +2287,7 @@ func _schwein_rutscht() -> void:
 		var t := _regal_leer.create_tween()
 		t.tween_interval(1.0)
 		t.tween_callback(_regal_leer.queue_free)
+	CQW3Kehren.platz_machen()
 
 
 ## Max holt das Sparschwein vom Regal und schüttelt es (Sebastian 25.12.2026: vorher blieb es oben stehen). Das
@@ -2337,7 +2344,7 @@ func _zettelchen_nehmen() -> void:
 	if not is_instance_valid(_zettelchen):
 		return
 	if mx is CQFigur and mx.hat_animation("aufheben") and not CQFigur.gesten_aus():
-		mx.schauen_zu(mx.position.x + 100.0)
+		mx.schauen_zu(_zettelchen.position.x)
 		mx.geste("aufheben", false)
 		await Spiel.get_tree().create_timer(mx.bild_zeit("aufheben", 4)).timeout
 	if is_instance_valid(_zettelchen):
@@ -2350,14 +2357,14 @@ func _sparschwein_schuetteln() -> void:
 		return
 	if E.cutscene_skipped or _raum_id() != "kueche_orakel":
 		return
-	# Pixel sitzt sonst genau da, wo gleich die Scherben liegen
+	# Pixel sitzt sonst da, wo gleich die Scherben liegen und Max ihnen ausweicht
 	var kater := C.get_character("Pixel") as CQFigur
-	if kater and kater.visible and absf(kater.position.x - 425.0) < 75.0:
-		kater.laufen_zu(Vector2(505, 336), 110.0)
+	if kater and kater.visible and kater.position.x > 290.0 and kater.position.x < 530.0:
+		kater.laufen_zu(Vector2(545, 338), 110.0)
 	var platz := Vector2(SCHWEIN_MITTE.x - SCHWEIN_HAND.x * absf(mx.scale.x), mx.position.y)
 	if mx.position.distance_to(platz) > 4.0:
 		await mx.laufen_zu(platz, 130.0)
-	if not Spiel.zeile_gesagt.is_connected(_sparschwein_faellt) or E.cutscene_skipped:
+	if _schwein_gefallen or E.cutscene_skipped:
 		return  # weggeklickt: Die Scherben liegen schon da
 	mx.schauen_zu(mx.position.x + 100.0)
 	mx.geste("sparschwein", false, CQFigur.GESTE_HALTEN)

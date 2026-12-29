@@ -1355,3 +1355,14 @@ Sebastian: „Wichtig ist, dass die neuen Animationen zur Szene passen und nicht
 - **Lange Sätze haben mehrere Teile.** Die Bewegung an der Tonspur ausrichten (`ffmpeg silencedetect`): Cicero zeigt 7 s, dann „Ich!“ mit der Hand auf der Brust. Als `statt_talk`, damit sie mit dem Satz endet.
 - **Was Max nimmt, muss im Raum fehlen.** Solange er telefoniert, hängt kein Hörer am Apparat (`w3_telefon_ohne_hoerer.png`).
 - **Bevor eine Bewegung herausgenommen oder ausgetauscht wird: Sebastian fragen.**
+
+## 65. Orakel-Oma kehrt: eine Geste mit Weg (29. Dezember 2026)
+
+Sebastian fragte, was von Story und Charakter her besser ist. Die Zeilen davor („Ich hab Kehrblech und Besen schon rausgestellt“) und die Regie („kehrt zusammen“) entscheiden, nicht der Aufwand.
+
+- **Fehlt der Weg, den Weg bauen, nicht die Geste streichen.** Vier PixelLab-Läufe (7 Generierungen) reichten für zwei Gänge (leere Hände, mit Feger und Schaufel) und das Bücken.
+- **Gang aus dem bereinigten Standbild:** Ein aufrechtes Bild nehmen, Gegenstände vorher sauber hinein- oder herausmalen, 20 Bilder „walking in place“ bestellen. Nach 11 Bildern schließt sich der Kreis von selbst (Bild 11 gleich Bild 0).
+- **Gegenstände haben im Raum einen Ort.** Das Blech steht so lange auf dem Herd, das Kehrblech fehlt an der Wand, solange sie es hat (`w3_backblech.png`, `w3_kehrblech_weg.png`). Der Standpunkt ist so gewählt, dass die Hand genau auf dem gemalten Gegenstand liegt.
+- **Texte danach mitlesen.** Max sagt später „Sie hat sie noch nicht weggefegt“ und „Eine Scherbe sieht aus wie ein Herz. Die lässt sie bestimmt liegen“. Darum bleibt ein Häufchen, und eine Scherbe ist jetzt wirklich ein Herz.
+- **Lichteffekte vor den Figuren fallen erst auf, wenn jemand vorbeigeht.** `flackern` kennt jetzt `z: 0` (hinter den Figuren).
+- **Regie über mehrere Zeilen** steht in einer eigenen Klasse (`cq_w3_kehren.gd`), die Gestentabelle ruft sie mit der Art `regel`. Dreimal prüfen: normal, schnell geklickt, übersprungen.

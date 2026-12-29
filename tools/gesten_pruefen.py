@@ -19,7 +19,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 SPIEL = WURZEL / "game"
 ARTEN = {"vor", "vor_frei", "vor_rede", "mit", "statt_talk", "bleibt", "halten", "halten_mit", "bleibt_mit", "teil", "teil_mit",
-         "am_ende", "vorlauf", "nach", "dann"}
+         "am_ende", "vorlauf", "nach", "dann", "regel"}
 # Bild-Varianten einer Figur (CQFigur.grafik_laden(variante)); ihre Bewegungen zählen mit
 VARIANTEN = {
     "sobek": ["sobek_land"],
