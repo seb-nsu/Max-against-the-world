@@ -1328,3 +1328,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Übergabe zwischen den Händen braucht ein eigenes Bild.** Tauschen Hammer und Meißel von einem Bild zum nächsten die Hände, sieht man das sofort, auch in kleiner Größe.
 - **Sitzende Figuren nicht umdrehen lassen.** Zappmann sitzt nicht in der Mitte seines Bildes. Dreht er sich zu Max, springt er auf dem Sofa zur Seite. Wer etwas übergeben bekommt, stellt sich deshalb auf die Seite, zu der die Figur schon schaut.
 - **Unbewegliche Requisiten in zwei Teile schneiden.** Der Wurfhebel ist jetzt Gestell und Balken. Der Balken dreht sich um die Achse, und in Ruhe sieht es genau aus wie das alte Bild.
+
+## 62. Katzengang und Testprobe (29. Dezember 2026)
+
+- **Gemalte Beine drehen, nicht scheren.** In der ersten Katzen-Probe wurden Minkas Beine bei großem Ausschlag geschert und dabei lang und dünn („Nudelbeine“). Gedreht mit gleicher Breite quer zum Bein bleibt die Form, die Pfote bleibt auf der Bodenlinie (`tools/nacharbeit/katzen_gang_probe.py`).
+- **Die Beinlänge begrenzt die Schrittweite.** Ohne Rutschen schafft ein Bein in der Standphase etwa die eigene Länge mal tan(30 bis 40 Grad) nach jeder Seite. Bei Pixel (Beine ~14 px) sind das 24 bis 32 px je Zyklus, bei Minka (~20 px) 32 bis 40 px. Größere `schritt_px` (PR 184: 42 bzw. 52) gehen nur, wenn die gemalten Beine weiter ausgreifen.
+- **Beim Trab `schritt_px` messen, nicht rechnen.** Der gerechnete Wert lag in der Probe um ein Fünftel über dem gemessenen (gedrehte Pfoten verschieben die unterste Pixelreihe).
+- **Ein Test schützt eine Regel erst, wenn er bei kaputtem Code anschlägt.** `tools/mutanten.py` zeigte, dass die Grenzen des Beinfaktors ungeprüft waren, obwohl alle Tests grün waren.
+- **Nach einem Wechsel des Zweigs vor den Godot-Tests importieren.** Mit veraltetem Klassen-Cache meldete `godot_tests.py --nur einheit` „Identifier CQDemo not declared“, obwohl der Code stimmte. `godot --headless --path game --import` behebt es.
