@@ -119,6 +119,10 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - Aseprite Wizard 9.8.0 (MIT): https://github.com/viniciusgerevini/godot-aseprite-wizard. `.aseprite`-Import für Effekte und Objekte.
 - aseprite-mcp (MIT): https://github.com/diivi/aseprite-mcp und godot-ai (MIT, ab Godot 4.7): https://github.com/hi-godot/godot-ai. Nur am PC, noch nicht installiert.
 
+**Katzengang und Testprobe** (29.12.2026)
+- cayden970207/nb3-pixel-craft, Commit `1da0fe1`, Code MIT (Figuren CC0, Spielbilder des Autors ausgenommen): https://github.com/cayden970207/nb3-pixel-craft. Aus `tools/build_quad_mannequins.py` die Idee des Viertakt-Gangs (Beine je eine Viertelperiode versetzt, Pfote in der Standphase gleichmäßig nach hinten, Körper wippt zweimal je Zyklus) und des Trabs mit diagonalen Paaren; neu geschrieben in `tools/nacharbeit/katzen_gang_probe.py`, nichts ausgeführt.
+- cranebeaker/coop-anything, Commit `0d47b39`, MIT: https://github.com/cranebeaker/coop-anything. Aus `tools/mutants` die Tabelle Mutant → Test mit Lauf ohne Mutant vorab; neu geschrieben in `tools/mutanten.py`, ohne Schalter im ausgelieferten Code.
+
 **Geprüft und verworfen**
 - Synfig Studio: bringt gegenüber dem eigenen Teile-Rig nichts und erzeugt Zwischenfarben außerhalb der Palette.
 - NVIDIA Audio2Face: für 3D-Gesichter, läuft nicht auf der Radeon im PC; für einen Mund von 2 bis 3 Pixeln reicht eine Lautstärke-Kurve.
