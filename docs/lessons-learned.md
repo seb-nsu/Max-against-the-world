@@ -1235,3 +1235,10 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Beim Trab `schritt_px` messen, nicht rechnen.** Der gerechnete Wert lag in der Probe um ein Fünftel über dem gemessenen (gedrehte Pfoten verschieben die unterste Pixelreihe).
 - **Ein Test schützt eine Regel erst, wenn er bei kaputtem Code anschlägt.** `tools/mutanten.py` zeigte, dass die Grenzen des Beinfaktors ungeprüft waren, obwohl alle Tests grün waren.
 - **Nach einem Wechsel des Zweigs vor den Godot-Tests importieren.** Mit veraltetem Klassen-Cache meldete `godot_tests.py --nur einheit` „Identifier CQDemo not declared“, obwohl der Code stimmte. `godot --headless --path game --import` behebt es.
+
+## 54. Bildszenen statt Erzählsatz (24. Dezember 2026, Review R6-W4-215)
+
+- Sturz in den Bottich und Albtraum: Schlüsselbild mit PixelLab `edit_image_pro_flash` aus dem vorhandenen Bild ändern, dann `animate_image_pixminimax` zwischen erstem und letztem Bild. Bis 256 × 256 klappt das auch mit einem Ausschnitt des Raums.
+- Solange eine Bildszene Max und Pixel selbst zeichnet, die echten Figuren ganz ausblenden (`visible`), sonst stehen sie doppelt da. Ein Raumbild als Kulisse gehört auf z −1, sonst verdeckt es die Nebenfiguren.
+- Die Erzählzeile steht oben bei y = 52. Spielt die Szene dort, `Spiel.erzaehl_y` für ihre Dauer umsetzen.
+- Bilder derselben Figur aus verschiedenen Gesten haben verschiedene Fußhöhen in der Zelle: vor dem Einbau die Unterkanten messen.

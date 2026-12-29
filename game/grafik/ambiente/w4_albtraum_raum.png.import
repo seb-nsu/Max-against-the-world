@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1vehiwq1ve7c"
-path="res://.godot/imported/w4_deckel.png-b88b40240c7f6612ccd9d35506fe562a.ctex"
+uid="uid://dblyjp5jfntwv"
+path="res://.godot/imported/w4_albtraum_raum.png-415defdf5991d57727c04af14cd10159.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://grafik/ambiente/w4_deckel.png"
-dest_files=["res://.godot/imported/w4_deckel.png-b88b40240c7f6612ccd9d35506fe562a.ctex"]
+source_file="res://grafik/ambiente/w4_albtraum_raum.png"
+dest_files=["res://.godot/imported/w4_albtraum_raum.png-415defdf5991d57727c04af14cd10159.ctex"]
 
 [params]
 

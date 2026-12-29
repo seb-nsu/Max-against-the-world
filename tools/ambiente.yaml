@@ -485,13 +485,6 @@ W4-B29:
   raster: 7x1
   anker: zelle
   hoehe: 150
-W4-B32:
-  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B32_deckel.png
-  ziel: w4_deckel
-  raum: w4_bg_fondue_fabrik_v01.png
-  raster: 6x1
-  breite: 106
-  anker: zelle
 W4-B35:
   quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B35_stinkwolke.png
   ziel: w4_stinkwolke

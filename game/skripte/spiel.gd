@@ -443,11 +443,16 @@ func kamera_zurueck() -> void:
 	C.camera_owner = C.player
 
 
+const ERZAEHL_OBEN := 52
+## Oberkante der Erzählzeile; eine Bildszene setzt sie um, wenn sie oben spielt (CQW4Szenen)
+var erzaehl_y := ERZAEHL_OBEN
+
+
 ## Regiezeilen (NAR) als kurze Erzählzeile oben im Bild, ohne Klick: Was passiert, erfährt der
 ## Spieler so auch dort, wo es noch keine Animation gibt (Review Fund 18; vorher eine Sekunde Pause
 ## ohne Text). Blendet nach der Lesezeit aus.
 func _erzaehlen(text: String) -> void:
-	await text_ueber_bild("[i]%s[/i]" % text)
+	await text_ueber_bild("[i]%s[/i]" % text, {"y": erzaehl_y})
 
 
 ## Text über allem, auch über den Abspann-Fotos (Ebene 60): Erzählzeilen, das Lied im Abspann und Zeilen, die über
