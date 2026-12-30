@@ -43,6 +43,9 @@ const ZEILE := {
 	# Thronsaal: Zaubern und Niesen nur bis zum Niesen (Entscheidung 5)
 	"W1_THRO_MOD_0050": ["MOD", "zaubern", "mit"],  # violetter Funke an die Decke
 	"W1_THRO_MOD_0250": ["MOD", "niesen", "am_ende", 1.3],  # R13, der Stab fliegt
+	"W1_DORF_ROT_0960": ["ROT", "klemmbrett", "vor_dann", "klemmbrett_ruhe"],  # hält ein Klemmbrett hin
+	"W1_DORF_ROT_0980": ["ROT", "klemmbrett_weg", "dann", "idle"],  # „Trinkgeld wäre lieb“
+	"W1_BERG_GRI_0550": ["GRI", "vertrag", "vor_dann", "vertrag_ruhe"],  # hält den Tarifvertrag hin
 	# <reden_pose> Redegesten aus tools/reden_gesten.py (AP-02), nicht von Hand ändern
 	"W1_ABS_ALW_0080": ["ALW", "kochbuch", "mit"],  # Du kannst nicht vorbei! An mir. Ich mei…
 	"W1_HOGG_ALW_0050": ["ALW", "kochbuch", "mit"],  # Ah, ein neuer Durchgefallener! Willkomm…

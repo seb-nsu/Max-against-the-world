@@ -88,8 +88,11 @@ func licht_bringen() -> void:
 	)
 	if not Zustand.ist("W1_GOBLIN_LICHT"):
 		await Spiel.abgeben("Leuchttrank")
+		C.Grimmzahn.ablegen("vertrag_weg")  # der Vertrag wandert aus seiner Hand ins Inventar
 		await Spiel.geben("Tarifvertrag")
 		Zustand.setze("W1_GOBLIN_LICHT")
+	else:
+		C.Grimmzahn.ablegen("vertrag_weg")
 
 
 ## Weg A, zweiter Teil: Ketchup als Blut (0570–0590), dann das Arbeitslied.

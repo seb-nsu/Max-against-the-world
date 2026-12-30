@@ -1424,6 +1424,8 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Eine Pose hält so lange, wie noch jemand von ihr redet.** Waldemar stand nach seinem Satz schon wieder, der Zuber war weg, und danach hieß es „Die Füße im Eimer“ und „Der Troll badet“. Vor dem Einbau die nächsten Sätze und die Ansehen-Zeilen der Szene lesen. Jetzt hat er eine eigene Ruhe- und Redebewegung im Bad (`bad_ruhe`, `bad_ruhe_reden`), und `baden()` setzt sie auch beim nächsten Betreten.
 - **Braucht eine Geste Platz, rücken die anderen vorher.** Pixel und Max standen genau dort, wo der Zuber hinkommt. Plätze der Reihe (`BRUECKE_VERSATZ`) und Gesprächsplatz nach der breitesten Pose wählen, nicht nach dem Stand.
 - **Wer an einer großen Figur vorbeigeht, braucht einen Weg vor ihr.** Waldemar verschwand hinter der XXL-Ziege und sprang dann vor sie. Der Weg muss ihre Höhe kreuzen, bevor sich die Bilder überdecken.
+- **Wird etwas hingehalten, bleibt es draußen, bis es jemand nimmt oder wegsteckt.** Rotkäppchens Klemmbrett und Grimmzahns Vertrag standen in der Regie, zu sehen war nichts. Muster: `vor_dann` mit eigener Ruhe- und Redebewegung, danach `ablegen()`, auch für die übersprungene Szene.
+- **Ein langer Weg braucht ein Ende im Bild, nicht am Ziel.** Die XXL-Ziege lief 1.100 Pixel, Max stand davon sieben Sekunden stumm vor leerem Platz. Warten, bis sie aus dem Bild ist (`_ziege_aus_dem_bild`), dann weiter.
 - **Zu „Hier. …“ gehört eine Hand.** Bei 13 Übergaben blieben Max' Hände in den Taschen, weil Regeln aus `welt_N.gd` das allgemeine Reichen überspringen.
 
 **Technik**

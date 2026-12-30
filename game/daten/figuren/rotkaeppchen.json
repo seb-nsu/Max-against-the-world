@@ -1,6 +1,6 @@
 {
  "bild": [
-  102,
+  146,
   168
  ],
  "animationen": {
@@ -134,6 +134,78 @@
     5,
     5,
     5
+   ]
+  },
+  "klemmbrett": {
+   "von": 51,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "klemmbrett_ruhe": {
+   "von": 59,
+   "bilder": 2,
+   "ms": 740,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "klemmbrett_ruhe_reden": {
+   "von": 61,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "klemmbrett_weg": {
+   "von": 51,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
    ]
   }
  }

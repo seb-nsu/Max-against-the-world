@@ -112,7 +112,7 @@ position = Vector2(60, 250)
 position = Vector2(960, 290)
 
 [node name="CharacterGoblin1 *" parent="Characters" unique_id=884556655 instance=ExtResource("15_46rqw")]
-position = Vector2(880, 285)
+position = Vector2(858, 285)
 
 [node name="CharacterGoblin2 *" parent="Characters" unique_id=114347316 instance=ExtResource("16_0s1m8")]
 position = Vector2(1040, 292)

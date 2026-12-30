@@ -377,6 +377,7 @@ func _lieferung(an: bool) -> void:
 	var pos := get_marker_position("Lieferung")
 	var rechts := Vector2(width - 10.0, pos.y + 16.0)
 	if has_character("Rotkaeppchen"):
+		await C.Rotkaeppchen.ablegen("klemmbrett_weg")  # nur, wenn die Szene übersprungen wurde
 		if Spiel.testmodus or E.cutscene_skipped:
 			Spiel.figur_hier("Rotkaeppchen", false)
 		else:
@@ -395,8 +396,22 @@ func _lieferung(an: bool) -> void:
 			var tempo := 80.0
 			if natuerlich > 0.0:
 				tempo = minf(tempo, natuerlich * CQFigur.BEINE_MAX)
-			await C.XxlZiege.laufen_zu(ziel, tempo)
+			C.XxlZiege.laufen_zu(ziel, tempo)
+			await _ziege_aus_dem_bild()
 	_zustand_anwenden()
+
+
+## Der Weg zu ihrem Platz ist über 1.100 px lang. Ist sie aus dem Bild, geht es weiter (30.12.2026: Max stand sieben
+## Sekunden stumm vor leerem Platz). Max schaut ihr nach, sobald sie an ihm vorbei ist.
+func _ziege_aus_dem_bild() -> void:
+	var z := C.XxlZiege as CQFigur
+	while is_instance_valid(z) and z.laeuft_gerade() and not E.cutscene_skipped:
+		if is_instance_valid(C.Max) and z.position.x < C.Max.position.x - 30.0:
+			C.Max.schauen_zu(z.position.x)
+		var links := (get_viewport().get_canvas_transform().affine_inverse() * Vector2.ZERO).x
+		if z.global_position.x < links - 110.0:
+			return
+		await get_tree().process_frame
 
 
 const WELT_1 := preload("res://skripte/welt_1.gd")

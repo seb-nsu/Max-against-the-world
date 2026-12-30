@@ -9,7 +9,10 @@ extends RefCounted
 ##             vor         Geste abwarten, dann die Sprechblase
 ##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
 ##             vor_rede    erst die Geste, dann ist der 4. Eintrag die Redebewegung des Satzes
+##             vor_dann    erst die Geste, danach neue Ruhe-Bewegung (4. Eintrag, mit eigenem Reden), etwa
+##                         Rotkäppchen mit dem Klemmbrett
 ##             mit         Geste und Sprechblase gleichzeitig
+##             dann        wie mit, danach neue Ruhe-Bewegung (4. Eintrag)
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
 ##                         Geste kommt, die Figur losläuft oder die Szene endet (Max sitzt auf dem Hebel)
@@ -696,6 +699,8 @@ static func zeile(id: String) -> void:
 		"vor_rede":  # erst die Geste, dann redet sie in der Bewegung e[3] (Fährmann mit der Dose)
 			await c.geste(e[1])
 			c.rede_geste(e[3])
+		"vor_dann":
+			await c.geste(e[1], true, e[3])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":

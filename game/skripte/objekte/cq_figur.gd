@@ -997,9 +997,18 @@ func sitzt_im_bad() -> bool:
 
 ## Neue Ruhe-Bewegung; gibt es dazu ein eigenes Reden („bad_ruhe_reden“), gilt es mit
 func _neue_ruhe(anim: String) -> void:
+	var vorher := String(idle_animation) + "_reden"
 	idle_animation = anim
 	if hat_animation(anim + "_reden"):
 		talk_animation = anim + "_reden"
+	elif String(talk_animation) == vorher:
+		talk_animation = "talk"
+
+
+## Legt weg, was die Figur seit einer Zeile in der Hand hält (Klemmbrett, Vertrag). Ohne Gesten nur die Ruhe.
+func ablegen(anim: String) -> void:
+	if String(idle_animation) != "idle":
+		await geste(anim, true, "idle")
 
 
 ## Beendet eine gehaltene Geste (GESTE_HALTEN) oder bricht eine laufende ab.

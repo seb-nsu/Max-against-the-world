@@ -450,10 +450,11 @@ bergwerk:
     von_zauberwald: [60, 250]
   figuren:
     grimmzahn: [960, 290]
-    goblin_1: [880, 285]
+    goblin_1: [858, 285]        # 30.12.2026: 22 px nach links, sonst stand Max zwischen ihm und Grimmzahns Streikschild
     goblin_2: [1040, 292]
   gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
-    goblin_1: [806, 288]
+    grimmzahn: [893, 292]
+    goblin_1: [784, 288]
     goblin_2: [1116, 294]
   # Drei stumme Streik-Goblins an der Streikposten-Linie (Größe wie Figuren dort, Skala 0.72), Kaffeemaschine auf der Kiste
   vordergrund:
