@@ -1383,7 +1383,7 @@ Alle 1.034 Bewegungen einzeln und vergrößert angesehen, dazu `tools/sprite_pru
 
 ## 67. Zweite Runde: jede Geste mit ihrem Satz im Raum (30. Dezember 2026)
 
-Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. Danach wurden die 65 Szenen der Animationsseite neu aufgenommen und Bild für Bild angesehen. 107 Blätter sind geändert, mit 173 PixelLab-Generierungen.
+Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. Danach wurden 75 Szenen für die Animationsseite aufgenommen und Bild für Bild angesehen. 108 Figuren sind geändert, mit 219 PixelLab-Generierungen.
 
 **Bilder**
 - **Zwischenbilder kosten wenig.** `animate_image_pixminimax` mit festem ersten und letzten Bild liefert für eine Generierung acht Bilder; mit „slow motion“ im Text liegen sie gleichmäßig verteilt. Zwei oder drei davon machen aus einem Sprung eine Bewegung. Zehn Aufträge laufen gleichzeitig.
