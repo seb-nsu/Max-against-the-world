@@ -450,17 +450,20 @@ bergwerk:
     von_zauberwald: [60, 250]
   figuren:
     grimmzahn: [960, 290]
-    goblin_1: [858, 285]        # 30.12.2026: 22 px nach links, sonst stand Max zwischen ihm und Grimmzahns Streikschild
+    goblin_1: [815, 285]        # 30.12.2026: weiter links, sonst stand Max zwischen ihm und Grimmzahns Streikschild,
+                                # und beim Arbeitslied ging die Spitzhacke durch Max' Füße (reicht 53 px nach vorn)
     goblin_2: [1040, 292]
   gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
     grimmzahn: [893, 292]
-    goblin_1: [784, 288]
+    goblin_1: [893, 292]          # vor ihm, außer Reichweite der Spitzhacke
     goblin_2: [1116, 294]
+  blick:
+    goblin_1: rechts              # sonst drehte er sich zu Max und schlug nach links auf Pixel
   # Drei stumme Streik-Goblins an der Streikposten-Linie (Größe wie Figuren dort, Skala 0.72), Kaffeemaschine auf der Kiste
   vordergrund:
-    streik_goblin_1: {bild: res://grafik/props/streik_goblin_1.png, pos: [700, 258]}   # P15: auf Spielgröße (0,72) vorgerechnet, Umriss in Raumfarbe
-    streik_goblin_3: {bild: res://grafik/props/streik_goblin_3.png, pos: [765, 258]}
-    streik_goblin_2: {bild: res://grafik/props/streik_goblin_2.png, pos: [822, 258]}
+    streik_goblin_1: {bild: res://grafik/props/streik_goblin_1.png, pos: [661, 258]}   # P15: auf Spielgröße (0,72) vorgerechnet, Umriss in Raumfarbe
+    streik_goblin_3: {bild: res://grafik/props/streik_goblin_3.png, pos: [719, 258]}
+    streik_goblin_2: {bild: res://grafik/props/streik_goblin_2.png, pos: [774, 258]}
     kaffeemaschine: {bild: res://grafik/props/kaffeemaschine.png, pos: [900, 192]}
   alias:
     lore: loren
@@ -468,8 +471,8 @@ bergwerk:
     goblin_arbeiter_2: goblin_2
   hotspots:
     loren: {rect: [205, 172, 185, 65], gehe: [300, 262], name: Loren}
-    streikschilder: {rect: [678, 105, 190, 90], gehe: [770, 262], name: Streikschilder}
-    streikposten: {rect: [660, 195, 190, 77], gehe: [640, 280], name: Streikposten}   # Linie und die drei Streik-Goblins
+    streikschilder: {rect: [678, 105, 190, 90], gehe: [728, 262], name: Streikschilder}
+    streikposten: {rect: [640, 195, 152, 77], gehe: [622, 280], name: Streikposten}   # Linie und die drei Streik-Goblins
     kaffeemaschine: {rect: [870, 170, 62, 65], gehe: [900, 262], name: Kaffeemaschine}
     fackeln: {rect: [395, 90, 470, 22], gehe: [630, 262], name: Fackeln}
   props:

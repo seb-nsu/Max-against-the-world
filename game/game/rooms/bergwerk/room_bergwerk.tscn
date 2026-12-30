@@ -56,15 +56,15 @@ interaction_polygon = PackedVector2Array(-92.5, -32.5, 92.5, -32.5, 92.5, 32.5, 
 position = Vector2(773, 150)
 description = "UI_OBJ_STREIKSCHILDER"
 baseline = 45
-walk_to_point = Vector2(-3, 112)
+walk_to_point = Vector2(-45, 112)
 interaction_polygon = PackedVector2Array(-95, -45, 95, -45, 95, 45, -95, 45)
 
 [node name="Streikposten" parent="Hotspots" unique_id=1207669041 instance=ExtResource("7_qdpn0")]
-position = Vector2(755, 233.5)
+position = Vector2(716, 233.5)
 description = "UI_OBJ_STREIKPOSTEN"
 baseline = 38
-walk_to_point = Vector2(-115, 46.5)
-interaction_polygon = PackedVector2Array(-95, -38.5, 95, -38.5, 95, 38.5, -95, 38.5)
+walk_to_point = Vector2(-94, 46.5)
+interaction_polygon = PackedVector2Array(-76, -38.5, 76, -38.5, 76, 38.5, -76, 38.5)
 
 [node name="Kaffeemaschine" parent="Hotspots" unique_id=441604541 instance=ExtResource("8_m4nxd")]
 position = Vector2(901, 202.5)
@@ -112,7 +112,7 @@ position = Vector2(60, 250)
 position = Vector2(960, 290)
 
 [node name="CharacterGoblin1 *" parent="Characters" unique_id=884556655 instance=ExtResource("15_46rqw")]
-position = Vector2(858, 285)
+position = Vector2(815, 285)
 
 [node name="CharacterGoblin2 *" parent="Characters" unique_id=114347316 instance=ExtResource("16_0s1m8")]
 position = Vector2(1040, 292)

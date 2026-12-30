@@ -27,7 +27,7 @@
   "gepard": {"brust": 50, "fuss": [-6.0, 22.0], "boden": 0, "atmen": false, "schatten": true},
   "gepard_liegt": {"brust": 24, "fuss": [-5.5, 64.5], "boden": 0, "atmen": true, "schatten": true},
   "gerd_glueck": {"brust": 86, "fuss": [2.5, 14.5], "boden": 0, "atmen": false, "schatten": true},
-  "goblin_1": {"brust": 70, "fuss": [3.0, 12.0], "boden": 0, "atmen": false, "schatten": true},
+  "goblin_1": {"brust": 85, "fuss": [3.0, 12.0], "boden": 0, "atmen": false, "schatten": true},
   "goblin_2": {"brust": 79, "fuss": [-6.5, 20.5], "boden": 0, "atmen": false, "schatten": true},
   "gollo": {"brust": 64, "fuss": [-17.5, 43.5], "boden": 0, "atmen": false, "schatten": true},
   "grimmzahn": {"brust": 122, "fuss": [-4.5, 23.5], "boden": 0, "atmen": false, "schatten": true},

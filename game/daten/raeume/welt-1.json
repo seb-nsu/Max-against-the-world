@@ -6005,21 +6005,21 @@
     "streik_goblin_1": {
      "bild": "res://grafik/props/streik_goblin_1.png",
      "pos": [
-      700,
+      661,
       258
      ]
     },
     "streik_goblin_3": {
      "bild": "res://grafik/props/streik_goblin_3.png",
      "pos": [
-      765,
+      719,
       258
      ]
     },
     "streik_goblin_2": {
      "bild": "res://grafik/props/streik_goblin_2.png",
      "pos": [
-      822,
+      774,
       258
      ]
     },
@@ -6152,12 +6152,13 @@
      "id": "goblin_1",
      "script_name": "Goblin1",
      "pos": [
-      858,
+      815,
       285
      ],
+     "blick": "rechts",
      "gehe": [
-      784,
-      288
+      893,
+      292
      ]
     },
     {
@@ -6226,7 +6227,7 @@
       90
      ],
      "gehe": [
-      770,
+      728,
       262
      ],
      "ansehen": [
@@ -6252,13 +6253,13 @@
      "script_name": "Streikposten",
      "name_key": "UI_OBJ_STREIKPOSTEN",
      "rect": [
-      660,
+      640,
       195,
-      190,
+      152,
       77
      ],
      "gehe": [
-      640,
+      622,
       280
      ],
      "ansehen": [

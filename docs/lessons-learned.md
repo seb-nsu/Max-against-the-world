@@ -1383,10 +1383,11 @@ Alle 1.034 Bewegungen einzeln und vergrößert angesehen, dazu `tools/sprite_pru
 
 ## 67. Zweite Runde: jede Geste mit ihrem Satz im Raum (30. Dezember 2026)
 
-Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. Danach wurden 75 Szenen für die Animationsseite aufgenommen und Bild für Bild angesehen. 108 Figuren sind geändert, mit 219 PixelLab-Generierungen.
+Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. Danach wurden 75 Szenen für die Animationsseite aufgenommen und Bild für Bild angesehen. 108 Figuren sind geändert, mit 227 PixelLab-Generierungen.
 
 **Bilder**
 - **Zwischenbilder kosten wenig.** `animate_image_pixminimax` mit festem ersten und letzten Bild liefert für eine Generierung acht Bilder; mit „slow motion“ im Text liegen sie gleichmäßig verteilt. Zwei oder drei davon machen aus einem Sprung eine Bewegung. Zehn Aufträge laufen gleichzeitig.
+- **Ausholen ganz erzeugen lassen.** Bild davor und Bild danach festlegen, die Bewegung mit Händen am Griff beschreiben, 16 Bilder, eine Generierung. Das ergab für Goblin 1 saubere Hände, wo das Flicken einzelner Bilder dreimal nicht reichte.
 - **Hände im Paket neu malen.** Vier Hände passen in ein Bild von 96 × 96, eine Generierung für alle vier.
 - **Eigene Umfärbungen nachprüfen.** Beim Angleichen an die Palette rutschen Hautpixel in fremde Farben. Der Käsemann bekam so goldene Fingerränder, weil die Maskenfarbe die nächste war.
 - **Wächst ein Blatt um eine Zeile, braucht die JSON-Datei `spalten`.** Sonst zählt das Spiel die Zellen falsch.
@@ -1428,6 +1429,7 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Ein langer Weg braucht ein Ende im Bild, nicht am Ziel.** Die XXL-Ziege lief 1.100 Pixel, Max stand davon sieben Sekunden stumm vor leerem Platz. Jetzt redet er, sobald sie an ihm vorbei ist, und die Szene endet, wenn sie aus dem Bild ist (`_ziege_aus_dem_bild`).
 - **Wege neben den Sätzen laufen lassen.** Der Kommissar ging erst zur Hyäne, als alle fertig geredet hatten: fast 14 Sekunden stumm, und er stand dabei hinter Max. Jetzt kommt er während ihres Satzes, Max macht ihm Platz, und seine Geste (Griff in den Nacken) sitzt an der Stelle, wo er neben ihr steht. Vorher lief sie außerhalb des Bildes.
 - **Zwei Gegenstände nacheinander:** `Spiel.geben_beide()`, sonst geht die Leiste zweimal auf und alle warten fünf Sekunden.
+- **Wer mit Werkzeug ausholt, braucht vorn und hinten Platz.** Goblin 1 schlug beim Arbeitslied auf Max' Füße; nach links gedreht, traf er Pixel. Reichweite aus dem Blatt messen (hier 53 Pixel nach vorn), dann Figur, Gesprächsplatz und Kulisse danach stellen und die Richtung im Layout festlegen (`blick`).
 - **Zu „Hier. …“ gehört eine Hand.** Bei 13 Übergaben blieben Max' Hände in den Taschen, weil Regeln aus `welt_N.gd` das allgemeine Reichen überspringen.
 
 **Technik**
