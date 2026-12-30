@@ -53,12 +53,27 @@ class Blatt:
         z, s = divmod(k, self.spalten)
         return self.bild[z * self.h : (z + 1) * self.h, s * self.b : (s + 1) * self.b]
 
+    def umpacken(self, b: int, h: int, spalten: int) -> None:
+        """Größere Zellen: alter Inhalt unten in der Mitte, denn dort steht die Figur."""
+        zellen = [self.zelle(k) for k in range(self.zahl())]
+        neu = np.zeros((-(-len(zellen) // spalten) * h, spalten * b, 4), np.uint8)
+        for k, z in enumerate(zellen):
+            y, x = k // spalten * h + h - self.h, k % spalten * b + (b - self.b) // 2
+            neu[y : y + self.h, x : x + self.b] = z
+        self.bild, self.b, self.h, self.spalten = neu, b, h, spalten
+        self.daten["bild"] = [b, h]
+
 
 def einbauen(fig: str, kennung: list) -> None:
     alt, neu = (Blatt(*(git("cat-file", "blob", k, text=False) for k in paar)) for paar in kennung)
     pfade = [WURZEL / BLATT.format(fig), WURZEL / WERTE.format(fig)]
     ist = Blatt(*(p.read_bytes() for p in pfade))
-    if (ist.b, ist.h, ist.spalten) != (neu.b, neu.h, neu.spalten):
+    masse = (neu.b, neu.h, neu.spalten)
+    if (alt.b, alt.h, alt.spalten) != masse and neu.b >= alt.b and neu.h >= alt.h:
+        if (ist.b, ist.h, ist.spalten) == (alt.b, alt.h, alt.spalten):
+            ist.umpacken(*masse)
+        alt.umpacken(*masse)
+    if (ist.b, ist.h, ist.spalten) != masse:
         print(f"{fig}: Blatt inzwischen neu gepackt, nichts angefasst")
         return
     if ist.zahl() < neu.zahl():
