@@ -1387,7 +1387,14 @@ func _duell_pruefen() -> void:
 	):
 		return
 	_hofstaat_verneigt_sich()  # neben dem Satz
-	await _szene(["W2_DUEL_NAR_0280", "W2_DUEL_HOF_0290"])
+	await _szene(
+		[
+			Spiel.z_erste("NAR", "W2_DUEL_NAR_0280"),
+			_hofkater_zaehlt,
+			Spiel.z_rest("NAR", "W2_DUEL_NAR_0280"),
+			"W2_DUEL_HOF_0290"
+		]
+	)
 	_hofkater_zieht_ab()  # nicht abwarten: Pixel kommentiert, während der Kater geht (0300)
 	await _szene(["W2_DUEL_PIX_0300", "W2_DUEL_MAX_0310", "W2_DUEL_PIX_0320"])
 	Zustand.loese("R2b")
@@ -1405,6 +1412,17 @@ func _hofstaat_verneigt_sich() -> void:
 			var f := C.get_character(k) as CQFigur
 			if f and f.hat_animation("verneigen"):
 				f.geste("verneigen", false)
+
+
+## „Der Hofkater zählt nach. Dreimal.“: Die Kamera ist schon bei ihm, der Schwanz zuckt (30.12.2026: vorher stand
+## der Satz über dem leeren linken Saal).
+func _hofkater_zaehlt() -> void:
+	if CQFigur.gesten_aus() or not R.current.has_character("Hofkater"):
+		return
+	var kater := C.get_character("Hofkater") as CQFigur
+	if kater:
+		await Spiel.kamera_zu(kater.global_position.x, 290.0)
+		kater.geste("schwanz_zucken", false)
 
 
 ## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Den
@@ -1555,100 +1573,12 @@ func _beamter_schlaeft() -> void:
 
 func _formularberg_wirbel(blase: String) -> void:
 	if blase == "W2_BUER_NAR_0420":
-		_socke_wirbelt()
+		CQW2Fluege.socke_wirbelt()
 	if blase != "W2_BUER_NAR_0420_2":
 		return
 	Spiel.zeile_gesagt.disconnect(_formularberg_wirbel)
 	_formularberg_staub()
-	_rollen_fliegen()
-
-
-const BERG := Vector2(588, 168)  # Mitte des Formularbergs
-
-
-## „Die Socke wirbelt durch den Berg“: Sie fliegt aus Max' Hand hinein, dreht ihre Runden und kommt zurück.
-func _socke_wirbelt() -> void:
-	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
-		return
-	var sp := Sprite2D.new()
-	sp.texture = load("res://grafik/gegenstaende/socke.png")
-	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.scale = Vector2(0.8, 0.8)
-	sp.z_index = 40
-	R.current.add_child(sp)
-	var hand: Vector2 = C.Max.position + Vector2(20.0 * signf(BERG.x - C.Max.position.x), -78)
-	var runde := func(k: float) -> Vector2:
-		return (
-			BERG
-			+ Vector2(cos(k * TAU * 3.0 + PI) * 44.0, sin(k * TAU * 3.0) * 30.0 + 56.0 - 110.0 * k)
-		)
-	var flug := func(t: float) -> void:
-		var ort: Vector2 = runde.call(clampf((t - 0.12) / 0.74, 0.0, 1.0))
-		if t < 0.12:
-			ort = hand.lerp(ort, t / 0.12)
-		elif t > 0.86:
-			ort = ort.lerp(hand, (t - 0.86) / 0.14)
-		sp.position = ort.round()
-		sp.rotation = snappedf(t * TAU * 7.0, PI / 4.0)
-	var tw := sp.create_tween()
-	tw.tween_method(flug, 0.0, 1.0, 3.4)
-	tw.tween_callback(sp.queue_free)
-	for i in 4:
-		(
-			tw
-			. parallel()
-			. tween_callback(_berg_staub.bind(Vector2(560 + 24 * (i % 3), 210 - 30 * i)))
-			. set_delay(0.6 + 0.6 * i)
-		)
-
-
-func _berg_staub(ort: Vector2) -> void:
-	if is_instance_valid(R.current) and not CQFigur.gesten_aus():
-		CQEffekte.bildfolge(
-			R.current, "res://grafik/ambiente/effekt_staubwolke.png", 5, ort, 8.0, 39, 0.2, 1.0
-		)
-
-
-## „Rollen fliegen“: lose Formulare und Rollen springen im Bogen aus dem Berg und bleiben an seinem Fuß liegen.
-## Blatt props/w2_formulare_lose.png (tools/nacharbeit/raeume_2712.py): vier Flugbilder, eins am Boden, die Rolle.
-func _rollen_fliegen() -> void:
-	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
-		return
-	# Start am Berg, Landung am Boden, Verzögerung, Rolle
-	for r in [
-		[Vector2(560, 150), Vector2(452, 286), 0.0, false],
-		[Vector2(600, 130), Vector2(622, 292), 0.15, false],
-		[Vector2(570, 170), Vector2(478, 306), 0.3, true],
-		[Vector2(585, 120), Vector2(498, 280), 0.45, false],
-		[Vector2(610, 160), Vector2(590, 304), 0.6, true],
-		[Vector2(575, 140), Vector2(430, 300), 0.8, false],
-		[Vector2(595, 150), Vector2(562, 318), 1.0, false]
-	]:
-		var sp := Sprite2D.new()
-		sp.texture = load("res://grafik/props/w2_formulare_lose.png")
-		sp.hframes = 6
-		sp.frame = 5 if r[3] else 0
-		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.z_index = 40
-		sp.visible = false
-		sp.position = r[0]
-		R.current.add_child(sp)
-		var flug := func(k: float) -> void:
-			sp.visible = true
-			sp.position = (r[0].lerp(r[1], k) + Vector2(0, -260.0 * k * (1.0 - k))).round()
-			if r[3]:
-				sp.rotation = snappedf(k * TAU * 1.5, PI / 4.0)
-			else:
-				sp.frame = int(k * 11.0) % 4
-		var t := sp.create_tween()
-		t.tween_interval(r[2])
-		t.tween_method(flug, 0.0, 1.0, 1.1)
-		t.tween_callback(
-			func():
-				sp.z_index = 0
-				sp.rotation = 0.0
-				sp.frame = 5 if r[3] else 4
-		)
+	CQW2Fluege.rollen_fliegen()
 
 
 ## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg.
@@ -2993,6 +2923,31 @@ func gegenstand_steinmetz(_obj, iid) -> bool:
 	return true
 
 
+## Der Stein steht, sobald Max ihn gebracht hat, und Max tritt zur Seite. Vorher stand er davor, der Sockel war bis
+## zum Ende der Szene leer, und Cicero zeigte ihm bei „Dort!“ ins Gesicht (30.12.2026).
+const MAX_AM_GRAB := Vector2(228, 288)
+
+
+func _grabstein_steht() -> void:
+	if CQFigur.gesten_aus() or not C.Max is CQFigur:
+		return
+	var props := R.current.get_node_or_null("Props")
+	var grund := props.get_node_or_null("Background") as PopochiuProp if props else null
+	if grund:
+		var stein := Sprite2D.new()
+		stein.name = "Grabstein"
+		stein.texture = load("res://grafik/hintergruende/w2_bg_grabhuegel_grabstein_v01.png")
+		stein.centered = false
+		stein.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		props.add_child(stein)
+		props.move_child(stein, grund.get_index() + 1)
+	await C.Max.laufen_zu(MAX_AM_GRAB, 110.0)
+	for sn in ["Max", "Cicero", "Archimedes"]:
+		var f = C.get_character(sn)
+		if f is CQFigur and f.is_inside_tree():
+			f.schauen_zu(320.0)
+
+
 func gegenstand_sockel(_obj, iid) -> bool:
 	match iid:
 		"grabstein":
@@ -3008,6 +2963,7 @@ func gegenstand_sockel(_obj, iid) -> bool:
 			await _szene(
 				[
 					"W2_GRAB_MAX_0160",
+					_grabstein_steht,
 					"W2_GRAB_CIC_0170",
 					"W2_GRAB_ARC_0180",
 					"W2_GRAB_CIC_0190",
@@ -3018,6 +2974,8 @@ func gegenstand_sockel(_obj, iid) -> bool:
 			)
 			await _abgeben("grabstein")
 			Zustand.loese("R10b")
+			if R.current.has_node("Props/Grabstein"):
+				R.current.get_node("Props/Grabstein").queue_free()  # ab hier zeigt ihn der Hintergrund
 			for sn in ["Cicero", "Archimedes"]:
 				Spiel.figur_hier(sn, false)
 			return true
@@ -3459,7 +3417,7 @@ func _abschluss() -> void:
 		await Spiel.max_geste("benutzen")
 		await _abgeben("handy")
 	await _geben("goldener_sack")
-	await Spiel.max_geste("hochhalten")
+	await Spiel.max_geste("hochhalten_sack")
 	zeilen = ["W2_PARA_PIX_0300", "W2_PARA_MAX_0310", "W2_PARA_PIX_0320"]
 	if int(Zustand.stufe3_zaehler.get("welt-2", 0)) == 0:
 		zeilen.append("W2_PARA_PIX_0330")

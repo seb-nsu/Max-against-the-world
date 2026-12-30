@@ -1199,6 +1199,24 @@ func blick_ziel_x(ziel: PopochiuClickable) -> float:
 	return x
 
 
+## Abstand beim Reden in Punkten des Figurenblatts, wo Stab, Horn oder ausgestreckter Arm weiter reichen als
+## üblich (sonst stieß die Stange des Fährmanns in Max; 30.12.2026, tools/nacharbeit/pruefung_3012.py)
+const REDE_ABSTAND := {
+	"Empfangsdame": 112.0,
+	"Faehrmann": 108.0,
+	"Hausmeister": 116.0,
+	"Moderwort": 104.0,
+	"Nashorn": 150.0,
+	"OrakelOma": 104.0,
+	"SitcomSohn": 102.0,
+	"SitcomVater": 106.0,
+	"Stabmacher": 98.0,
+	"SuperSiegfried": 104.0,
+	"Zappmann": 104.0,
+}
+const REDE_ABSTAND_SONST := 90.0
+
+
 ## Punkt, an den sich der Spieler von „von“ aus zu „ziel“ stellt (auch für den Test figuren_abstand).
 ## Zu einer Figur geht man nicht hinein, sondern stellt sich seitlich vor sie, auf die Seite, von der
 ## man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel). AP-05 (M-06): Abstand aus
@@ -1214,11 +1232,16 @@ func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
 	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
 		return punkt
 	var seite := -1.0 if von.x < ziel.global_position.x else 1.0
+	# Schaut die Figur laut Raumplan fest in eine Richtung, stellt er sich dorthin: Sonst redet sie mit dem
+	# Rücken zu ihm (30.12.2026, Agora)
+	if ziel is CQFigur and not ziel.blick_fest.is_empty():
+		seite = -1.0 if ziel.blick_fest == "links" else 1.0
 	var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
 	var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
 	var notfall := Vector2.INF
 	for sx in [seite, -seite]:
-		for abstand in [maxf(90.0 * s, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
+		var weit: float = REDE_ABSTAND.get(ziel.script_name, REDE_ABSTAND_SONST) * s
+		for abstand in [maxf(weit, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
 			var p: Vector2 = ziel.global_position + Vector2(sx * abstand, 0)
 			var weg: PackedVector2Array = R.current.get_navigation_path(von, p)
 			if weg.is_empty() or weg[-1].distance_to(p) >= 4.0:

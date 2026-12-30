@@ -68,7 +68,7 @@
   "opa": {"brust": 93, "fuss": [5.5, 19.5], "boden": 0, "atmen": false, "schatten": true},
   "opa_hologramm": {"brust": 46, "fuss": [-8.0, 22.0], "boden": 8, "atmen": false, "schatten": false},
   "orakel_oma": {"brust": 87, "fuss": [-16.5, 32.0], "boden": 8, "atmen": false, "schatten": true},
-  "philosoph": {"brust": 59, "fuss": [1.5, 57.5], "boden": 1, "atmen": false, "schatten": true},
+  "philosoph": {"brust": 59, "fuss": [1.0, 57.0], "boden": 1, "atmen": false, "schatten": true},
   "piepsi": {"brust": 28, "fuss": [0.5, 18.0], "boden": 0, "atmen": false, "schatten": false},
   "pixel": {"brust": 73, "fuss": [-2.0, 28.0], "boden": 0, "atmen": false, "schatten": true},
   "pixel_ziege": {"brust": 28, "fuss": [-16.5, 40.5], "boden": 0, "atmen": false, "schatten": true},

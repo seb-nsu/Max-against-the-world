@@ -30,6 +30,9 @@ import kaesemann as K  # noqa: E402
 # lichtroehre_schwingen (26.12.2026): der Käsemann hat seit der siebten Nacharbeit eigene Bilder (18 statt der von Max),
 # Maske in jedem Bild vergrößert angesehen.
 NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_schwingen")
+# Ab dieser Bildnummer hat der Käsemann eigene Zwischenbilder (30.12.2026, PixelLab), der Vergleich mit Max passt dort
+# nicht. Alle neun Bilder vergrößert angesehen.
+EIGENE_AB = {"aufheben": 8}
 # Von hinten liegt das Band der Maske mit seinem Knoten im Haar (25.12.2026)
 RUECKEN = ("gehen_hinten",)
 MASKE = [K.GELB, K.GELB_D, K.GELB_K]
@@ -49,7 +52,7 @@ def pruefen(blatt):
         am = d["animationen"].get(name)
         if am is None or name in NUR_MAX:
             continue
-        for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
+        for i in range(min(int(am["bilder"]), int(ak["bilder"]), EIGENE_AB.get(name, 10 ** 6))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))
             if name in RUECKEN:
                 ruecken.add(int(ak["von"]) + i)

@@ -43,7 +43,7 @@
    "bilder": 8,
    "ms": 70,
    "schleife": true,
-   "schritt_px": 224
+   "schritt_px": 200
   },
   "heureka_posen": {
    "von": 18,

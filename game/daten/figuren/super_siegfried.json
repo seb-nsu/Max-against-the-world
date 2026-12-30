@@ -3,6 +3,7 @@
   144,
   224
  ],
+ "spalten": 57,
  "animationen": {
   "idle": {
    "von": 0,
@@ -95,9 +96,9 @@
    ]
   },
   "zurueckschweben": {
-   "von": 41,
-   "bilder": 16,
-   "ms": 130,
+   "von": 57,
+   "bilder": 18,
+   "ms": 113,
    "schleife": false,
    "folge": [
     0,
@@ -111,6 +112,8 @@
     8,
     9,
     15,
+    16,
+    17,
     11,
     0
    ]

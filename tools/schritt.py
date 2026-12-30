@@ -70,9 +70,9 @@ FEST = {
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),
-    ("leonidas", "walk"): (85, "Beine im Schnitt des Stands (24.12.2026, tools/lauf_rig/leonidas_beine.py): der "
-                               "Standfuß wandert je Zyklus 85 px"),
-    ("leonidas", "rueckwaerts"): (85, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk"),
+    ("leonidas", "walk"): (164, "PixelLab-Gang 30.12.2026: 16 Bilder, Standfuß wandert 9 bis 11 px je Bild (Schrittlänge und "
+                                "Rumpf ausgeglichen)"),
+    ("leonidas", "rueckwaerts"): (164, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk"),
     ("schwarze_katze", "walk"): (27, "PixelLab-Gang 25.12.2026, dritte Runde: 12 Bilder, Pfoten 2 bis 2,5 px je Bild"),
     ("goblin_2", "walk"): (48, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß in "
                                "den untersten 2 Zeilen 4 px je Bild, Band-Messung 60 (Hosenbeine im Band)"),

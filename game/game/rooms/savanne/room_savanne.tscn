@@ -41,7 +41,6 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=746077398]
 
 [node name="Boden" parent="WalkableAreas" unique_id=549391092 instance=ExtResource("2_2nr82")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(25, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 25, 358)])
 
 [node name="Props" type="Node2D" parent="." unique_id=2102988811]
 
@@ -68,11 +67,11 @@ walk_to_point = Vector2(-60, 122.5)
 interaction_polygon = PackedVector2Array(-90, -102.5, 90, -102.5, 90, 102.5, -90, 102.5)
 
 [node name="Mikrofonangel" parent="Hotspots" unique_id=312658071 instance=ExtResource("8_usl72")]
-position = Vector2(582.5, 40)
+position = Vector2(672.5, 41)
 description = "UI_OBJ_MIKROFONANGEL"
-baseline = 40
-walk_to_point = Vector2(-2.5, 280)
-interaction_polygon = PackedVector2Array(-57.5, -40, 57.5, -40, 57.5, 40, -57.5, 40)
+baseline = 41
+walk_to_point = Vector2(-12.5, 279)
+interaction_polygon = PackedVector2Array(-62.5, -41, 62.5, -41, 62.5, 41, -62.5, 41)
 
 [node name="Absperrband" parent="Hotspots" unique_id=681639730 instance=ExtResource("9_37a72")]
 position = Vector2(682.5, 225)

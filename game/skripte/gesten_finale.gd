@@ -17,7 +17,8 @@ const ZEILE := {
 	"FI_RIEG_PIX_0270": ["PIX", "entsetzt", "mit"],
 	"FI_RAET_NAR_0030": ["ZEL", "zauberstab_einsetzen", "mit"],  # rammt den Stab in den Riegel, Funken (PF-B06)
 	"FI_RAET_OPA_0080": ["OPA", "suchen", "mit"],  # sucht am Boden nach der Zündkapsel
-	"FI_RAET_NAR_0350": ["MAX", "teig_gesicht", "bleibt_mit"],  # Teig im Gesicht
+	"FI_RAET_NAR_0260": ["MAX", "fernbedienung_druecken", "teil_mit", 0, 11],  # zielt; gedrückt wird mit der Wahl
+	# FI_RAET_NAR_0350 (Teig im Gesicht): finale.gd, _teig_flug, nach dem Flug aus der Ofentür
 	"FI_RAET_MAX_0360": ["MAX", "teig_weg", "vor"],  # rutscht ihm vom Gesicht
 	# Auflösung (Abschnitt 8)
 	"FI_AUFL_OPA_0100": ["OPA", "klein", "mit"],  # ganz klein, Goggles rutschen
@@ -34,8 +35,8 @@ const ZEILE := {
 	"FI_WOHN_OMA_0040": ["OMA", "arme_verschraenken", "mit"],  # „Kuchen ohne Milch? Konrad.“
 	"FI_WOHN_OMA_0360": ["OMA", "zeigefinger", "mit"],  # „Du nicht, Konrad.“
 	"FI_WOHN_ZEL_0370": ["ZEL", "kuchenteller", "mit"],  # Zeldina mit Kuchen
-	"FI_WOHN_NAR_0220": ["MUT", "erschrocken", "mit"],  # Tür auf, Schlüssel in der Hand
-	"FI_WOHN_NAR_0225": ["MUT", "erschrocken", "mit"],  # dasselbe ohne Modell 08/15
+	"FI_WOHN_NAR_0220_2": ["MUT", "erschrocken", "mit"],  # Tür auf, Schlüssel in der Hand
+	"FI_WOHN_NAR_0225_2": ["MUT", "erschrocken", "mit"],  # dasselbe ohne Modell 08/15
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],  # „Ich frage nicht.“
 	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“
 	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],  # liest vor (PF-B05)

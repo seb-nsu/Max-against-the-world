@@ -1267,6 +1267,22 @@ func _schale_kommt() -> void:
 	)
 
 
+## Max isst aus dieser Schale: Solange er sie in der Hand hat, ist der Tresen leer (30.12.2026: vorher zwei Schalen).
+func _schale_zu_max() -> void:
+	var m := C.Max as CQFigur
+	var schale := R.current.get_node_or_null("Props/Schale") as Sprite2D
+	if CQFigur.gesten_aus() or m == null or schale == null:
+		return
+	var sp := m.get_node("Sprite2D") as Sprite2D
+	var ab := m.sheet_bild("nudeln", 2)
+	var bis := m.sheet_bild("nudeln", 15)
+	sp.frame_changed.connect(
+		func():
+			if is_instance_valid(schale):
+				schale.visible = sp.frame < ab or sp.frame > bis
+	)
+
+
 ## Bestellen geht auch ohne den Umweg über das Gespräch, sobald Morphäus' Hinweis da ist.
 func sichtbar_herr_vier_0090() -> Variant:
 	return not Zustand.geloest("R2")
@@ -2835,6 +2851,7 @@ func gegenstand_herr_vier(_obj, iid) -> bool:
 			"W3_SUPP_PIX_0090",
 			_schale_kommt,
 			"W3_SUPP_VIE_0100",
+			_schale_zu_max,
 			"W3_SUPP_MAX_0110",
 			"W3_SUPP_WEI_0120",
 			"W3_SUPP_VIE_0130"
@@ -3504,8 +3521,10 @@ func _kopie_steigt_aus() -> void:
 
 
 # --- Büro 50: „Mittagspause“, der Klon geht zur Treppe und steigt in die Decke (TURM_KLO_0400/0410, W3-17) ---
-const TREPPE_UNTEN := Vector2(1046, 302)
-const TREPPE_OBEN := Vector2(1112, 226)
+# Eine Stufe ist 12 px tief und 18 px hoch. „treppe“ macht zwei Tritte in 0,88 s: sechs Stufen in 2,64 s.
+const TREPPE_UNTEN := Vector2(1020, 303)
+const TREPPE_OBEN := Vector2(1094, 195)
+const TREPPE_DAUER := 2.64
 
 
 ## „alle heben ein Bein mit rosa Hausschuh“: der Klon mit Schmidt (dessen Geste steht in der Tabelle ZEILE)
@@ -3529,13 +3548,22 @@ func _klon_weg(k: CQFigur) -> void:
 		k.schauen_zu(TREPPE_OBEN.x)
 		if k.hat_animation("treppe"):
 			(k.get_node("AnimationPlayer") as AnimationPlayer).play("treppe")
+		# Auf der Treppe bleibt er gleich groß, sonst schrumpft er mit der Raumtiefe
+		var groesse: Vector2 = k.default_scale
+		k.default_scale = k.scale
+		k.ignore_region_scaling = true
+		var steigen := func(pos: Vector2) -> void:
+			k.position = pos
+			k.sync_buffered_position()
 		var t := k.create_tween().set_parallel()
-		t.tween_property(k, "position", TREPPE_OBEN, 1.6)
-		t.tween_property(k, "modulate:a", 0.0, 1.6).set_ease(Tween.EASE_IN)
+		t.tween_method(steigen, k.position, TREPPE_OBEN, TREPPE_DAUER)
+		t.tween_property(k, "modulate:a", 0.0, 0.8).set_delay(TREPPE_DAUER - 0.8)
 		await t.finished
 		if is_instance_valid(k):
 			Spiel.figur_hier("Klon", false)
 			k.modulate.a = 1.0
+			k.default_scale = groesse
+			k.ignore_region_scaling = false
 	_klon_unterwegs = false
 
 

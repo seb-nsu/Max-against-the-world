@@ -50,11 +50,14 @@ unterstadt_strasse:
   figuren:
     herr_vier: [234, 268]            # rechts vom Topf, ganz zu sehen (Sebastian 25.12.); hinter dem Tresen (Tresen samt Hockern als Vordergrund, baseline 299)
     weinender_mann: [106, 302]       # auf dem linken Hocker, verdeckt Herrn Vier nicht mehr
-    strassenmusiker_w3: [760, 292]   # Rohbau: freier Platz vor dem Pizza-Laden
-    frau_regenschirm: [880, 338]     # vorn auf der Straße, nicht vor der Luke (W3-14)
-    deckert: [822, 290]              # unter dem Vordach (trockener Streifen)
+    strassenmusiker_w3: [704, 292]   # links vor dem Pizza-Laden; 30.12.: 56 px nach links, sonst stand Max beim Test zwischen ihm und Deckert im Gedränge
+    frau_regenschirm: [888, 338]     # vorn auf der Straße, nicht vor der Luke (W3-14)
+    deckert: [828, 300]              # unter dem Vordach (trockener Streifen)
     morphaeus: [1018, 296]           # rechts neben der Gassenmündung zur Apothekengasse
   gespraech:                         # rechts vom Tresenplatz, die Schale bleibt zu sehen
+    deckert: [758, 293]              # so nah und so weit hinten, dass der Stempel auf Max' Hand landet
+    strassenmusiker_w3: [638, 298]
+    frau_regenschirm: [982, 342]
     herr_vier: [318, 326]
   vordergrund:
     tresen: {bild: res://grafik/props/w3_tresen_nudelbude_v02.png, rect: [72, 176, 251, 123], baseline: 299}
@@ -97,6 +100,8 @@ apothekengasse:
   figuren:
     morphaeus: [424, 312]            # Rohbau: rechts neben den Kisten, Automat frei
     pastillenautomat: [640, 150]     # Stimme aus der Linse (unsichtbar)
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    pastillenautomat: [724, 304]
   hotspots:
     kisten: {rect: [243, 190, 120, 108], gehe: [300, 318]}
     tropfendes_rohr: {rect: [360, 24, 26, 270], gehe: [378, 322]}   # Rechtecke unter y 24 (Leiste oben, W3-19)
@@ -137,6 +142,9 @@ widerstandsbasis:
     hausmeister: [600, 338]
     opa: [1170, 334]                 # Hologramm aus Piepsi
     piepsi: [1170, 336]              # rechte Ecke, ganz im Bild (R5-W3-24; vorher 1245, halb abgeschnitten)
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    kalle: [830, 316]
+    rebell: [1048, 338]
   hotspots:
     kapseln: {rect: [315, 208, 233, 90], gehe: [460, 322]}
     max_kapsel: {rect: [237, 208, 80, 90], gehe: [277, 322]}
@@ -364,6 +372,9 @@ buero_50:
   figuren:
     klon: [600, 282]                 # vorn im Flur
     schmidt: [646, 232]              # das Original steht hinten im Flur
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    klon: [548, 300]
+    schmidt: [706, 302]
   hotspots:
     flur: {rect: [560, 96, 170, 56], gehe: [640, 304]}   # das hintere Ende; davor gehört die Fläche den Klonen
     farbcode_an_der_wand: {rect: [795, 90, 192, 66], gehe: [890, 322]}

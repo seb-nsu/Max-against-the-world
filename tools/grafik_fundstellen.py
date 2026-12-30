@@ -53,6 +53,7 @@ ZURUECKGESTELLT = {
     "max/kapsel_hinlegen": "wie kapsel_aufstehen (welt_3.gd _kapsel_einsteigen)",
     "max/hexenschuss": "abgelöst durch das Ende von zeitlupe (welt_3.gd _zeitlupe_aufrichten): er richtet sich dort mit der "
                        "Hand im Kreuz auf",
+    "max/hochhalten": "abgelöst durch hochhalten_sack (welt_2.gd): Max hob beim Mehlsack eine Tasse hoch (30.12.2026)",
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
     "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
                         "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",

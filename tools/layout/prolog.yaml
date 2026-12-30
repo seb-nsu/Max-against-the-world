@@ -34,6 +34,7 @@ wohnzimmer:
   marker:
     start: [187, 330]              # Max vor dem Sofa (Szene 1)
     von_treppenhaus: [570, 312]    # durch die Tür rechts
+    von_dachboden: [488, 334]      # Finale: kommt von rechts herein, nicht vor Zeldina, Oma und Mutter
   hotspots:
     sofa: {rect: [40, 167, 198, 145], gehe: [150, 330]}
     leerer_platz_auf_dem_couchtisch: {rect: [340, 238, 34, 14], gehe: [360, 318]}

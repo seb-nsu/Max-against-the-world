@@ -1,10 +1,12 @@
 class_name CQW2Fluege
 extends Object
 ## Was in Welt 2 durch die Luft fliegt: die ungeölten Sandalen am Start, Speer und Diskus am Finaltag
-## (Runde 9, 28.12.2026, aus welt_2.gd herausgezogen). Alles läuft neben dem Satz her.
+## (Runde 9, 28.12.2026, aus welt_2.gd herausgezogen), Socke und Formulare im Amt (seit 30.12.2026 auch hier).
+## Alles läuft neben dem Satz her.
 
 ## Eingang des Kampfrichterzelts im Raum „stadion“
 const ZELT := Vector2(482, 178)
+const BERG := Vector2(588, 168)  # Mitte des Formularbergs
 
 
 ## Ungeölte Sandalen reißen am Start: beide heben von Max' Füßen ab, eine nach rechts Richtung
@@ -153,3 +155,101 @@ static func _speer_fliegt(tex: Texture2D, werfer: Node2D, los: Array) -> void:
 	t.tween_method(flug, 0.0, 1.0, dauer)
 	await t.finished
 	sp.queue_free()
+
+
+## „Die Socke wirbelt durch den Berg“: Max wirft sie, sie fliegt aus seiner Hand hinein, dreht ihre Runden und
+## kommt zurück; so lange hält er den Arm ausgestreckt und fängt sie wieder.
+static func socke_wirbelt() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/gegenstaende/socke.png")
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.scale = Vector2(0.8, 0.8)
+	sp.z_index = 40
+	R.current.add_child(sp)
+	var seite := signf(BERG.x - C.Max.position.x)
+	var hand: Vector2 = C.Max.position + Vector2(20.0 * seite, -78)
+	var wurf := 0.0
+	if C.Max is CQFigur and C.Max.hat_animation("benutzen"):
+		C.Max.schauen_zu(BERG.x)
+		C.Max.geste("benutzen", false, CQFigur.GESTE_HALTEN, 1, 2)
+		hand = C.Max.position + Vector2(46.0 * seite, -124.0) * absf(C.Max.scale.y)
+		wurf = 0.35  # bis der Arm vorn ist
+		sp.visible = false
+	var runde := func(k: float) -> Vector2:
+		return (
+			BERG
+			+ Vector2(cos(k * TAU * 3.0 + PI) * 44.0, sin(k * TAU * 3.0) * 30.0 + 56.0 - 110.0 * k)
+		)
+	var flug := func(t: float) -> void:
+		var ort: Vector2 = runde.call(clampf((t - 0.12) / 0.74, 0.0, 1.0))
+		if t < 0.12:
+			ort = hand.lerp(ort, t / 0.12)
+		elif t > 0.86:
+			ort = ort.lerp(hand, (t - 0.86) / 0.14)
+		sp.position = ort.round()
+		sp.rotation = snappedf(t * TAU * 7.0, PI / 4.0)
+	var tw := sp.create_tween()
+	tw.tween_interval(wurf)
+	tw.tween_callback(sp.show)
+	tw.tween_method(flug, 0.0, 1.0, 3.4)
+	for i in 4:  # Staub, solange sie im Berg ihre Runden dreht
+		(
+			tw
+			. parallel()
+			. tween_callback(berg_staub.bind(Vector2(560 + 24 * (i % 3), 210 - 30 * i)))
+			. set_delay(0.6 + 0.6 * i)
+		)
+	if wurf > 0.0:
+		tw.tween_callback(C.Max.geste_ende)
+	tw.tween_callback(sp.queue_free)
+
+
+static func berg_staub(ort: Vector2) -> void:
+	if is_instance_valid(R.current) and not CQFigur.gesten_aus():
+		CQEffekte.bildfolge(
+			R.current, "res://grafik/ambiente/effekt_staubwolke.png", 5, ort, 8.0, 39, 0.2, 1.0
+		)
+
+
+## „Rollen fliegen“: lose Formulare und Rollen springen im Bogen aus dem Berg und bleiben an seinem Fuß liegen.
+## Blatt props/w2_formulare_lose.png (tools/nacharbeit/raeume_2712.py): vier Flugbilder, eins am Boden, die Rolle.
+static func rollen_fliegen() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	# Start am Berg, Landung am Boden, Verzögerung, Rolle
+	for r in [
+		[Vector2(560, 150), Vector2(452, 286), 0.0, false],
+		[Vector2(600, 130), Vector2(622, 292), 0.15, false],
+		[Vector2(570, 170), Vector2(478, 306), 0.3, true],
+		[Vector2(585, 120), Vector2(498, 280), 0.45, false],
+		[Vector2(610, 160), Vector2(590, 304), 0.6, true],
+		[Vector2(575, 140), Vector2(430, 300), 0.8, false],
+		[Vector2(595, 150), Vector2(562, 318), 1.0, false]
+	]:
+		var sp := Sprite2D.new()
+		sp.texture = load("res://grafik/props/w2_formulare_lose.png")
+		sp.hframes = 6
+		sp.frame = 5 if r[3] else 0
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.z_index = 40
+		sp.visible = false
+		sp.position = r[0]
+		R.current.add_child(sp)
+		var flug := func(k: float) -> void:
+			sp.visible = true
+			sp.position = (r[0].lerp(r[1], k) + Vector2(0, -260.0 * k * (1.0 - k))).round()
+			if r[3]:
+				sp.rotation = snappedf(k * TAU * 1.5, PI / 4.0)
+			else:
+				sp.frame = int(k * 11.0) % 4
+		var t := sp.create_tween()
+		t.tween_interval(r[2])
+		t.tween_method(flug, 0.0, 1.0, 1.1)
+		t.tween_callback(
+			func():
+				sp.z_index = 0
+				sp.rotation = 0.0
+				sp.frame = 5 if r[3] else 4
+		)

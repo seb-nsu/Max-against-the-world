@@ -3,6 +3,7 @@
   122,
   193
  ],
+ "spalten": 54,
  "animationen": {
   "idle": {
    "von": 0,
@@ -17,12 +18,11 @@
    "schleife": true
   },
   "lyra": {
-   "von": 25,
-   "bilder": 29,
+   "von": 54,
+   "bilder": 30,
    "ms": 130,
    "schleife": false,
    "folge": [
-    0,
     0,
     1,
     2,
@@ -56,6 +56,7 @@
     18,
     19,
     20,
+    29,
     21,
     22,
     23,

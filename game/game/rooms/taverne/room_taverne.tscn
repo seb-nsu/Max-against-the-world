@@ -67,11 +67,11 @@ interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 [node name="Hotspots" type="Node2D" parent="." unique_id=1964189025]
 
 [node name="Dachbalken" parent="Hotspots" unique_id=1525105460 instance=ExtResource("9_32xxb")]
-position = Vector2(320, 20)
+position = Vector2(255, 40)
 description = "UI_OBJ_DACHBALKEN"
-baseline = 20
-walk_to_point = Vector2(0, 280)
-interaction_polygon = PackedVector2Array(-320, -20, 320, -20, 320, 20, -320, 20)
+baseline = 12
+walk_to_point = Vector2(65, 260)
+interaction_polygon = PackedVector2Array(-165, -12, 165, -12, 165, 12, -165, 12)
 
 [node name="Tresen" parent="Hotspots" unique_id=579015443 instance=ExtResource("10_iop51")]
 position = Vector2(127.5, 225)

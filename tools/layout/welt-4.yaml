@@ -86,6 +86,8 @@ gluecksrad:
   figuren:
     gerd_glueck: [375, 298]
     troedel_experte: [585, 300]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    troedel_experte: [500, 303]
   hotspots:
     gluecksrad: {rect: [100, 110, 145, 170], gehe: [170, 295]}
     moderationspult: {rect: [325, 195, 90, 105], gehe: [300, 298]}
@@ -176,6 +178,8 @@ savanne:
     geier: [830, 140]
     nashorn: [940, 330]
     flamingos: [320, 306]       # R6-AN-104: 30 px nach rechts, nicht mehr halb hinter der Hyäne
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    erzaehler: [1124, 338]
   hotspots:
     felsenthron: {rect: [430, 95, 180, 205], gehe: [460, 320]}
     mikrofonangel: {rect: [610, 0, 125, 82], gehe: [660, 320]}
@@ -222,6 +226,8 @@ friedhof:
     von_empfang: [320, 330]
   figuren:
     zombie: [406, 264]           # vorn rechts auf der Tanzfläche, fünf Kopien daneben (ZOMBIE_KOPIEN in welt_4.gd)
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    zombie: [464, 292]
   hotspots:
     zombies: {rect: [381, 150, 110, 118], gehe: [285, 292]}   # stehend und als Haufen; Max bleibt links davon
     leuchtfliesen: {rect: [213, 232, 168, 38], gehe: [320, 282]}
@@ -253,6 +259,8 @@ spukhaus_keller:
   figuren:
     sitcom_vater: [240, 300]
     geist: [470, 262]   # R6-W4-226: größer, darum vor das abgedeckte Sofa statt vor den Fernseher
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    geist: [398, 284]
   hotspots:
     roehrenfernseher: {rect: [285, 160, 75, 55], gehe: [320, 290]}
     kassetten: {rect: [345, 228, 75, 50], gehe: [380, 300]}
@@ -320,6 +328,7 @@ kapitolis:
     fledermann: [354, 160]             # hängt kopfüber am Laternenarm (Bild fledermann_kopfueber)
     wonder_wilma: [470, 320]
   gespraech:
+    wonder_wilma: [578, 322]
     fledermann: [262, 318]   # neben der Laterne statt hinten auf der Straße (R6-W4-218)
   hotspots:
     umhaenge_schild_nicht_der_fledermann: {rect: [115, 145, 65, 95], gehe: [150, 310]}
@@ -355,6 +364,8 @@ fondue_fabrik:
     fledermann: [350, 300]
     wonder_wilma: [435, 304]
     fabrikarbeiter: [575, 272]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    fabrikarbeiter: [500, 276]
   hotspots:
     suchscheinwerfer: {rect: [160, 0, 115, 65], gehe: [220, 290]}
     bottiche: {rect: [100, 140, 210, 125], gehe: [200, 300]}
@@ -437,6 +448,8 @@ empfang:
   figuren:
     empfangsdame: [470, 302]
     sicherheitsmann: [826, 306]   # R6-W4-211: zwei Wachen am Aufzug (die zweite ist eine Kopie, welt_4.gd WACHE_KOPIE), Max geht zwischen ihnen durch
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    sicherheitsmann: [722, 312]
   hotspots:
     zahlenfeld_mit_code: {rect: [926, 180, 22, 30], gehe: [920, 300]}
     portraet: {rect: [582, 75, 112, 140], gehe: [630, 300]}
@@ -499,6 +512,8 @@ zappmanns_studio:
     zappmann: [450, 306]
     junger_zappmann: [320, 240]
     wettkandidat: [252, 284]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    wettkandidat: [312, 304]
   hotspots:
     goldenes_sofa: {rect: [230, 170, 195, 100], gehe: [330, 300]}
     moderationspult: {rect: [100, 205, 125, 95], gehe: [190, 310]}

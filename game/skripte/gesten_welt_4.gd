@@ -11,10 +11,10 @@ extends RefCounted
 
 const ZEILE := {
 	# Max mit der Fernbedienung (Bogen W4-P01)
-	"W4_FERN_NAR_0060": ["MAX", "fernbedienung_druecken", "vor"],  # Umschalt-Effekt, jedes Mal
+	# W4_FERN_NAR_0060 (Umschalten): Max drückt in welt_4.gd (_bild_umschalten), der Satz kommt erst im neuen Raum
 	"W4_FERN_MAX_0270": ["MAX", "fernbedienung_schuetteln", "mit"],  # im Studio geht Umschalten nicht
 	"W4_WERB_MAX_0040": ["MAX", "erstarren", "mit"],  # Countdown: kann sich nicht bewegen
-	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "vor"],  # Sendersuchlauf
+	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "mit"],  # Sendersuchlauf
 	# Max mit der Lichtröhre (Bogen W4-P02)
 	"W4_GLUE_MAX_0540": ["MAX", "lichtroehre_heben", "mit"],  # summt, außerhalb des Comic-Kanals
 	"W4_SAV_MAX_0440": ["MAX", "lichtroehre_heben", "mit"],  # leuchtet nur ein bisschen
@@ -65,7 +65,7 @@ const ZEILE := {
 	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
 	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],  # gibt die Taste Rückspulen
 	# Tiere der Savanne (Bögen W4-T01 bis T06)
-	"W4_SAV_LOE_0060": ["LOE", "bruellen", "mit"],  # GRRROAAAR
+	"W4_SAV_LOE_0060": ["LOE", "bruellen_auf", "mit"],  # GRRROAAAR; springt aus dem Liegen auf
 	"W4_SAV_LOE_0130": ["LOE", "augen_rollen", "mit"],
 	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],  # der vordere tuschelt, dann „oh!“
 	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],  # frisch eingecremte Glatze

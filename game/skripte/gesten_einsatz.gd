@@ -92,9 +92,9 @@ const ZEILE := {
 	"W2_DISK_MAX_0230": ["MAX", "zeigen_kurz", "mit"],
 	"W2_DISK_MAX_0250": ["MAX", "zeigen_kurz", "mit"],
 	"W2_DISK_MAX_0270": ["MAX", "zeigen_kurz", "mit"],
-	"W2_NIL_MAX_0400": ["MAX", "zeigen", "vor"],  # „Dann nimm halt Pixel als Fahrkarte“
-	"FI_DACH_MAX_0050": ["MAX", "zeigen", "vor"],
-	"FI_AUFL_MAX_0320": ["MAX", "zeigen", "vor"],
+	"W2_NIL_MAX_0400": ["MAX", "zeigen_sprechen", "mit"],  # „Dann nimm halt Pixel als Fahrkarte“
+	"FI_DACH_MAX_0050": ["MAX", "zeigen_sprechen", "mit"],
+	"FI_AUFL_MAX_0320": ["MAX", "zeigen_sprechen", "mit"],
 	"W2_TRAI_MAX_0040": ["MAX", "hinsetzen", "bleibt"],  # setzt sich auf den Hebel
 	"W2_TRAI_MAX_0130": ["MAX", "hinsetzen", "bleibt"],
 	"W2_KRON_MAX_0040": ["MAX", "benutzen", "vor"],  # Waage und Wanne
@@ -645,6 +645,7 @@ static func hat_zeile(id: String) -> bool:
 const ZEILE_DAZU := {
 	"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5],
 	"W2_NIL_PIX_0500": ["FAE", "dose_halten", "halten_mit", 0.45],  # bis Max nach der Dose greift
+	"W3_TEST_DEC_0310": ["MAX", "hand_hinhalten", "nach", 1.1],  # „Hand her.“: Der Stempel trifft seine Hand
 }
 
 ## Geste nur mit diesem Gegenstand im Inventar (Zeile → Gegenstand-ID)
@@ -749,6 +750,8 @@ static func _dazu(e: Array) -> void:
 		return
 	if e[2] == "halten_mit":
 		c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+	elif e[2] == "nach":
+		_nach(c, e[1], float(e[3]))
 	else:
 		c.geste(e[1], false)
 

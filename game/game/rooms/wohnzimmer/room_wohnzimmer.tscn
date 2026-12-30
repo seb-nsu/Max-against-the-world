@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://c2t7jwt6hfjuj" path="res://game/rooms/wohnzimmer/hotspots/schrank/hotspot_schrank.tscn" id="14_cd42f"]
 [ext_resource type="PackedScene" uid="uid://caymi67qp5qa5" path="res://game/rooms/wohnzimmer/hotspots/stehlampe/hotspot_stehlampe.tscn" id="15_01qb2"]
 [ext_resource type="PackedScene" uid="uid://cur5bf0rsfyhy" path="res://game/rooms/wohnzimmer/hotspots/zeitung/hotspot_zeitung.tscn" id="16_6xbdn"]
+[ext_resource type="PackedScene" uid="uid://cqu04oulwo34y" path="res://game/rooms/wohnzimmer/markers/von_dachboden/marker_von_dachboden.tscn" id="20_6xbdn"]
 
 [node name="RoomWohnzimmer" type="Node2D" unique_id=1451506244]
 script = ExtResource("1_cljk4")
@@ -133,5 +134,8 @@ position = Vector2(187, 330)
 
 [node name="VonTreppenhaus" parent="Markers" unique_id=70989407 instance=ExtResource("12_xnbt0")]
 position = Vector2(570, 312)
+
+[node name="VonDachboden" parent="Markers" unique_id=2001092594 instance=ExtResource("20_6xbdn")]
+position = Vector2(488, 334)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1306791846]

@@ -3,6 +3,7 @@
   124,
   82
  ],
+ "spalten": 50,
  "animationen": {
   "idle": {
    "von": 0,
@@ -17,13 +18,14 @@
    "schleife": true
   },
   "abziehen": {
-   "von": 34,
-   "bilder": 8,
+   "von": 50,
+   "bilder": 9,
    "ms": 100,
    "schleife": false,
    "folge": [
     0,
     1,
+    8,
     2,
     3,
     4,
@@ -38,13 +40,12 @@
     7,
     7,
     7,
-    7,
-    7,
     6,
     5,
     4,
     3,
     2,
+    8,
     1,
     0
    ]

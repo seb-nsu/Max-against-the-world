@@ -3,6 +3,7 @@
   198,
   223
  ],
+ "spalten": 75,
  "animationen": {
   "idle": {
    "von": 0,
@@ -73,15 +74,16 @@
    ]
   },
   "dehnen": {
-   "von": 8,
-   "bilder": 8,
+   "von": 75,
+   "bilder": 10,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
     2,
+    8,
+    9,
     3,
     4,
     5,
@@ -99,11 +101,12 @@
     7,
     7,
     7,
-    7,
     6,
     5,
     4,
     3,
+    9,
+    8,
     2,
     1,
     0,
@@ -210,18 +213,36 @@
    ]
   },
   "walk": {
-   "von": 40,
-   "bilder": 8,
-   "ms": 100,
+   "von": 85,
+   "bilder": 16,
+   "ms": 60,
    "schleife": true,
-   "schritt_px": 85
+   "schritt_px": 164
   },
   "rueckwaerts": {
-   "von": 48,
-   "bilder": 8,
-   "ms": 100,
+   "von": 85,
+   "bilder": 16,
+   "ms": 110,
    "schleife": true,
-   "schritt_px": 85
+   "schritt_px": 164,
+   "folge": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   },
   "bruellen_kurz": {
    "von": 16,

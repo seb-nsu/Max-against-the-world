@@ -1380,3 +1380,39 @@ Alle 1.034 Bewegungen einzeln und vergrößert angesehen, dazu `tools/sprite_pru
 - **Reparieren an Ort und Stelle.** `tools/nacharbeit/pruefung_2912.py` setzt nur geänderte Zellen ein und vergleicht vorher die Prüfsumme. Zellnummern, Mundbilder und geteilte Zellen bleiben gültig, und was inzwischen jemand anderes geändert hat, bleibt stehen und wird genannt.
 - **Nach dem Säubern den Übergang ansehen, nicht nur das Bild.** Mit den Farbresten zwischen Waldemars Beinen verschwand auch der halb eingeblendete Hocker, er tauchte dann schlagartig auf.
 - **Text über Figuren, die bis an den oberen Bildrand ragen:** Seit Runde 9 durfte der Text höher stehen und lag damit bei Waldemar auf dem Gesicht. Reicht der Kopf bis an den Rand, gilt wieder `OBEN_MIN`; wo auch das stört, steht im Layout `text_unter: {waldemar: 245}` (untere Textkante unter der Figur).
+
+## 67. Zweite Runde: jede Geste mit ihrem Satz im Raum (30. Dezember 2026)
+
+Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. 107 Blätter sind geändert, mit 168 PixelLab-Generierungen.
+
+**Bilder**
+- **Zwischenbilder kosten wenig.** `animate_image_pixminimax` mit festem ersten und letzten Bild liefert für eine Generierung acht Bilder; mit „slow motion“ im Text liegen sie gleichmäßig verteilt. Zwei oder drei davon machen aus einem Sprung eine Bewegung. Zehn Aufträge laufen gleichzeitig.
+- **Hände im Paket neu malen.** Vier Hände passen in ein Bild von 96 × 96, eine Generierung für alle vier.
+- **Eigene Umfärbungen nachprüfen.** Beim Angleichen an die Palette rutschen Hautpixel in fremde Farben. Der Käsemann bekam so goldene Fingerränder, weil die Maskenfarbe die nächste war.
+- **Wächst ein Blatt um eine Zeile, braucht die JSON-Datei `spalten`.** Sonst zählt das Spiel die Zellen falsch.
+- **Füße messen.** Der stehende Fuß darf im Blatt nicht wandern. Bildversatz je Zelle ausgleichen, nicht den Fuß allein verschieben.
+- **Gang mit 16 Bildern in einem Auftrag.** Ein Schrittbild als erstes und letztes Bild ergibt einen vollen Kreis (Leonidas, 2 Generierungen). Danach zwei Dinge richten: Das hintere Bein bekommt in allen Bildern dieselbe Schattenfarbe, und Rumpf und Standfuß werden mit einem Versatz je Bild ausgeglichen.
+- **Helle Flächen am Kinn lesen sich wie ein zweites Gesicht.** Bei einem bärtigen Kopf unter der Unterlippe schwarz lassen.
+- **Hält eine Figur etwas in der Hand, muss es in jeder Bewegung zu sehen sein,** auch wenn die andere Hand handelt. Sind beide Hände beschäftigt, steckt es sichtbar in der Tasche.
+- **Ein Gegenstand bleibt in derselben Hand.** Die Schlüssel der Mutter wechselten beim Erschrecken die Seite. Hand und Gegenstand aus dem Stand übernehmen, die andere Hand handelt leer.
+- **Merkmale gelten für das ganze Blatt.** Die Hyäne hatte die dunkle Nackenmähne nur im Gehen, der Zettel der Maklerin war im Stand leer. Nach jeder neuen Bewegung Stand, Reden und Gehen nebeneinander legen.
+- **Ein Gesicht mit mehr Konturen in alle Bilder übertragen:** die Lage des Kopfs am Tuchmuster suchen, das neue Gesicht einsetzen, die Mundbilder des Redens behalten.
+
+**Szene**
+- **Was der Satz sagt, muss im Bild passieren.** Max beschrieb beim Drücken der Pause einen Geparden im Sprung, der Gepard saß. Seitdem macht der Raum mit (`cq_w4_tasten.gd`).
+- **Der Effekt kommt, wenn die Taste gedrückt ist,** nicht wenn der Satz anfängt. Der neue Sender erscheint aus dem vollen Rauschen, und der Satz darüber fällt erst im neuen Raum.
+- **Gegenstände verschwinden von dort, wo sie standen.** Sonst gibt es sie doppelt: in der Hand und auf dem Tisch.
+- **Niemand steht vor dem, wovon er redet.** Max verdeckte den Grabstein, auf den Cicero zeigte.
+- **Gesprächsplätze stehen im Layout (`gespraech`).** Max darf den anderen nicht verdecken, muss ihn bei einer Übergabe erreichen und steht auf der Seite, zu der die Figur schaut. Für die anderen Figuren gilt `REDE_ABSTAND`.
+- **Erzählersätze schwenken die Kamera nicht.** Redet der Erzähler über eine Figur außerhalb des Bilds, vorher hinfahren.
+- **Zeigen und übergeben mit der näheren Hand,** und zu Stempel oder Übergabe gehört auch die Hand des Partners.
+
+**Technik**
+- **Urteile auf der Seite vor dem Abschluss noch einmal holen.** Sieben Anmerkungen kamen wenige Minuten vor dem Auftrag und standen in keiner Liste.
+- **Plätze aus dem Layout stehen erst nach `--cq-bauen` in den Räumen.** Vorher sieht das Spiel die alten. Layout und `.tscn` vergleichen.
+- **Der Raum setzt den Ort eines Props beim Start auf seine Unterkante.** Für die Bildmitte `position + offset` des Sprite2D nehmen, sonst springt ein Effekt.
+- **Die Uhr einer Geste läuft weiter, auch wenn das Bild angehalten ist.** Zum Einfrieren `geste_halten(anim, 60)` und danach `geste_ende()`.
+- **Automatisches Weiterschalten muss auf die Stimme warten,** sonst schneidet es Satz und Geste ab. Im Zeitraffer der Tests (`Engine.time_scale` 10) aber nicht: Die Stimme läuft in echter Zeit, und der lange Prolog-Test wurde nicht mehr fertig.
+- **Figur auf einer Treppe:** `ignore_region_scaling` setzen, sonst schrumpft sie beim Steigen, und je Stufe einen Schritt machen statt gleichmäßig zu gleiten (Klon im Büro).
+- **`--import` meldet nicht jeden Skriptfehler.** Vor einer Aufnahme die Hauptskripte einmal laden (`tests/regeln_laden.gd`).
+- **Ein `if` in einer einzeiligen Funktion ohne Namen macht die ganze Datei für `gdlint` unlesbar.** Dann prüft es dort nichts mehr. Eigene Funktion schreiben.

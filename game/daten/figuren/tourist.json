@@ -3,6 +3,7 @@
   170,
   199
  ],
+ "spalten": 47,
  "animationen": {
   "idle": {
    "von": 0,
@@ -17,15 +18,17 @@
    "schleife": true
   },
   "hut_faecheln": {
-   "von": 21,
-   "bilder": 5,
-   "ms": 120,
+   "von": 47,
+   "bilder": 9,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
+    5,
+    6,
     4,
-    4,
-    1,
+    7,
+    8,
     1,
     2,
     2,
@@ -42,10 +45,11 @@
     3,
     3,
     1,
-    1,
+    8,
+    7,
     4,
-    4,
-    0,
+    6,
+    5,
     0
    ]
   },

@@ -63,8 +63,11 @@ nil_delta:
     hermes: [485, 305]             # nahe am Ankunftsplatz von Max, damit man ihn hereinjoggen sieht
   figuren:
     faehrmann: [290, 302]   # rechts neben Tafel und Sanduhr, die Sanduhr bleibt anklickbar (GD-W2-04); rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
-    sobek: [312, 240]
+    sobek: [380, 240]
     steinmetz: [790, 268]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    sobek: [458, 286]
+    steinmetz: [872, 272]
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [75, 222], skala: 0.85, schatten: false}   # Krokodil-Fähre im Wasser hinter dem Steg (Seile abgeschnitten, sonst über der Tafel)
     bauplan: {bild: res://grafik/props/bauplan_pyramide.png, pos: [980, 247], schatten: false}
@@ -115,6 +118,7 @@ thronsaal_ramses:
   blick:
     faecherwedler: links           # fächelt Ramses zu, auch wenn Max rechts steht
   gespraech:
+    ramses: [864, 310]
     faecherwedler: [952, 312]      # außer Reichweite des Fächers (Runde 9, A5)
   vordergrund:
     sarkophag: {bild: res://grafik/props/sarkophag.png, pos: [127, 282], skala: 1.25}
@@ -281,6 +285,10 @@ agora:
     strassenmusiker: rechts
     philosoph: rechts              # die Öffnung der Tonne; sonst dreht sich beim Reden das ganze Fass (Runde 9, A4)
   gespraech:
+    cicero: [690, 300]
+    tiro: [788, 310]
+    tourist: [908, 304]
+    touristin: [908, 304]
     philosoph: [668, 312]          # vor der Öffnung
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
@@ -331,6 +339,9 @@ startbuero:
   figuren:
     beamter_1: [266, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
     beamter_2: [392, 214]          # hinter dem rechten Schalter
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    beamter_1: [330, 224]
+    beamter_2: [330, 224]
   vordergrund:
     schalter_links: {bild: res://grafik/props/schalter_links_tisch.png, rect: [200, 100, 108, 118], baseline: 216}
     schalter_rechts: {bild: res://grafik/props/schalter_rechts_tisch.png, rect: [340, 126, 102, 92], baseline: 216}
@@ -374,6 +385,8 @@ stadion:
   figuren:
     leonidas: [960, 300]
     schildkroete: [1010, 322]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    schildkroete: [1088, 326]
   vordergrund:
     aegypter_2: {bild: res://grafik/props/aegypter_2.png, pos: [615, 238], nach: R13}   # Menge bei der Parade
     aegypter_3: {bild: res://grafik/props/aegypter_3.png, pos: [1030, 252], blick: links, nach: R13}

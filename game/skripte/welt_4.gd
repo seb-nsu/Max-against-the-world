@@ -349,6 +349,8 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		_comic_look(GENRE.get(obj.raum_id(), "") == "comic")  # Spielstand im Comic-Kanal geladen
 		_bonusrunde_freigeben()
 		return false
+	if art == "nach_uebergang" and _umgeschaltet:
+		await _sender_steht()
 	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
 		var zeilen := _genre_zeilen.duplicate()
 		_genre_zeilen.clear()
@@ -833,6 +835,8 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tanz_fehler = 0
 	_bildvarianten(rid)
 	_comic_look(GENRE.get(rid, "") == "comic")
+	if rid == "kapitolis" and not "kapitolis" in _liste("W4_BETRETEN") and not CQFigur.gesten_aus():
+		raum.get_prop("Amboss").visible = false  # fällt erst noch; sonst läge er in der Blende schon da
 	if rid == "rauschen":  # sonst bleibt das letzte Bild von „ploppen_weg“ stehen (R6-W4-120)
 		var f = C.get_character("Flimmer")
 		if f is CQFigur and f.is_inside_tree():
@@ -1258,6 +1262,12 @@ func _amboss_holen() -> void:
 	Spiel.zeile_gesagt.connect(_amboss_faellt)
 
 
+## Bildmitte des Ambosses: Der Raum legt die Position für die Tiefe an die Unterkante und schiebt das Bild hoch
+func _amboss_ort(prop: Node2D) -> Vector2:
+	var bild := prop.get_node_or_null("Sprite2D") as Sprite2D
+	return bild.global_position + bild.offset * prop.scale if bild else prop.position
+
+
 func _amboss_da() -> void:
 	if Spiel.zeile_gesagt.is_connected(_amboss_faellt):
 		Spiel.zeile_gesagt.disconnect(_amboss_faellt)
@@ -1296,7 +1306,7 @@ func _amboss_faellt(zeile: String) -> void:
 	Spiel.effekt_einmal("w4_sternchen", 16, pix.position + Vector2(-4, -78), 6.0)
 	# Er prallt ab und schlägt daneben seinen Krater
 	var von := sp.position
-	var nach := prop.position
+	var nach := _amboss_ort(prop)
 	var ab := sp.create_tween()
 	ab.tween_method(
 		func(k: float): sp.position = von.lerp(nach, k) + Vector2(0, -56.0 * 4.0 * k * (1.0 - k)),
@@ -1416,7 +1426,8 @@ func _umschalten() -> void:
 
 
 ## Sprung in einen Sender. Kommissar und Bonusrunde hängen am Umschalten.
-func _sender_wechseln(ziel: String, von := "") -> void:
+## gedrueckt: Max hat eben erst gedrückt (Suchlauf), er tut es nicht gleich noch einmal
+func _sender_wechseln(ziel: String, von := "", gedrueckt := false) -> void:
 	if von == "sitcom_kueche" and Zustand.ist("W4_KOMMISSAR_IN_SITCOM"):
 		await _sag("W4_SIT_MAX_0660")
 		Zustand.setze("W4_KOMMISSAR_IN_SITCOM", false)
@@ -1439,12 +1450,63 @@ func _sender_wechseln(ziel: String, von := "") -> void:
 		and _einmal("W4_KAESEMANN_ABGELEGT")
 	):
 		await _sag("W4_FERN_MAX_0280")
-	Klang.geraeusch("umschalten")
-	_tv_effekt("kanal_999" if ziel == "empfang" else "umschalten")
-	await _sag("W4_FERN_NAR_0060")
+	await _bild_umschalten(ziel, gedrueckt)
+
+
+## Max drückt, das Bild versinkt im Rauschen, darunter wechselt der Raum, und das Rauschen gibt den neuen Sender
+## frei; erst dann kommt der Satz dazu (_sender_steht). Vorher wurde das alte Bild wieder klar, der Erzähler sagte
+## „Der neue Sender steht“, und danach blendete der Raum schwarz über (30.12.2026).
+var _umgeschaltet := false
+
+
+func _bild_umschalten(ziel: String, gedrueckt: bool) -> void:
+	if not CQFigur.gesten_aus():
+		var m := C.get_character("Max") as CQFigur
+		if not gedrueckt and m and m.is_inside_tree() and m.hat_animation("fernbedienung_druecken"):
+			m.geste("fernbedienung_druecken", false)
+			await Spiel.get_tree().create_timer(TASTE_GEDRUECKT).timeout
+		_tv_effekt("kanal_999" if ziel == "empfang" else "umschalten", 0.0, "umschalten")
+		await _tv_blende(0.0, 0.5, 0.35)
+		if m:
+			m.geste_ende()
+	else:
+		Klang.geraeusch("umschalten")
 	I.active = null
 	Spiel.herkunft_raum = ""
-	await R.goto_room(Bauplan.raum_script_name(ziel))
+	_umgeschaltet = true
+	await R.goto_room(Bauplan.raum_script_name(ziel), not is_instance_valid(_tv_ebene))
+
+
+## Im neuen Raum: Max hält die Fernbedienung noch hoch und lässt sie sinken, während das Rauschen vergeht.
+func _sender_steht() -> void:
+	_umgeschaltet = false
+	var m := C.get_character("Max") as CQFigur
+	if m and m.is_inside_tree() and C.player == m and not CQFigur.gesten_aus():
+		m.geste("fernbedienung_druecken", false, "", 13)
+	_rauschen_vergeht()
+	await _sag("W4_FERN_NAR_0060")
+
+
+func _rauschen_vergeht() -> void:
+	var ebene := _tv_ebene
+	await _tv_blende(0.5, 1.0, 0.6)
+	if is_instance_valid(ebene):
+		(ebene.get_child(0) as CanvasItem).hide()
+		if ebene.get_child_count() > 1:  # „CH 999“ steht noch einen Augenblick
+			await Spiel.get_tree().create_timer(1.4).timeout
+	if is_instance_valid(ebene):
+		ebene.queue_free()
+
+
+func _tv_blende(von: float, bis: float, dauer: float) -> void:
+	if not is_instance_valid(_tv_ebene):
+		return
+	var mat := (_tv_ebene.get_child(0) as CanvasItem).material as ShaderMaterial
+	var t := _tv_ebene.create_tween()
+	t.tween_method(
+		func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), von, bis, dauer
+	)
+	await t.finished
 
 
 func benutzen_inventar_programmzeitschrift(_obj, _x) -> bool:
@@ -1572,6 +1634,7 @@ func pixel_kriechweg(_obj, _x) -> bool:
 ## W4-B41 bis B46: Videostörung beim Druck auf eine Taste (shader/tv_stoerung.gdshader) und die Anzeige oben
 ## rechts wie bei einem alten Videorekorder. Läuft neben der Szene her, ohne sie aufzuhalten. Stumm (B44) zeigt
 ## sein Symbol schon über die Untertitel.
+const TV_GOLD := Color("ffd24a")
 const TV_ART := {
 	"umschalten": 0, "taste_pause": 1, "taste_rueckspulen": 2, "taste_sendersuchlauf": 3
 }
@@ -1581,68 +1644,104 @@ const TV_ANZEIGE := {
 	"taste_sendersuchlauf": "CH 1",
 	"kanal_999": "CH 999"
 }
-const TV_DAUER := {
-	"umschalten": 0.7,
-	"taste_pause": 1.4,
-	"taste_rueckspulen": 1.6,
-	"taste_sendersuchlauf": 1.4,
-	"kanal_999": 2.0
-}
+const TV_DAUER := {"taste_pause": 1.4, "taste_rueckspulen": 1.6, "taste_sendersuchlauf": 1.4}
+## So lange braucht Max, bis die Fernbedienung oben ist und er drückt (fernbedienung_druecken, suchlauf).
+## Vorher rauschte das Bild schon, während er sie noch aus der Tasche zog (30.12.2026).
+const TASTE_GEDRUECKT := 1.05
+## Das Zeichen (II, <<) bleibt stehen, bis der Satz zur Taste zu Ende ist
+var _tv_halten := false
+var _tv_ebene: CanvasLayer = null
 
 
-func _tv_effekt(art: String) -> void:
+func _tv_loslassen() -> void:
+	_tv_halten = false
+	if is_instance_valid(_tv_ebene):
+		_tv_ebene.queue_free()
+
+
+## Umschalten (auch auf 999) bleibt im vollen Rauschen stehen, bis _rauschen_vergeht es wieder wegnimmt.
+func _tv_effekt(art: String, verzug := 0.0, geraeusch := "") -> void:
 	if Spiel.testmodus or E.cutscene_skipped:
+		if geraeusch != "":
+			Klang.geraeusch(geraeusch)
 		return
+	if verzug > 0.0 and C.player == C.get_character("Max"):
+		var uhr := Spiel.get_tree().create_timer(verzug)
+		uhr.timeout.connect(_tv_effekt.bind(art, 0.0, geraeusch))
+		return
+	if geraeusch != "":
+		Klang.geraeusch(geraeusch)
 	var dauer: float = TV_DAUER.get(art, 1.0)
 	var ebene := CanvasLayer.new()
 	ebene.layer = 60
-	var t := ebene.create_tween()
-	if TV_ART.has(art):
-		var flaeche := ColorRect.new()
-		flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
-		flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var mat := ShaderMaterial.new()
-		mat.shader = load("res://shader/tv_stoerung.gdshader")
-		mat.set_shader_parameter("art", TV_ART[art])
-		mat.set_shader_parameter("weich", 0.0 if CQEffekte.flackern_erlaubt() else 1.0)
-		flaeche.material = mat
-		ebene.add_child(flaeche)
-		t.tween_method(
-			func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, dauer
-		)
-	else:
-		t.tween_interval(dauer)
+	if is_instance_valid(_tv_ebene):
+		_tv_ebene.queue_free()
+	_tv_ebene = ebene
+	var flaeche := ColorRect.new()
+	flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shader/tv_stoerung.gdshader")
+	mat.set_shader_parameter("art", TV_ART.get(art, 0))
+	mat.set_shader_parameter("weich", 0.0 if CQEffekte.flackern_erlaubt() else 1.0)
+	flaeche.material = mat
+	ebene.add_child(flaeche)
 	if TV_ANZEIGE.has(art):
-		var l := Label.new()
-		l.text = TV_ANZEIGE[art]
-		l.position = Vector2(440, 44)  # unter dem Pfotenknopf
-		l.size = Vector2(186, 40)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l.add_theme_font_override("font", load("res://schriften/nunito-extrabold.ttf"))
-		l.add_theme_font_size_override("font_size", 26)
-		l.add_theme_color_override("font_color", Color("5dff6a"))
-		l.add_theme_color_override("font_outline_color", Color("10301a"))
-		l.add_theme_constant_override("outline_size", 6)
-		ebene.add_child(l)
-		if art == "taste_sendersuchlauf":  # die Kanalnummer zählt hoch, bis der Suchlauf etwas findet
-			var z := ebene.create_tween()
-			for k in [7, 18, 33, 52, 71, 96, 140, 260, 512, 777, 999]:
-				z.tween_interval(dauer / 12.0)
-				z.tween_callback(func() -> void: l.text = "CH %d" % k)
-		else:
-			var b := ebene.create_tween().set_loops(int(dauer / 0.5) + 1)
-			b.tween_property(l, "modulate:a", 0.35 if CQEffekte.flackern_erlaubt() else 0.8, 0.25)
-			b.tween_property(l, "modulate:a", 1.0, 0.25)
-	t.tween_callback(ebene.queue_free)
+		ebene.add_child(_tv_zeichen(art, dauer))
 	Spiel.get_tree().root.add_child(ebene)
+	if TV_ART.get(art, 0) == 0:
+		return
+	var t := ebene.create_tween()
+	t.tween_method(
+		func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, dauer
+	)
+	t.tween_callback(flaeche.hide)
+	if art == "taste_sendersuchlauf":
+		t.tween_interval(1.8)  # die goldene 999 bleibt kurz stehen
+	t.tween_callback(_tv_fertig.bind(ebene))
+
+
+func _tv_fertig(ebene: CanvasLayer) -> void:
+	if not _tv_halten:
+		ebene.queue_free()
+
+
+## Anzeige oben rechts; blinkt, beim Suchlauf zählt sie hoch, bis die 999 in Gold einrastet.
+func _tv_zeichen(art: String, dauer: float) -> Label:
+	var l := Label.new()
+	l.text = TV_ANZEIGE[art]
+	l.position = Vector2(440, 44)  # unter dem Pfotenknopf
+	l.size = Vector2(186, 40)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_override("font", load("res://schriften/nunito-extrabold.ttf"))
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", TV_GOLD if art == "kanal_999" else Color("5dff6a"))
+	l.add_theme_color_override("font_outline_color", Color("10301a"))
+	l.add_theme_constant_override("outline_size", 6)
+	l.ready.connect(_tv_zeichen_bewegen.bind(l, art, dauer), CONNECT_ONE_SHOT)
+	return l
+
+
+func _tv_zeichen_bewegen(l: Label, art: String, dauer: float) -> void:
+	var t := l.create_tween()
+	if art == "taste_sendersuchlauf":
+		for k in [7, 18, 33, 52, 71, 96, 140, 260, 512, 777, 999]:
+			t.tween_interval(dauer / 12.0)
+			t.tween_callback(func() -> void: l.text = "CH %d" % k)
+		t.tween_callback(l.add_theme_color_override.bind("font_color", TV_GOLD))
+	elif art != "kanal_999":
+		t.set_loops()
+		t.tween_property(l, "modulate:a", 0.35 if CQEffekte.flackern_erlaubt() else 0.8, 0.25)
+		t.tween_property(l, "modulate:a", 1.0, 0.25)
 
 
 ## Taste allein (oid leer) oder auf ein Objekt/eine Figur. Erst die Rätsel, dann die Gags.
 func _taste(t: String, oid: String) -> bool:
 	var rid := _raum_id()
 	if t in TV_ART:
-		_tv_effekt(t)
+		var suchlauf := t == "taste_sendersuchlauf" and not rid in SENDERZENTRALE and not _g("R12a")
+		_tv_effekt(t, TASTE_GEDRUECKT if suchlauf else 0.0)
 	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) > 0 and not _g("R13"):
 		await _kampf(t)
 		return true
@@ -1698,9 +1797,10 @@ func _taste(t: String, oid: String) -> bool:
 				if not _g("R12a"):
 					await _sag("W4_EMPF_NAR_0010")
 					Zustand.loese("R12a")
+					await _sender_wechseln("empfang", rid, true)
 				else:
 					await _sag("W4_TAST_MAX_0200")
-				await _sender_wechseln("empfang", rid)
+					await _sender_wechseln("empfang", rid)
 				return true
 		"splitscreen_adapter":
 			if rid == "spukhaus_keller":
@@ -1718,9 +1818,11 @@ func _taste(t: String, oid: String) -> bool:
 		return await kombi_taste_untertitel_pixel()
 	if t == "taste_pause" and oid.is_empty() and rid == "spukhaus_halle":
 		if not _g("R7"):
-			await _sag("W4_HALL_MAX_0540")
+			await _taste_satz(t, "W4_HALL_MAX_0540")
 		else:
-			await _sag("W4_HALL_MAX_0510" if _zaehle("W4_PAUSE_HALLE") == 1 else "W4_TAST_MAX_0150")
+			await _taste_satz(
+				t, "W4_HALL_MAX_0510" if _zaehle("W4_PAUSE_HALLE") == 1 else "W4_TAST_MAX_0150"
+			)
 		return true
 	if (
 		t == "taste_untertitel"
@@ -1733,12 +1835,22 @@ func _taste(t: String, oid: String) -> bool:
 	if rid == "spukhaus_keller" and oid.is_empty() and t != "taste_stumm" and _g("R6"):
 		return false  # Geister weg, Tür offen: die Kellerzeilen passen nicht mehr (R6-W4-223)
 	if oid.is_empty() and TASTE_RAUM.get(t, {}).has(rid):
-		await _sag(TASTE_RAUM[t][rid])
+		await _taste_satz(t, TASTE_RAUM[t][rid])
 		return true
 	if TASTE_FIGUR.get(t, {}).has(oid):
-		await _sag(TASTE_FIGUR[t][oid])
+		await _taste_satz(t, TASTE_FIGUR[t][oid], oid)
 		return true
 	return false
+
+
+## Satz zu einer Taste; solange er läuft, tut der Raum, was Max beschreibt, und das Zeichen oben rechts bleibt
+func _taste_satz(t: String, zeile: String, oid := "") -> void:
+	_tv_halten = true
+	var bild := CQW4Tasten.new()
+	await bild.an(t, oid)
+	await _sag(zeile)
+	_tv_loslassen()
+	await bild.aus()
 
 
 ## Gegenstand auf Pixel im Raum gezogen: dasselbe wie auf sein Feld in der Leiste (R6-W4-210)
@@ -1897,13 +2009,19 @@ func _gerd_ans_rad(hin: bool) -> void:
 		_gerd_blick_links = g.has_node("Sprite2D") and g.get_node("Sprite2D").flip_h
 	elif _gerd_pult == Vector2.ZERO:
 		return
+	elif _rad_offen and not CQFigur.gesten_aus():  # Satz weggeklickt: Er dreht trotzdem
+		g.geste("rad_drehen", false)
+		while _rad_offen and not CQFigur.gesten_aus():
+			await E.get_tree().process_frame
+		while g.geste_laeuft and not CQFigur.gesten_aus():
+			await E.get_tree().process_frame
 	var weg: Array = GERD_WEG.duplicate()
 	if not hin:
 		weg = [GERD_WEG[0], _gerd_pult]
 	for p: Vector2 in weg:
 		await g.laufen_zu(p, 120.0)  # walk_speed; schritt_px 108 in 0,84 s
 	if hin:
-		_rad_drehen(R.current, RAD_ZUG_VERZUG)  # läuft neben der Geste weiter
+		_rad_mit_griff(g)  # läuft neben dem Satz her
 	if hin or _gerd_blick_links:
 		g.schauen_zu(g.position.x - 10.0)  # zum Rad; zurück am Pult wieder wie vorher
 	else:
@@ -1915,20 +2033,33 @@ func _gerd_ans_rad(hin: bool) -> void:
 ## (tools/nacharbeit/gluecksrad_scheibe.py); die Scheibe dreht drei volle Runden und läuft aus, steht danach
 ## also genau wie im Hintergrund und verschwindet wieder.
 const RAD_MITTE := Vector2(172.5, 196.0)
-const RAD_ZUG_VERZUG := 1.0  # rad_drehen: die Faust zieht ab Bild 7 (zehnter Takt zu 110 ms) herunter
 const RAD_DAUER := 3.6
+var _rad_offen := false
 
 
-func _rad_drehen(raum: Node, verzug := 0.0) -> void:
+## Wartet neben dem Satz her, bis Gerds Geste „rad_drehen“ beginnt („Drehen wir es an!“), dreht ihn dabei zum Rad
+## und lässt die Scheibe los, sobald die Faust herunterzieht (Bild 7). Vorher lief das Rad eine Sekunde nach seiner
+## Ankunft los, und er zog mit dem Rücken zum Rad ins Leere (30.12.2026).
+func _rad_mit_griff(g: CQFigur) -> void:
+	_rad_offen = true
+	var ap := g.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	while is_instance_valid(g) and g.is_inside_tree() and not CQFigur.gesten_aus():
+		if g.geste_laeuft and ap and ap.current_animation == "rad_drehen":
+			g.schauen_zu(RAD_MITTE.x)
+			await E.get_tree().create_timer(g.bild_zeit("rad_drehen", 7)).timeout
+			_rad_offen = false
+			_rad_drehen(R.current)
+			return
+		await E.get_tree().process_frame
+	_rad_offen = false
+
+
+func _rad_drehen(raum: Node, richtung := 1.0) -> void:
 	if not is_instance_valid(raum) or Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
 		return
 	var props := raum.get_node_or_null("Props")
 	if props == null:
 		return
-	if verzug > 0.0:
-		await raum.get_tree().create_timer(verzug).timeout
-		if not is_instance_valid(props):
-			return
 	var scheibe := Sprite2D.new()
 	scheibe.texture = load("res://grafik/props/w4_gluecksrad_scheibe.png")
 	scheibe.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1945,7 +2076,7 @@ func _rad_drehen(raum: Node, verzug := 0.0) -> void:
 	props.move_child(zeiger, stelle + 1)
 	Klang.geraeusch("gluecksrad_ticken")  # „Rad dreht, Ticken wird langsamer“ (Regie zu W4_GLUE_GER_0050)
 	var t := scheibe.create_tween()
-	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0, RAD_DAUER)
+	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0 * richtung, RAD_DAUER)
 	dreh.set_trans(Tween.TRANS_QUART)
 	dreh.set_ease(Tween.EASE_OUT)
 	await t.finished
@@ -2377,6 +2508,9 @@ func _erzaehler_heft(da: bool) -> void:
 	if e is CQFigur and e.hat_animation("stand_ohne_heft"):
 		e.idle_animation = "idle" if da else "stand_ohne_heft"
 		e.talk_animation = "talk" if da else "talk_ohne_heft"
+		# sofort umschalten, sonst steckt das Heft noch unter dem Arm, während es schon fällt (30.12.2026)
+		if e.is_inside_tree() and not e.is_talking and not e.is_moving:
+			e._play_idle()
 
 
 func _erzaehler_heft_gleich() -> void:
@@ -3432,12 +3566,34 @@ func _werbepause_vom_podest() -> void:
 		Spiel.zeile_gesagt.connect(_werbepause_rappelt)
 
 
+## „rutscht quer durchs Set, durch die Kulisse, zurück durch die Kulisse“: Vorher fiel er nur um und lag bis zum
+## Ende des Satzes still (30.12.2026). Vom Aufschlag an gleitet er rechts aus dem Bild und kommt wieder herein.
+func _werbepause_rutscht(w: CQFigur) -> void:
+	await E.get_tree().create_timer(w.bild_zeit("ausrutschen", 12)).timeout
+	if not is_instance_valid(w) or CQFigur.gesten_aus():
+		return
+	var gleiten := func(x: float):
+		w.position.x = x
+		w.sync_buffered_position()
+	var t := w.create_tween()
+	t.tween_method(gleiten, RUTSCHPLATZ.x, RUTSCHPLATZ.x + 330.0, 0.75)
+	t.tween_interval(0.55)
+	(
+		t
+		. tween_method(gleiten, RUTSCHPLATZ.x + 330.0, RUTSCHPLATZ.x, 1.0)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_OUT)
+	)
+
+
 ## Zur dritten Blase („Dann steht er wieder auf dem Podest“): aufrappeln, dann zurück.
 func _werbepause_rappelt(blase: String) -> void:
+	var w := _werbepause()
+	if w != null and blase == "W4_WERB_NAR_0160_2":
+		_werbepause_rutscht(w)
 	if blase != "W4_WERB_NAR_0160_3":
 		return
 	Spiel.zeile_gesagt.disconnect(_werbepause_rappelt)
-	var w := _werbepause()
 	if w == null:
 		return
 	await w.geste("aufrappeln")
@@ -4006,6 +4162,18 @@ func _max_zur_goldenen() -> void:
 		Spiel.zeile_gesagt.connect(_goldene_nehmen)
 
 
+## Max steht nach der Übergabe dicht am Sofa. Er macht Platz, sonst steht Zappmann verdeckt hinter ihm auf (30.12.2026).
+func _zappmann_steht_auf() -> void:
+	var mx := C.get_character("Max") as CQFigur
+	if not CQFigur.gesten_aus() and mx != null and mx.is_inside_tree():
+		var seite := -1.0 if mx.position.x < ZAPP_SOFA.x else 1.0
+		var platz := Vector2(ZAPP_SOFA.x + seite * 66.0, ZAPP_GESPRAECH.y + 12.0)
+		if absf(mx.position.x - ZAPP_SOFA.x) < 60.0:
+			await mx.laufen_zu(platz, 80.0)
+			mx.schauen_zu(ZAPP_SOFA.x)
+	await _zappmann_sitzt(false, true)
+
+
 const ZAPP_HAND := -4.0  # Fernbedienung in „fernbedienung“, vom Fußpunkt aus im Maß des Blatts
 const MAX_HAND := 47.0  # Fingerspitze in „goldene_nehmen“
 
@@ -4037,7 +4205,7 @@ func _sieg() -> void:
 		"W4_STUD_ZAP_0390",
 		"W4_STUD_MAX_0400",
 		_geben.bind("goldene_fernbedienung"),
-		_zappmann_sitzt.bind(false, true),
+		_zappmann_steht_auf,
 		"W4_STUD_ZAP_0410"
 	]
 	if not _hinweis_stufe_3():

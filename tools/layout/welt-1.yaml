@@ -130,6 +130,9 @@ taverne:
     gollo: [282, 264]
     minka: [192, 292]              # auf dem Boden vor dem Tresen, unter dem Topf: bewacht ihn (Sebastian, 14. November 2026: auf dem Tresen zu voll)
     huhn: [363, 180]             # sitzt im Korb des Hintergrunds; eigener Korb im Sprite abgeschnitten
+  gespraech:
+    humbert: [176, 336]          # tiefer vor dem Tresen: sein Kopf verdeckte Humberts Hände und den Krug
+    gollo: [212, 306]            # links vor ihm: Gollo schaut fest nach links zum Tresen
   blick:
     humbert: rechts
     gollo: links
@@ -179,6 +182,8 @@ schmiede:
   figuren:
     schmied: [330, 252]            # hinter dem Amboss (Hämmern); 24.12.: 10 px tiefer, sonst schwebten Zange und Hufeisen über dem Amboss
     schmiede_ziege: [470, 300]
+  gespraech:
+    schmied: [174, 292]          # links vor dem Amboss: Der Schmied schaut beim Hämmern nach links, von rechts redete er mit dem Rücken zu Max
   blick:
     schmied: links
   vordergrund:
@@ -248,6 +253,8 @@ klassenzimmer:
   figuren:
     alwin: [248, 245]
     toadi: [470, 262]   # nicht vor der Tür (Review 17.11., W1-08)
+  gespraech:
+    alwin: [142, 246]            # links vom Kessel, nicht davor: das Kochbuch braucht Platz
   blick:
     alwin: links
   vordergrund:
@@ -308,6 +315,8 @@ trollbruecke:
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
   text_unter: {waldemar: 245}   # Text auf der Brückenmauer unter ihm: über dem Kopf ist kein Platz, sonst liegt er auf Gesicht oder Buch
+  gespraech:
+    waldemar: [316, 176]         # Platz für Regelbuch und Fußwanne zwischen beiden
   figuren:
     waldemar: [395, 168]   # Füße auf der Lauffläche, nicht auf der Brüstung (Review 17.11., W1-23)
   alias:
@@ -346,6 +355,8 @@ wasserschloss:
   figuren:
     schwan: [520, 265]
     toadi: [440, 322]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    schwan: [586, 292]
   alias:
     kartons: umzugskartons
   hotspots:
@@ -441,6 +452,9 @@ bergwerk:
     grimmzahn: [960, 290]
     goblin_1: [880, 285]
     goblin_2: [1040, 292]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    goblin_1: [806, 288]
+    goblin_2: [1116, 294]
   # Drei stumme Streik-Goblins an der Streikposten-Linie (Größe wie Figuren dort, Skala 0.72), Kaffeemaschine auf der Kiste
   vordergrund:
     streik_goblin_1: {bild: res://grafik/props/streik_goblin_1.png, pos: [700, 258]}   # P15: auf Spielgröße (0,72) vorgerechnet, Umriss in Raumfarbe

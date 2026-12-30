@@ -703,6 +703,7 @@ func grafik_laden(variante := "") -> bool:
 	_echte_grafik = true
 	_klickflaeche_setzen()
 	_bild_lagen.clear()
+	_koepfe.clear()
 	_lage_bild = null
 	geste_laeuft = false
 	geste_gehalten = false
@@ -1325,6 +1326,45 @@ func _bild_lage(bild_nr: int) -> Vector2:
 			lage = Vector2(rect.position.x + rect.size.x / 2.0 - w / 2.0, h - rect.end.y)
 	_bild_lagen[bild_nr] = lage
 	return lage
+
+
+## Kopf im gerade gezeigten Bild (die obersten 40 gemalten Zeilen, bei kleinen Figuren die halbe Höhe) als
+## Rechteck auf dem Bildschirm; leer, wenn die Figur nichts zeigt. Das Textfeld weicht damit Gesichtern aus.
+var _koepfe := {}
+## Figuren, deren oberste Zeilen nicht ihr Kopf sind (Ausschnitt in der Zelle, Blick nach rechts)
+const KOPF_FEST := {"philosoph": Rect2i(88, 4, 46, 60)}  # in der Tonne
+
+
+func kopf_auf_dem_schirm() -> Rect2:
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp == null or sp.texture == null or not _echte_grafik or not is_visible_in_tree():
+		return Rect2()
+	if not _koepfe.has(sp.frame):
+		_bild_lage(sp.frame)  # holt das Blatt
+		var kopf: Rect2i = KOPF_FEST.get(_grafik_id, Rect2i())
+		if _lage_bild and not kopf.has_area():
+			var w := _lage_bild.get_width() / sp.hframes
+			var h := _lage_bild.get_height() / sp.vframes
+			var ecke := Vector2i((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h)
+			var bild := _lage_bild.get_region(Rect2i(ecke, Vector2i(w, h)))
+			var umriss := bild.get_used_rect()
+			if umriss.size.y > 0:
+				var hoch := mini(40, ceili(umriss.size.y * 0.5))
+				var oben := Rect2i(umriss.position, Vector2i(umriss.size.x, hoch))
+				kopf = bild.get_region(oben).get_used_rect()
+				kopf.position += umriss.position
+		_koepfe[sp.frame] = kopf
+	var k: Rect2i = _koepfe[sp.frame]
+	if k.size.x <= 0:
+		return Rect2()
+	var feld := sp.get_rect()
+	var links := float(k.position.x)
+	if sp.flip_h:
+		links = feld.size.x - k.end.x
+	return (
+		sp.get_global_transform_with_canvas()
+		* Rect2(feld.position + Vector2(links, k.position.y), Vector2(k.size))
+	)
 
 
 ## Sprung mit den Bildern der Bewegung „springen“ (Pixel): Ducken und Aufrichten am Platz, in der

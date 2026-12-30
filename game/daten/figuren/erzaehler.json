@@ -3,6 +3,7 @@
   124,
   156
  ],
+ "spalten": 63,
  "animationen": {
   "idle": {
    "von": 0,
@@ -132,14 +133,15 @@
    ]
   },
   "drehbuch_zurueck": {
-   "von": 38,
-   "bilder": 10,
-   "ms": 150,
+   "von": 63,
+   "bilder": 12,
+   "ms": 140,
    "schleife": false,
    "folge": [
     8,
     9,
-    9,
+    10,
+    11,
     0,
     1,
     2,

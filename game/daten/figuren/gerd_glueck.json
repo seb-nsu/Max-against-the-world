@@ -3,6 +3,7 @@
   158,
   203
  ],
+ "spalten": 95,
  "animationen": {
   "idle": {
    "von": 0,
@@ -39,15 +40,14 @@
    ]
   },
   "rad_drehen": {
-   "von": 10,
-   "bilder": 16,
+   "von": 95,
+   "bilder": 18,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
-    3,
     3,
     4,
     5,
@@ -59,10 +59,11 @@
     8,
     9,
     10,
-    10,
     11,
     12,
     13,
+    16,
+    17,
     0
    ]
   },
@@ -170,17 +171,17 @@
    ]
   },
   "praesentieren": {
-   "von": 39,
-   "bilder": 9,
+   "von": 113,
+   "bilder": 11,
    "ms": 150,
    "schleife": false,
    "folge": [
     0,
     1,
+    9,
+    10,
     2,
     3,
-    4,
-    4,
     4,
     4,
     4,
