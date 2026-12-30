@@ -38,7 +38,7 @@ const ZEILE := {
 	"FI_WOHN_NAR_0220_2": ["MUT", "erschrocken", "mit"],  # Tür auf, Schlüssel in der Hand
 	"FI_WOHN_NAR_0225_2": ["MUT", "erschrocken", "mit"],  # dasselbe ohne Modell 08/15
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],  # „Ich frage nicht.“
-	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“
+	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“, behält sie danach
 	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],  # liest vor (PF-B05)
 	"FI_WOHN_NAR_0250": ["MUT", "zettel_nehmen", "bleibt_mit"],  # hebt die Einkaufsliste vom Couchtisch auf
 	"FI_WOHN_NAR_0280_2": ["OPA", "zettel_zeigen", "dann", "zettel_halten"],  # hält das WLAN-Passwort hin, bis Max ablehnt

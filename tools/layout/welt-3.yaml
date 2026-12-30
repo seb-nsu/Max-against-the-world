@@ -64,7 +64,7 @@ unterstadt_strasse:
   hotspots:
     nudelbude: {rect: [40, 86, 290, 210], gehe: [200, 320]}   # vor den Hockern, nicht im weinenden Mann (W3-14)
     himmel_mit_fliegenden_autos: {rect: [386, 24, 206, 66], gehe: [560, 310]}
-    telefonzelle: {rect: [450, 92, 100, 201], gehe: [486, 306], blick: rechts}   # vor dem Apparat, die Hand reicht zum Hörer
+    telefonzelle: {rect: [450, 92, 100, 201], gehe: [486, 294], blick: rechts}   # in der offenen Tür, so hoch, dass die Hand am Hörer ist
     telefonbuch_in_der_zelle: {rect: [466, 170, 34, 32], gehe: [500, 306]}
     neon_pizza_plakat: {rect: [755, 24, 145, 62], gehe: [776, 304]}   # neben Deckert (822), nicht in ihm (W3-14)
     vordach: {rect: [740, 98, 165, 52], gehe: [776, 304]}
@@ -123,8 +123,8 @@ widerstandsbasis:
   skala: 1.0
   tiefe: 0.80                 # Hinterkante y 305 vor Kapseln und Pult
   effekte:
-    - {art: flackern, pos: [983, 201], r: [14, 14], farbe: "#ffe680"}   # gelbe Lampe am Großrechner
-    - {art: flackern, pos: [678, 190], r: [24, 18], farbe: "#7fff9f"}  # grüner Bildschirm
+    - {art: flackern, pos: [983, 201], r: [14, 14], farbe: "#ffe680", baseline: 213}   # gelbe Lampe am Großrechner
+    - {art: flackern, pos: [678, 190], r: [24, 18], farbe: "#7fff9f", baseline: 213}  # grüner Bildschirm
     - {art: bild, bild: res://grafik/ambiente/w3_grossrechner_v02.png, bilder: 4, pos: [961, 212], fps: 6}   # W3-B24 Bandspulen
   wechsel: [stadtstrasse, testkammer_1]
   laufbereich: [[60, 330], [105, 318], [230, 305], [985, 305], [990, 318], [1100, 318], [1110, 320], [1272, 322], [1272, 356], [30, 356]]
@@ -175,8 +175,8 @@ kuehlung:
   skala: 0.8   # Entscheidung 21.11.: nur Pixel ist hier
   tiefe: 0.8
   effekte:
-    - {art: flackern, pos: [249, 195], r: [6, 8], farbe: "#ff6080"}   # Statuslichter am Kühlgerät
-    - {art: flackern, pos: [389, 181], r: [6, 8], farbe: "#ff6080"}
+    - {art: flackern, pos: [249, 195], r: [6, 8], farbe: "#ff6080", baseline: 213}   # Statuslichter am Kühlgerät
+    - {art: flackern, pos: [389, 181], r: [6, 8], farbe: "#ff6080", baseline: 213}
     - {art: bild, bild: res://grafik/ambiente/w3_ventilator_v02.png, bilder: 4, pos: [341, 293], fps: 9}   # W3-B25 Lüfter im Gitter
     - {art: regen, bereich: [347, 226, 2, 76], dichte: 0.8, farbe: "#eef8ff", sonst: W3_EIMER_GEKIPPT}   # 9.12.: Tropfen vom Eiszapfen am Rohrbogen
     - {art: regen, bereich: [290, 252, 58, 50], dichte: 1.2, farbe: "#eef8ff", sonst: W3_EIMER_GEKIPPT}   # 9.12.: Tropfen von den Zapfen an der unteren Klappe
@@ -206,6 +206,8 @@ laboreingang:
   marker:
     start: [482, 330]   # Prüffund 36: rechts neben dem Kartenleser vor der freien Wand
     von_unterstadt_strasse: [90, 312]
+  gespraech:                    # 30.12.2026: außer Reichweite am Boden (Mopp, Zirkel)
+    hausmeister: [356, 320]
   figuren:
     hausmeister: [236, 314]          # Rohbau: vor Pinnwand und Tür
     kalle: [470, 320]                # rechts der Tür beim Kartenleser
@@ -444,10 +446,10 @@ testkammer_2:
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer2_v02.png, bilder: 4, pos: [320, 123], fps: 8, spricht: MUT}
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer2_v02.png, bilder: 4, pos: [320, 123], fps: 8, spricht: PIX}
     # 9.12.: die vier Laserstrahlen flimmern, bis der Laser matt ist (danach Hintergrund laser_gestoert)
-    - {art: flackern, pos: [514, 191], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
-    - {art: flackern, pos: [514, 216], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
-    - {art: flackern, pos: [514, 239], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
-    - {art: flackern, pos: [514, 264], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 191], r: [50, 4], farbe: "#ff3048", baseline: 290, sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 216], r: [50, 4], farbe: "#ff3048", baseline: 290, sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 239], r: [50, 4], farbe: "#ff3048", baseline: 290, sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 264], r: [50, 4], farbe: "#ff3048", baseline: 290, sonst: "R9c|W3_LASER_MATT"}
   laufbereich: [[30, 292], [610, 292], [635, 356], [5, 356]]
   marker:
     start: [412, 338]   # Stufe C 141: rechts neben dem Wandhinweis, Kritzelei am Stück frei

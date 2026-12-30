@@ -225,7 +225,7 @@ const REDE_MAX := {
 	"W1_SCHM_MAX_0230": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0250": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0430": ["MAX", "talk_hand", "statt_talk"],
-	"W1_SCHM_MAX_0460": ["MAX", "talk_hand", "statt_talk"],
+	"W1_SCHM_MAX_0460": ["MAX", "hochhalten_krug", "mit"],  # „ein ganzer Krug“
 	"W1_SCHM_MAX_0490": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0720": ["MAX", "talk_hand", "statt_talk"],
 	"W1_STAB_MAX_0224": ["MAX", "talk_hand", "statt_talk"],

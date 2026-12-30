@@ -378,7 +378,7 @@
      ],
      "gehe": [
       486,
-      306
+      294
      ],
      "ansehen": [
       {
@@ -1361,7 +1361,8 @@
       14,
       14
      ],
-     "farbe": "#ffe680"
+     "farbe": "#ffe680",
+     "baseline": 213
     },
     {
      "art": "flackern",
@@ -1373,7 +1374,8 @@
       24,
       18
      ],
-     "farbe": "#7fff9f"
+     "farbe": "#7fff9f",
+     "baseline": 213
     },
     {
      "art": "bild",
@@ -2267,7 +2269,8 @@
       6,
       8
      ],
-     "farbe": "#ff6080"
+     "farbe": "#ff6080",
+     "baseline": 213
     },
     {
      "art": "flackern",
@@ -2279,7 +2282,8 @@
       6,
       8
      ],
-     "farbe": "#ff6080"
+     "farbe": "#ff6080",
+     "baseline": 213
     },
     {
      "art": "bild",
@@ -2468,6 +2472,10 @@
      "pos": [
       236,
       314
+     ],
+     "gehe": [
+      356,
+      320
      ]
     },
     {
@@ -5816,6 +5824,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5829,6 +5838,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5842,6 +5852,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5855,6 +5866,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     }
    ],

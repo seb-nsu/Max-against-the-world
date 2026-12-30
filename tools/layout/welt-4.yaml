@@ -339,7 +339,7 @@ kapitolis:
     laterne: {rect: [295, 10, 30, 285], gehe: [330, 300]}
   props:
     amboss: {rect: [340, 262, 120, 70], gehe: [300, 330]}
-    bettlaken: {rect: [400, 328, 24, 16], gehe: [390, 340]}
+    bettlaken: {rect: [384, 325, 52, 20], gehe: [368, 344]}   # als Häufchen mit Augenlöchern, so groß wie das Laken im Flug
   ausgaenge:
     fondue_fabrik: {rect: [580, 200, 60, 100], gehe: [600, 300]}
 fondue_fabrik:

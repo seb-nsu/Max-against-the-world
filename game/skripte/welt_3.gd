@@ -3661,6 +3661,9 @@ func _rollen(h: CQFigur) -> void:
 ## Rechts neben dem Tisch: Von hier reicht Pixels Pfote bis zur Tasse; vorn vor dem Tisch blieb sie unter der
 ## Platte (Runde 9, B52)
 const TASSE_GEHE := Vector2(1106, 302)
+const TASSE_KIPPT := preload("res://grafik/props/kaffeetasse_kippt.png")
+const TASSE_LIEGT := preload("res://grafik/props/kaffeetasse_liegt.png")
+const TISCH_LEER := preload("res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png")
 
 
 func _pixel_an_den_tisch() -> void:
@@ -3684,7 +3687,60 @@ func _kaffee_kippt() -> void:
 	if not CQFigur.gesten_aus() and pix and pix.is_inside_tree() and pix.hat_animation("tasse"):
 		pix.geste("tasse", false)
 		await E.wait(pix.bild_zeit("tasse", 11))
+		await _tasse_faellt(pix)
 	_hintergrund_blende("W3_KAFFEE", 0.4)
+
+
+## Die Tasse fällt sichtbar vom Tisch, statt nur auszublenden. Gemalt ist sie im Raumbild, darum deckt ein Stück
+## vom Bild „Kaffee am Boden“ sie ab. Sie bleibt genau dort liegen, wo sie in diesem Bild gemalt ist.
+func _tasse_faellt(pix: CQFigur) -> void:
+	var raum := R.current
+	if (
+		not is_instance_valid(raum)
+		or Spiel.testmodus
+		or E.cutscene_skipped
+		or Zustand.ist("W3_KAFFEE")
+	):
+		return
+	var bg := raum.get_node("Props/Background") as Node2D
+	var leer := Sprite2D.new()
+	leer.texture = TISCH_LEER
+	leer.centered = false
+	leer.region_enabled = true
+	leer.region_rect = Rect2(1048, 214, 38, 28)
+	leer.position = leer.region_rect.position
+	leer.z_index = bg.z_index
+	bg.add_sibling(leer)
+	var tasse := Sprite2D.new()
+	tasse.texture = TASSE_KIPPT
+	tasse.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tasse.position = Vector2(1070, 230)
+	tasse.z_index = pix.z_index - 1
+	raum.add_child(tasse)
+	var t := tasse.create_tween()
+	t.tween_property(tasse, "rotation", -0.6, 0.12).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.parallel().tween_property(tasse, "position", Vector2(1064, 232), 0.12)
+	t.tween_property(tasse, "position", Vector2(1062, 303), 0.3).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.parallel().tween_property(tasse, "rotation", -PI / 2.0, 0.3)
+	t.tween_callback(
+		func() -> void:
+			tasse.texture = TASSE_LIEGT
+			tasse.rotation = 0.0
+	)
+	t.tween_property(tasse, "position:y", 298.0, 0.07).set_ease(Tween.EASE_OUT).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.tween_property(tasse, "position:y", 303.0, 0.07).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.tween_interval(0.6)
+	t.tween_callback(leer.queue_free)
+	t.tween_callback(tasse.queue_free)
+	await E.wait(0.42)
 
 
 ## Setzt einen Schalter, der über „hintergrund_nach“ das Raumbild wechselt, und blendet das alte Bild

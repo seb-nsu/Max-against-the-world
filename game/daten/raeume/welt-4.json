@@ -4042,14 +4042,14 @@
      "script_name": "Bettlaken",
      "name_key": "UI_OBJ_BETTLAKEN",
      "rect": [
-      400,
-      328,
-      24,
-      16
+      384,
+      325,
+      52,
+      20
      ],
      "gehe": [
-      390,
-      340
+      368,
+      344
      ],
      "textur": "res://grafik/props/bettlaken.png",
      "gegenstand": "bettlaken",

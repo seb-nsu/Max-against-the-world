@@ -109,7 +109,7 @@ taverne:
   farbe: "#6e4a32"
   licht: "#f0d8bc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [477, 182], r: [30, 24]}
+    - {art: flackern, pos: [477, 182], r: [30, 24], baseline: 213}
     - {art: bild, bild: res://grafik/ambiente/kaminfeuer.png, bilder: 7, pos: [482, 212], fps: 8}   # W1-B61
     - {art: bild, bild: res://grafik/ambiente/fondue.png, bilder: 6, pos: [214, 142], fps: 6}   # W1-B62
     - {art: bild, bild: res://grafik/ambiente/w1_kerze_halter.png, bilder: 1, pos: [147, 192], fps: 1, baseline: 246}   # W1-G09 Kerze auf dem Tresen (tools/nacharbeit/kerze_ring.py)
@@ -170,8 +170,8 @@ schmiede:
   farbe: "#5d4a42"
   licht: "#f0d0b8"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [146, 160], r: [38, 30]}
-    - {art: flackern, pos: [167, 144], r: [14, 16]}
+    - {art: flackern, pos: [146, 160], r: [38, 30], baseline: 187}
+    - {art: flackern, pos: [167, 144], r: [14, 16], baseline: 187}
     - {art: bild, bild: res://grafik/ambiente/esse.png, bilder: 8, pos: [150, 186], fps: 8}   # W1-B63
   hintergrund: res://grafik/hintergruende/w1_bg_schmiede_v01.png
   tiefe: 0.8
@@ -235,7 +235,7 @@ zauberstabladen:
 klassenzimmer:
   farbe: "#5a6988"
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [195, 222], r: [20, 7]}
+    - {art: flackern, pos: [195, 222], r: [20, 7], baseline: 231}
     - {art: bild, bild: res://grafik/ambiente/kessel.png, bilder: 7, pos: [196, 182], fps: 7, deckung: 0.7}   # W1-B65
     - {art: bild, bild: res://grafik/ambiente/kessel_feuer.png, bilder: 7, pos: [195, 230], fps: 9}   # W1-B65, Feuer unter dem Kessel
   # Echter Hintergrund (13. November 2026, Sebastians Gemini-Fassung: Kessel unter dem Fenster, Bänke vor

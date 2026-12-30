@@ -53,12 +53,12 @@ walk_to_point = Vector2(-100, 33)
 interaction_polygon = PackedVector2Array(-60, -35, 60, -35, 60, 35, -60, 35)
 
 [node name="Bettlaken" parent="Props" unique_id=937626574 instance=ExtResource("7_heft0")]
-position = Vector2(412, 336)
+position = Vector2(410, 335)
 texture = ExtResource("8_xe8qp")
 description = "UI_OBJ_BETTLAKEN"
-baseline = 8
-walk_to_point = Vector2(-22, 4)
-interaction_polygon = PackedVector2Array(-12, -8, 12, -8, 12, 8, -12, 8)
+baseline = 10
+walk_to_point = Vector2(-42, 9)
+interaction_polygon = PackedVector2Array(-26, -10, 26, -10, 26, 10, -26, 10)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1890627403]
 

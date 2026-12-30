@@ -784,7 +784,8 @@ func hinter_prop(p: Vector2) -> CQProp:
 
 
 ## Lebendige Hintergründe (P16, Review): kleine Schleifen über gemalten Stellen. Layout „effekte“:
-## {art: flackern, pos, r: [rx, ry]} Feuer, Glut, Fackeln (warmes, unruhiges Licht);
+## {art: flackern, pos, r: [rx, ry]} Feuer, Glut, Fackeln (warmes, unruhiges Licht; mit baseline hinter
+## Figuren, die davor stehen);
 ## {art: blasen, pos, breite} Blasen steigen und platzen (Kessel); {art: dampf, pos, breite} Dampf
 ## steigt auf (Fondue, Kessel); {art: glitzern, bereich: [x, y, w, h]} Lichtpunkte auf Wasser.
 ## {art: bild, bild, bilder, pos} gemalte Bildfolge (grafik/ambiente, Streifen aus tools/ambiente.py),
@@ -897,6 +898,14 @@ func _effekte_setzen() -> void:
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
 			n.z_index = int(e.get("z", 2))  # z 0: hinter den Figuren (Ofenfenster der Orakel-Küche)
+			if e.has("baseline"):
+				# liegt über dem gemalten Feuer, aber hinter Figuren, die davor stehen (sonst leuchtet das Oval auf Max)
+				var h := Node2D.new()
+				h.position.y = float(e.baseline)
+				get_node("Props").add_child(h)
+				n.reparent(h, false)
+				n.position.y -= h.position.y
+				n.z_index = 0
 			for k in 2:
 				var p := Polygon2D.new()
 				var punkte := PackedVector2Array()

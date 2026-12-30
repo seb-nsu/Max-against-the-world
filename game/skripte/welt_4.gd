@@ -837,6 +837,7 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_comic_look(GENRE.get(rid, "") == "comic")
 	if rid == "kapitolis" and not "kapitolis" in _liste("W4_BETRETEN") and not CQFigur.gesten_aus():
 		raum.get_prop("Amboss").visible = false  # fällt erst noch; sonst läge er in der Blende schon da
+		_gehweg_ganz(raum)
 	if rid == "rauschen":  # sonst bleibt das letzte Bild von „ploppen_weg“ stehen (R6-W4-120)
 		var f = C.get_character("Flimmer")
 		if f is CQFigur and f.is_inside_tree():
@@ -1259,7 +1260,30 @@ func _amboss_holen() -> void:
 	if CQFigur.gesten_aus() or not is_instance_valid(prop):
 		return
 	prop.visible = false
+	_gehweg_ganz(R.current)
 	Spiel.zeile_gesagt.connect(_amboss_faellt)
+
+
+## Der Krater ist ins Raumbild gemalt. Bis der Amboss ihn schlägt, liegt darüber ein Stück heiler Gehweg.
+const GEHWEG_GANZ := preload("res://grafik/props/kapitolis_gehweg_ganz.png")
+var _gehweg: Sprite2D
+
+
+func _gehweg_ganz(raum) -> void:
+	if CQFigur.gesten_aus() or is_instance_valid(_gehweg) or not raum.has_node("Props/Background"):
+		return
+	var bg := raum.get_node("Props/Background") as Node2D
+	_gehweg = Sprite2D.new()
+	_gehweg.texture = GEHWEG_GANZ
+	_gehweg.centered = false
+	_gehweg.position = Vector2(330, 295)
+	_gehweg.z_index = bg.z_index
+	bg.add_sibling(_gehweg)
+
+
+func _krater_auf() -> void:
+	if is_instance_valid(_gehweg):
+		_gehweg.queue_free()
 
 
 ## Bildmitte des Ambosses: Der Raum legt die Position für die Tiefe an die Unterkante und schiebt das Bild hoch
@@ -1272,6 +1296,7 @@ func _amboss_da() -> void:
 	if Spiel.zeile_gesagt.is_connected(_amboss_faellt):
 		Spiel.zeile_gesagt.disconnect(_amboss_faellt)
 	var prop := R.current.get_prop("Amboss") if is_instance_valid(R.current) else null
+	_krater_auf()
 	if is_instance_valid(prop):
 		prop.visible = true
 
@@ -1318,6 +1343,7 @@ func _amboss_faellt(zeile: String) -> void:
 	if is_instance_valid(sp):
 		sp.queue_free()
 	if is_instance_valid(raum) and raum == R.current:
+		_krater_auf()
 		prop.visible = true
 		CQEffekte.wackeln(1.5, 0.3)
 
@@ -2440,6 +2466,7 @@ func benutzen_drehbuch(obj, _x) -> bool:
 ## mehr beim Erzähler. Der sucht es erst am Ende seines Satzes („Der Erzähler ist … Moment.“, gesten_welt_4.gd).
 const HEFT_BILD := "res://grafik/props/drehbuch_heft.png"
 const HEFT_IM_MAUL := 1.4  # Sekunden bis zu dem Bild, in dem er zubeißt
+const HEFT_IN_DER_HAND := 64  # Blattbild, ab dem der Erzähler es beim Aufheben (drehbuch_zurueck) selbst hält
 
 
 func _drehbuch_stibitzen(obj) -> void:
@@ -2517,6 +2544,30 @@ func _erzaehler_heft_gleich() -> void:
 	if not CQFigur.gesten_aus():
 		await Spiel.get_tree().create_timer(0.8).timeout
 		_erzaehler_heft(true)
+
+
+## Zurückgegeben wird es ihm vor die Füße: Dort liegt es, bis er es bei seinem Satz aufhebt.
+func _heft_hinlegen() -> void:
+	var e := C.get_character("Erzaehler") as CQFigur
+	if CQFigur.gesten_aus() or e == null or not e.is_inside_tree():
+		return
+	var heft := Sprite2D.new()
+	heft.texture = load(HEFT_BILD)
+	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.scale = e.scale.abs() * Vector2(0.9, 0.4)
+	var bild := e.get_node("Sprite2D") as Sprite2D
+	heft.position = (
+		(e.position + Vector2(-29.0 if bild.flip_h else 29.0, -3.0) * e.scale.abs()).round()
+	)
+	heft.z_index = e.z_index
+	R.current.add_child(heft)
+	for i in 120:
+		await heft.get_tree().process_frame
+		if not is_instance_valid(heft) or not is_instance_valid(bild):
+			return
+		if bild.frame >= HEFT_IN_DER_HAND and bild.frame < HEFT_IN_DER_HAND + 7:
+			break
+	heft.queue_free()
 
 
 func pixel_drehbuch(obj, x) -> bool:
@@ -3350,7 +3401,7 @@ func _laken_fliegt() -> void:
 	R.current.add_child(sp)
 	var bild := fle.get_node("Sprite2D") as Sprite2D
 	var von := fle.position + Vector2(48.0 if bild.flip_h else -48.0, -30.0)
-	var nach := prop.position + Vector2(0, -10)
+	var nach := prop.position + Vector2(0, -22)
 	var segeln := func(k: float) -> void:
 		sp.position = von.lerp(nach, k) + Vector2(sin(k * TAU * 1.25) * 26.0 * (1.0 - k), 0.0)
 		sp.rotation = sin(k * TAU * 1.25 + 0.6) * 0.3 * (1.0 - k)
@@ -3358,6 +3409,9 @@ func _laken_fliegt() -> void:
 	segeln.call(0.0)
 	var t := sp.create_tween()
 	t.tween_method(segeln, 0.0, 1.0, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	# am Boden sackt es zu dem Häufchen zusammen, das danach dort liegt
+	t.tween_property(sp, "scale", Vector2(0.95, 0.35), 0.16)
+	t.parallel().tween_property(sp, "position", nach + Vector2(0, 21), 0.16)
 	await t.finished
 	sp.queue_free()
 
@@ -4322,6 +4376,7 @@ func gegenstand_erzaehler(_obj, iid) -> bool:
 	if iid != "drehbuch":
 		return false
 	_erzaehler_heft_gleich()  # nicht abwarten: Er hebt es zu seinem Satz auf und hat es danach unter dem Arm
+	_heft_hinlegen()
 	await _sag("W4_VERH_ERZ_0240")
 	await _abgeben("drehbuch")
 	_erzaehler_heft(true)

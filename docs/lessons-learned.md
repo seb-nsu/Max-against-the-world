@@ -1383,7 +1383,7 @@ Alle 1.034 Bewegungen einzeln und vergrößert angesehen, dazu `tools/sprite_pru
 
 ## 67. Zweite Runde: jede Geste mit ihrem Satz im Raum (30. Dezember 2026)
 
-Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. 107 Blätter sind geändert, mit 168 PixelLab-Generierungen.
+Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Kleinigkeiten, dazu Tempo, Platz der Figur und Ablauf der Szene. Angesehen wurden alle 451 Gesten mit ihrem Satz im echten Raum, alle 58 Räume und 77 Szenen. Danach wurden die 65 Szenen der Animationsseite neu aufgenommen und Bild für Bild angesehen. 107 Blätter sind geändert, mit 173 PixelLab-Generierungen.
 
 **Bilder**
 - **Zwischenbilder kosten wenig.** `animate_image_pixminimax` mit festem ersten und letzten Bild liefert für eine Generierung acht Bilder; mit „slow motion“ im Text liegen sie gleichmäßig verteilt. Zwei oder drei davon machen aus einem Sprung eine Bewegung. Zehn Aufträge laufen gleichzeitig.
@@ -1394,6 +1394,7 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Gang mit 16 Bildern in einem Auftrag.** Ein Schrittbild als erstes und letztes Bild ergibt einen vollen Kreis (Leonidas, 2 Generierungen). Danach zwei Dinge richten: Das hintere Bein bekommt in allen Bildern dieselbe Schattenfarbe, und Rumpf und Standfuß werden mit einem Versatz je Bild ausgeglichen.
 - **Helle Flächen am Kinn lesen sich wie ein zweites Gesicht.** Bei einem bärtigen Kopf unter der Unterlippe schwarz lassen.
 - **Hält eine Figur etwas in der Hand, muss es in jeder Bewegung zu sehen sein,** auch wenn die andere Hand handelt. Sind beide Hände beschäftigt, steckt es sichtbar in der Tasche.
+- **Ein Gegenstand bleibt über den ganzen Wortwechsel in der Hand.** Die Mutter ließ die Einkaufsliste zwischen zwei Sätzen verschwinden und las mit geschlossenem Mund vor. Für solche Stellen Ruhe und Reden umstellen (`idle_animation`, `talk_animation`: `liste_halten`, `liste_reden`), nicht nur eine Geste abspielen.
 - **Ein Gegenstand bleibt in derselben Hand.** Die Schlüssel der Mutter wechselten beim Erschrecken die Seite. Hand und Gegenstand aus dem Stand übernehmen, die andere Hand handelt leer.
 - **Merkmale gelten für das ganze Blatt.** Die Hyäne hatte die dunkle Nackenmähne nur im Gehen, der Zettel der Maklerin war im Stand leer. Nach jeder neuen Bewegung Stand, Reden und Gehen nebeneinander legen.
 - **Ein Gesicht mit mehr Konturen in alle Bilder übertragen:** die Lage des Kopfs am Tuchmuster suchen, das neue Gesicht einsetzen, die Mundbilder des Redens behalten.
@@ -1406,10 +1407,19 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Gesprächsplätze stehen im Layout (`gespraech`).** Max darf den anderen nicht verdecken, muss ihn bei einer Übergabe erreichen und steht auf der Seite, zu der die Figur schaut. Für die anderen Figuren gilt `REDE_ABSTAND`.
 - **Erzählersätze schwenken die Kamera nicht.** Redet der Erzähler über eine Figur außerhalb des Bilds, vorher hinfahren.
 - **Zeigen und übergeben mit der näheren Hand,** und zu Stempel oder Übergabe gehört auch die Hand des Partners.
+- **Der Schnitt kommt mit dem Messer, der Krater mit dem Amboss.** Wechselt ein Hintergrund den Zustand, den genauen Augenblick der Geste nehmen, nicht das Ende des Satzes und nicht den Raumeintritt.
+- **Was fällt oder geworfen wird, landet sichtbar.** Tasse: kippt, fällt, liegt. Laken: sinkt zu einem Häufchen in der Größe zusammen, die es im Flug hatte.
+- **Wer etwas reicht, geht hin.** Opa hielt Max den Zettel aus vier Metern Entfernung quer vor Zeldina hin. Jetzt geht er zu ihm, und die Erzählzeile davor deckt den Weg ab (`z_erste`, warten, `z_rest`).
+- **Szenen bis zum Schluss aufnehmen.** Genau dieser Fehler lag hinter der 26. Sekunde, und die Aufnahme war dort zu Ende.
+- **Den Weg nach der Handlung mit ansehen.** Max stand nach dem Melken in der Ziege, und die Ziege klappte beim Drehen um. Aufnahmen erst enden lassen, wenn alle wieder ruhig stehen.
+- **Ein Lichtschein gehört hinter die Figuren.** `flackern` hat dafür `baseline`: über dem gemalten Feuer, aber hinter jedem, der davor steht.
 
 **Technik**
 - **Urteile auf der Seite vor dem Abschluss noch einmal holen.** Sieben Anmerkungen kamen wenige Minuten vor dem Auftrag und standen in keiner Liste.
 - **Plätze aus dem Layout stehen erst nach `--cq-bauen` in den Räumen.** Vorher sieht das Spiel die alten. Layout und `.tscn` vergleichen.
+- **`--cq-bauen` überschreibt Werte, die von Hand in der Szene stehen.** Der Fellvorleger der Taverne verlor so seine Baseline -60, und Max wäre wieder darin versunken. Nach jedem Bauen `git diff` über `game/game/rooms` lesen.
+- **Fällt etwas Gemaltes weg, braucht der Hintergrund eine Abdeckung oder ein zweites Bild.** Der Krater in Kapitolis ist fest gemalt; bis der Amboss fällt, liegt ein Stück ganzer Gehweg darüber.
+- **Plätze auf dem Boden messen:** Steht Max beim Reden mehr als etwa 20 Pixel höher oder tiefer als die andere Figur, wirkt er in der Luft oder weit weg. So fielen Hausmeister und Archimedes auf.
 - **Der Raum setzt den Ort eines Props beim Start auf seine Unterkante.** Für die Bildmitte `position + offset` des Sprite2D nehmen, sonst springt ein Effekt.
 - **Die Uhr einer Geste läuft weiter, auch wenn das Bild angehalten ist.** Zum Einfrieren `geste_halten(anim, 60)` und danach `geste_ende()`.
 - **Automatisches Weiterschalten muss auf die Stimme warten,** sonst schneidet es Satz und Geste ab. Im Zeitraffer der Tests (`Engine.time_scale` 10) aber nicht: Die Stimme läuft in echter Zeit, und der lange Prolog-Test wurde nicht mehr fertig.

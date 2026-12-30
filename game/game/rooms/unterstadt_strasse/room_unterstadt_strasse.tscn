@@ -67,7 +67,7 @@ interaction_polygon = PackedVector2Array(-145, -105, 145, -105, 145, 105, -145, 
 position = Vector2(500, 192.5)
 description = "UI_OBJ_TELEFONZELLE"
 baseline = 100
-walk_to_point = Vector2(-14, 113.5)
+walk_to_point = Vector2(-14, 101.5)
 interaction_polygon = PackedVector2Array(-50, -100.5, 50, -100.5, 50, 100.5, -50, 100.5)
 
 [node name="TelefonbuchInDerZelle" parent="Hotspots" unique_id=103867590 instance=ExtResource("9_md4uo")]

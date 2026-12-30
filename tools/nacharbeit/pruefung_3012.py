@@ -109,7 +109,8 @@ def sammeln(basis: str) -> None:
     for fig in sorted({Path(p).stem for p in geaendert if p.endswith((".png", ".json"))}):
         paare = [kennung(BLATT.format(fig)), kennung(WERTE.format(fig))]
         figuren[fig] = [list(stand) for stand in zip(*paare)]  # [[png alt, json alt], [png neu, json neu]]
-    bilder = {p: kennung(p) for p in git("diff", "--name-only", basis, "--", *GANZ).split() if p.endswith(".png")}
+    ganze = git("diff", "--name-only", "--diff-filter=M", basis, "--", *GANZ).split()  # neue Bilder brauchen keinen Nachbau
+    bilder = {p: kennung(p) for p in ganze if p.endswith(".png")}
     ANGABEN.parent.mkdir(parents=True, exist_ok=True)
     zeilen = [f' "{f}": {json.dumps(v)}' for f, v in figuren.items()]
     ganz = [f' "{p}": {json.dumps(v)}' for p, v in bilder.items()]

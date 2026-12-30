@@ -658,39 +658,38 @@
     1,
     1,
     1,
+    1,
     6,
-    6,
-    5,
-    4
+    6
    ]
   },
   "zettel_halten": {
-   "von": 125,
-   "bilder": 9,
+   "von": 307,
+   "bilder": 3,
    "ms": 200,
    "schleife": true,
    "folge": [
-    4
+    0
    ]
   },
   "zettel_reden": {
-   "von": 125,
-   "bilder": 9,
+   "von": 307,
+   "bilder": 3,
    "ms": 110,
    "schleife": true,
    "folge": [
-    4,
-    8,
-    7,
-    8,
-    4,
-    7,
-    7,
-    8,
-    4,
-    8,
-    8,
-    7
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2
    ]
   },
   "zettel_weg": {
@@ -699,7 +698,7 @@
    "ms": 120,
    "schleife": false,
    "folge": [
-    5,
+    6,
     6,
     1,
     2,

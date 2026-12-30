@@ -45,7 +45,7 @@ const OPA_OMA := Vector2(350, 318)
 const ZELDINA_GESPRAECH := Vector2(322, 322)  # rechts neben Oma: zwischen den vieren ist kein Platz für Max
 const LADENTUER := Vector2(323, 262)  # Schwelle der offenen Tür (w0_bg_supermarkt_v01)
 const MAX_FERNSEHER := Vector2(536, 312)  # rechts neben dem Zapp-O-Mat, auf dem Weg zur Tür
-const MAX_MUTTER := Vector2(496, 324)  # hinter ihm kommt die Mutter herein
+const MAX_MUTTER := Vector2(537, 326)  # hinter ihm kommt die Mutter herein
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
 const PIXEL_SCHRANK := Vector2(34, 108)
@@ -1556,6 +1556,7 @@ func _kuchen_szene() -> void:
 ## Oma dreht sich zum Couchtisch und schneidet zum Satz „Oma schneidet an“ (Fund B9: vorher schnitt sie mit dem
 ## Rücken zum Kuchen vor Max in die Luft, und schon bei der Ankunft).
 const OMA_AM_KUCHEN := 5.0  # hier liegt das Messer über dem Kuchen, und er bleibt zu sehen
+const DRITTER_SCHNITT := 2.4  # Sekunden nach Beginn von kuchen_schneiden
 
 
 func _oma_schneidet() -> void:
@@ -1565,6 +1566,13 @@ func _oma_schneidet() -> void:
 	await oma.laufen_zu(oma.position + Vector2(OMA_AM_KUCHEN, 0), 90.0)
 	oma.schauen_zu(oma.position.x + 100.0)
 	oma.geste("kuchen_schneiden", false)
+	_kuchen_ist_angeschnitten()
+
+
+## Angeschnitten ist er, wenn sie das Messer nach dem dritten Schnitt hebt, nicht erst nach dem ganzen Satz
+func _kuchen_ist_angeschnitten() -> void:
+	await Spiel.get_tree().create_timer(DRITTER_SCHNITT).timeout
+	Zustand.setze("FI_KUCHEN_AN")
 
 
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
@@ -1645,9 +1653,14 @@ func _mutter_kommt() -> void:
 		"FI_WOHN_MUT_0240",
 		_mutter_zum_tisch,
 		"FI_WOHN_NAR_0250",
+		_mutter_haelt_liste,
 		"FI_WOHN_MUT_0260",
 		"FI_WOHN_MUT_0270",
-		"FI_WOHN_NAR_0280",
+		_mutter_legt_liste_weg,
+		_opa_geht_zu_max,
+		Spiel.z_erste("NAR", "FI_WOHN_NAR_0280"),
+		_opa_ist_da,
+		Spiel.z_rest("NAR", "FI_WOHN_NAR_0280"),
 		_opa_redet_mit_zettel,
 		"FI_WOHN_OPA_0290",
 		_max_aufrecht,
@@ -1668,6 +1681,7 @@ func _mutter_kommt() -> void:
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
 	_pixel_faellt()  # falls die Szene übersprungen wurde
+	_mutter_legt_liste_weg()
 	_opa_steckt_zettel_ein()
 	var mutter = C.get_character("Mutter")
 	if mutter is CQFigur:
@@ -1697,6 +1711,56 @@ func _mutter_zum_tisch() -> void:
 		m.schauen_zu(MUTTER_TISCH.x - 100.0)
 
 
+## Sie behält die Einkaufsliste in der Hand, auch zwischen den Sätzen, und liest mit bewegtem Mund daraus vor. Erst
+## nach „Wo ist die Milch?“ legt sie sie zurück (30.12.2026).
+func _mutter_haelt_liste() -> void:
+	var m = C.get_character("Mutter")
+	if m is CQFigur and m.is_inside_tree() and m.hat_animation("liste_reden"):
+		m.idle_animation = "liste_halten"
+		m.talk_animation = "liste_reden"
+
+
+func _mutter_legt_liste_weg() -> void:
+	var m = C.get_character("Mutter")
+	if not m is CQFigur or m.talk_animation != "liste_reden":
+		return
+	m.talk_animation = "talk"
+	m.idle_animation = "idle"
+	if m.is_inside_tree():
+		m.geste("liste_weglegen", false)
+
+
+## Opa geht mit dem Passwort zu Max, während Pixel vom Schrank aus peilt; vorher griff er quer vor Zeldina durch
+## den halben Raum (30.12.2026). Er geht vor den anderen vorbei und bleibt zwischen Tisch und Fernseher stehen.
+const OPA_BEI_MAX := Vector2(435, 342)
+const OPA_NACH_ZETTEL := Vector2(338, 340)
+
+
+func _opa_geht_zu_max() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and _raum_id() == "wohnzimmer":
+		_opa_laufen(opa, OPA_BEI_MAX)
+
+
+## Wer schnell weiterklickt, sieht den Zettel trotzdem erst, wenn Opa steht
+func _opa_ist_da() -> void:
+	var opa = C.get_character("Opa")
+	while (
+		opa is CQFigur
+		and opa.is_inside_tree()
+		and not E.cutscene_skipped
+		and opa.idle_animation != "zettel_halten"
+		and opa.position.distance_to(OPA_BEI_MAX) > 2.0
+		and _raum_id() == "wohnzimmer"
+	):
+		await Spiel.get_tree().process_frame
+
+
+func _opa_laufen(opa: CQFigur, ziel: Vector2) -> void:
+	await opa.laufen_zu(ziel, 78.0)
+	opa.schauen_zu(ziel.x + 100.0)
+
+
 ## Opa hält Max den Zettel hin (zettel_zeigen, dann zettel_halten als Ruhe) und redet auch so, bis er ihn nach
 ## „Du hast es ja gar nicht genommen“ wieder einsteckt (Runde 9, B49).
 func _opa_redet_mit_zettel() -> void:
@@ -1713,7 +1777,14 @@ func _opa_steckt_zettel_ein() -> void:
 	opa.talk_animation = "talk"
 	opa.idle_animation = "idle"
 	if opa.is_inside_tree():
-		opa.geste("zettel_weg", false)
+		_opa_tritt_zurueck(opa)
+
+
+## Der Bildschirm muss für Toadi frei sein
+func _opa_tritt_zurueck(opa: CQFigur) -> void:
+	await opa.geste("zettel_weg")
+	if is_instance_valid(opa) and opa.is_inside_tree() and _raum_id() == "wohnzimmer":
+		await _opa_laufen(opa, OPA_NACH_ZETTEL)
 
 
 ## „Einen Kater auf dem Schrank“ (FI_WOHN_NAR_0220): Pixel liegt oben, Pfote und Schwanz hängen herunter.

@@ -119,7 +119,7 @@ thronsaal_ramses:
     faecherwedler: links           # fächelt Ramses zu, auch wenn Max rechts steht
   gespraech:
     ramses: [864, 310]
-    faecherwedler: [952, 312]      # außer Reichweite des Fächers (Runde 9, A5)
+    faecherwedler: [1172, 318]     # hinter ihm: links träfe ihn der Fächer (Runde 9, A5) oder er verdeckte Ramses
   vordergrund:
     sarkophag: {bild: res://grafik/props/sarkophag.png, pos: [127, 282], skala: 1.25}
     mumienkatze: {bild: res://grafik/props/mumienkatze.png, pos: [232, 176], schatten: false}   # in der Wandnische
@@ -463,6 +463,8 @@ werkstatt:
     von_hafen_syrakus: [515, 348]
   figur_skala:                 # Hieron war rund 206 px hoch, Max daneben rund 160 (R5-W2-23); jetzt etwa 170
     hieron: 0.8
+  gespraech:                    # 30.12.2026: außer Reichweite am Boden (Mopp, Zirkel)
+    archimedes: [404, 322]
   figuren:
     archimedes: [300, 300]
     hieron: [110, 345]   # vorn links an der Wanne, nicht im Durchgang zur Tür (Review 17.11., W2-41)             # rechts, damit der Wurfhebel unter dem Fenster frei bleibt
