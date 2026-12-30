@@ -311,12 +311,12 @@ trollbruecke:
     von_zauberwald: [615, 228]
     von_wasserschloss: [488, 196]
     ziegen: [110, 196]            # Dorfende der Brücke: hier warten die Ziegen
-    xxl: [592, 207]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.)
+    xxl: [620, 204]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.); 30.12.2026: 28 Punkte weiter rechts, sonst ging Waldemar durch sie hindurch in den Wald
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
   text_unter: {waldemar: 245}   # Text auf der Brückenmauer unter ihm: über dem Kopf ist kein Platz, sonst liegt er auf Gesicht oder Buch
   gespraech:
-    waldemar: [316, 176]         # Platz für Regelbuch und Fußwanne zwischen beiden
+    waldemar: [300, 176]         # Platz für Regelbuch und Fußbad zwischen beiden (Zuber von x 329 bis 385, 30.12.2026)
   figuren:
     waldemar: [395, 168]   # Füße auf der Lauffläche, nicht auf der Brüstung (Review 17.11., W1-23)
   alias:

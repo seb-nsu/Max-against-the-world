@@ -27,7 +27,8 @@ const ZEILE := {
 	# Troll-Brücke
 	"W1_BRUE_WAL_0220": ["WAL", "regelbuch", "vor"],  # tippt aufs Regelbuch
 	"W1_BRUE_WAL_0460": ["WAL", "regelbuch", "mit"],  # blättert im Regelbuch
-	"W1_BRUE_WAL_0960": ["WAL", "fussbad", "mit"],  # R4c, setzt sich zum Satz ins Fußbad (Entscheidung 4)
+	"W1_BRUE_WAL_0960": ["WAL", "fussbad", "am_ende", 2.9, "bad_fliege"],  # R4c, „Ich gehe hinein. Mit den Füßen.“
+	"W1_BRUE_WAL_0970": ["WAL", "bad_ahhh", "dann", "bad_ruhe"],  # „Ahhh“: planscht, die Fliege springt ab
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Zauberwald: Waldemars Musical-Nummer
 	"W1_WALD_WAL_0490": ["WAL", "musical", "statt_talk"],

@@ -134,7 +134,7 @@ position = Vector2(290, 178)
 position = Vector2(320, 330)
 
 [node name="Xxl" parent="Markers" unique_id=2072775370 instance=ExtResource("21_ejwgi")]
-position = Vector2(592, 207)
+position = Vector2(620, 204)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1488514382]
 

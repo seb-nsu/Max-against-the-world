@@ -985,9 +985,21 @@ func warte_folge(folge: Array) -> void:
 ## Statt talk spielt beim nächsten Satz dieser Figur diese Bewegung (Opa „panik“).
 func rede_geste(anim: String) -> void:
 	# barfuß in Olympia: Die Handbewegungen sind mit Schuhen gezeichnet (Runde 9, B37)
-	if String(idle_animation) == "stand_barfuss":
+	if String(idle_animation) == "stand_barfuss" or sitzt_im_bad():
 		anim = ""
 	_rede_ersatz = anim
+
+
+## Waldemar im Fußbad (bad_fliege, bad_ruhe): keine Gesten, die im Stehen gezeichnet sind
+func sitzt_im_bad() -> bool:
+	return String(idle_animation).begins_with("bad_")
+
+
+## Neue Ruhe-Bewegung; gibt es dazu ein eigenes Reden („bad_ruhe_reden“), gilt es mit
+func _neue_ruhe(anim: String) -> void:
+	idle_animation = anim
+	if hat_animation(anim + "_reden"):
+		talk_animation = anim + "_reden"
 
 
 ## Beendet eine gehaltene Geste (GESTE_HALTEN) oder bricht eine laufende ab.
@@ -1007,7 +1019,7 @@ func _geste_spielen(
 	var neue_ruhe := not danach.is_empty() and danach != GESTE_HALTEN and hat_animation(danach)
 	if gesten_aus() or not is_inside_tree() or not _echte_grafik or not hat_animation(anim):
 		if neue_ruhe:
-			idle_animation = danach
+			_neue_ruhe(danach)
 			if not geste_laeuft and not is_talking and not is_moving:
 				_play_idle()
 		return
@@ -1066,7 +1078,7 @@ func _geste_abwarten(nr: int, dauer: float, danach: String, ap: AnimationPlayer)
 		return
 	geste_laeuft = false
 	if not danach.is_empty() and hat_animation(danach):
-		idle_animation = danach
+		_neue_ruhe(danach)
 	_zur_ruhe()
 
 

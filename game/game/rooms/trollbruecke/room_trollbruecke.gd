@@ -62,6 +62,8 @@ func _zustand_anwenden() -> void:
 		and layout_platz("Waldemar") != Vector2.INF
 	):
 		Spiel.figur_hier("Waldemar", true, layout_platz("Waldemar"))
+	if has_character("Waldemar"):
+		C.Waldemar.baden(Zustand.geloest("R4c"))
 	if (
 		not Zustand.geloest("R3")
 		and Zustand.ist("W1_PIXEL_IM_FELL")
@@ -72,8 +74,9 @@ func _zustand_anwenden() -> void:
 
 
 ## R5-AN-58: Plätze auf der Brücke nebeneinander statt übereinander; die XXL-Ziege bleibt am linken
-## Brückenkopf, sonst verdeckt sie Waldemar und die kleine Ziege.
-const BRUECKE_VERSATZ := [40.0, -20.0, -115.0]
+## Brückenkopf, sonst verdeckt sie Waldemar und die kleine Ziege. Rechts von Pixel bleiben gut 40 Pixel frei:
+## Dort steht der Zuber, wenn Waldemar badet (vorher stand Pixel davor und verdeckte ihn, 30.12.2026).
+const BRUECKE_VERSATZ := [2.0, -54.0, -115.0]
 
 
 func _brueckenplatz(i: int) -> Vector2:
@@ -252,7 +255,11 @@ func _uebersetzen(sn: String) -> void:
 	var schritte := []
 	for v in range(n, 2):
 		for zl in zeilen[sn][v]:
+			if zl[1] == "W1_BRUE_ZIE_0690":
+				schritte.append(_ziege_stuermt)
 			schritte.append(Spiel.z(zl[0], zl[1]))
+			if zl[1] == "W1_BRUE_WAL_0700":
+				schritte.append(func(): _ziege_trottet_zurueck())
 	Zustand.setze_wert(schluessel, 2)
 	await Spiel.szene(schritte)
 	if (
@@ -273,6 +280,23 @@ func _uebersetzen(sn: String) -> void:
 		Zustand.loese("R4b")
 
 
+## „MÄH!“: Die Schmiedeziege stürmt auf Waldemar und sein Regelbuch los (Regie W1_BRUE_ZIE_0690) und trottet
+## danach zurück auf ihren Platz; vorher rettete er das Buch vor einer Ziege, die sich nicht rührte (30.12.2026).
+func _ziege_stuermt() -> void:
+	var z := C.get_character("SchmiedeZiege") as CQFigur
+	if not CQFigur.gesten_aus() and z != null and has_character("SchmiedeZiege"):
+		await z.laufen_zu(Vector2(C.Waldemar.position.x - 84.0, 173.0), 150.0, "gehen")
+		z.blick_fest = "rechts"  # sie meckert das Buch an, nicht Pixel hinter ihr
+
+
+func _ziege_trottet_zurueck() -> void:
+	var z := C.get_character("SchmiedeZiege") as CQFigur
+	if not CQFigur.gesten_aus() and z != null and has_character("SchmiedeZiege"):
+		z.blick_fest = ""
+		await z.laufen_zu(_brueckenplatz(REIHE.find("SchmiedeZiege")), 60.0, "gehen")
+		z.schauen_zu(C.Waldemar.position.x)
+
+
 ## R4c: Eimer mit Wasser auf Waldemar (0940–1050).
 func _eimer_auf_waldemar() -> void:
 	if Zustand.wert("W1_EIMER", "leer") != "mit_wasser":
@@ -290,6 +314,7 @@ func _eimer_auf_waldemar() -> void:
 			[
 				Spiel.z("MAX", "W1_BRUE_MAX_0950"),
 				Spiel.z("WAL", "W1_BRUE_WAL_0960"),
+				C.Waldemar.ins_bad,
 				Spiel.z("WAL", "W1_BRUE_WAL_0970"),
 				Spiel.z("MAX", "W1_BRUE_MAX_0980"),
 				Spiel.z("PIX", "W1_BRUE_PIX_0990"),

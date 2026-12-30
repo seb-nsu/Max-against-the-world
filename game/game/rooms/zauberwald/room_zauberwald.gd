@@ -45,6 +45,7 @@ func _nach_laden() -> void:
 
 func r7_szene() -> void:
 	Spiel.figur_hier("Waldemar", true, Vector2(856, 300))  # nicht vor dem Kürbisturm (R5-W1-17)
+	C.Waldemar.baden(false)
 	await (
 		Spiel
 		. szene(

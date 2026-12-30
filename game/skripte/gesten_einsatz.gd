@@ -575,6 +575,20 @@ const REDE_MAX := {
 	"FI_AUFL_MAX_0270": ["MAX", "talk_hand", "statt_talk"],
 	"FI_AUFL_MAX_0376": ["MAX", "talk_hand", "statt_talk"],
 	"FI_WOHN_MAX_0380": ["MAX", "talk_hand", "statt_talk"],
+	# Max hält jemandem etwas hin („Hier. …“): vorher blieben die Hände dabei in den Taschen (30.12.2026)
+	"W1_BRUE_MAX_0950": ["MAX", "talk_hand", "statt_talk"],
+	"W1_BERG_MAX_0510": ["MAX", "talk_hand", "statt_talk"],
+	"W1_THRO_MAX_0280": ["MAX", "talk_hand", "statt_talk"],
+	"W2_KUCH_MAX_0270": ["MAX", "talk_hand", "statt_talk"],
+	"W2_KUCH_MAX_0400": ["MAX", "talk_hand", "statt_talk"],
+	"W2_BUER_MAX_0450": ["MAX", "talk_hand", "statt_talk"],
+	"W2_BUER_MAX_0530": ["MAX", "talk_hand", "statt_talk"],
+	"W2_SAND_MAX_0330": ["MAX", "talk_hand", "statt_talk"],
+	"W2_GRAB_MAX_0010": ["MAX", "talk_hand", "statt_talk"],
+	"W3_EING_MAX_0190": ["MAX", "talk_hand", "statt_talk"],
+	"W3_EING_MAX_0240": ["MAX", "talk_hand", "statt_talk"],
+	"W3_SUPP_MAX_0010": ["MAX", "talk_hand", "statt_talk"],
+	"W4_HALL_MAX_0420": ["MAX", "talk_hand", "statt_talk"],
 }
 
 const RUHE := {
@@ -671,6 +685,8 @@ static func zeile(id: String) -> void:
 	var c = Spiel.figur(e[0])
 	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation(e[1]):
 		return
+	if c.sitzt_im_bad() and not String(e[1]).begins_with("bad_"):
+		return  # Waldemar blättert sein Regelbuch nur im Stehen
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
@@ -697,7 +713,7 @@ static func zeile(id: String) -> void:
 		"teil_mit":
 			c.geste(e[1], false, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
 		"am_ende":
-			_am_ende(c, e[1], id, float(e[3]))
+			_am_ende(c, e[1], id, float(e[3]), e[4] if e.size() > 4 else "")
 		"vorlauf":
 			await _vorlauf(c, e[1], float(e[3]))
 		"nach":
@@ -709,16 +725,16 @@ static func zeile(id: String) -> void:
 
 
 ## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.
-static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float) -> void:
+static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float, danach := "") -> void:
 	if not Klang.hat_stimme(id):
-		c.geste(anim, false)
+		c.geste(anim, false, danach)
 		return
 	var lief := false
 	while is_instance_valid(c) and c.is_inside_tree() and not CQFigur.gesten_aus():
 		await Klang.get_tree().process_frame
 		var rest := Klang.stimme_rest(id)
 		if rest <= vorlauf:
-			c.geste(anim, false)
+			c.geste(anim, false, danach)
 			return
 		if lief and is_inf(rest):
 			return  # weitergeklickt

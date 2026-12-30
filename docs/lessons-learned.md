@@ -1421,6 +1421,10 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Wer beim Laufen spricht, läuft weiter.** `say()` startete die Redebewegung und drehte die Figur zu Max: Leonidas glitt bei „MARATHON!“ mit den Händen in den Hüften rückwärts aus dem Stadion. Seitdem gilt `laeuft_gerade()`.
 - **Kleidung zieht jemand an oder aus.** Max bückt sich für Pixels Ziegenfell, Archimedes wirft sein Gewand ab, und es liegt da, bis er wiederkommt.
 - **Die Regieanweisung neben dem Satz lesen** (`docs/skript/`, rechte Spalte). „Springt mit Schirm von der Wolke“ stand dort seit Monaten, zu sehen war ein Hüpfer, der verblasst.
+- **Eine Pose hält so lange, wie noch jemand von ihr redet.** Waldemar stand nach seinem Satz schon wieder, der Zuber war weg, und danach hieß es „Die Füße im Eimer“ und „Der Troll badet“. Vor dem Einbau die nächsten Sätze und die Ansehen-Zeilen der Szene lesen. Jetzt hat er eine eigene Ruhe- und Redebewegung im Bad (`bad_ruhe`, `bad_ruhe_reden`), und `baden()` setzt sie auch beim nächsten Betreten.
+- **Braucht eine Geste Platz, rücken die anderen vorher.** Pixel und Max standen genau dort, wo der Zuber hinkommt. Plätze der Reihe (`BRUECKE_VERSATZ`) und Gesprächsplatz nach der breitesten Pose wählen, nicht nach dem Stand.
+- **Wer an einer großen Figur vorbeigeht, braucht einen Weg vor ihr.** Waldemar verschwand hinter der XXL-Ziege und sprang dann vor sie. Der Weg muss ihre Höhe kreuzen, bevor sich die Bilder überdecken.
+- **Zu „Hier. …“ gehört eine Hand.** Bei 13 Übergaben blieben Max' Hände in den Taschen, weil Regeln aus `welt_N.gd` das allgemeine Reichen überspringen.
 
 **Technik**
 - **Urteile auf der Seite vor dem Abschluss noch einmal holen.** Sieben Anmerkungen kamen wenige Minuten vor dem Auftrag und standen in keiner Liste.
