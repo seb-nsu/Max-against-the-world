@@ -62,7 +62,6 @@ const ZEILE := {
 	"W4_VERH_PIX_0220": ["PIX", "drehbuch_lesen", "statt_talk"],  # liest „Seite 14“ aus dem Heft vor
 	"W4_VERH_ERZ_0240": ["ERZ", "drehbuch_zurueck", "mit"],
 	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],  # klappt das Notizbuch zu
-	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
 	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],  # gibt die Taste Rückspulen
 	# Tiere der Savanne (Bögen W4-T01 bis T06)
 	"W4_SAV_LOE_0060": ["LOE", "bruellen_auf", "mit"],  # GRRROAAAR; springt aus dem Liegen auf

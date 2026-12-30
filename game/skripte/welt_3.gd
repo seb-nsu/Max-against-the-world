@@ -506,6 +506,10 @@ func _geben(id: String) -> void:
 	await Spiel.geben(Bauplan.gegenstand_script_name(id))
 
 
+func _geben_beide(id: String, id2: String) -> void:
+	await Spiel.geben_beide(Bauplan.gegenstand_script_name(id), Bauplan.gegenstand_script_name(id2))
+
+
 func _abgeben(id: String) -> void:
 	await Spiel.abgeben(Bauplan.gegenstand_script_name(id))
 
@@ -1443,8 +1447,7 @@ func _automat() -> bool:
 			await _szene(["W3_APO_MAX_0110", "W3_APO_AUT_0120", _faecher_auf, "W3_APO_AUT_0130"])
 			Zustand.loese("R3a")
 			_faecher_weg()
-			await _geben("rote_pastille")
-			await _geben("blaue_pastille")
+			await _geben_beide("rote_pastille", "blaue_pastille")
 			await _szene(
 				["W3_APO_MAX_0410", _kekse_reichen, "W3_APO_MOR_0420", _kekse_reichen.bind(false)]
 			)
@@ -1609,8 +1612,7 @@ func _pixel_vorbei(flackern: bool) -> void:
 func _dejavu_gang(pix: CQFigur, flackern: bool) -> void:
 	if pix == null:
 		return
-	while _dejavu_laeuft:
-		await Spiel.get_tree().process_frame
+	await _dejavu_zu_ende(pix)
 	_dejavu_laeuft = true
 	await pix.laufen_zu(DEJAVU_WEG[0], 120.0)
 	if flackern:
@@ -1619,13 +1621,20 @@ func _dejavu_gang(pix: CQFigur, flackern: bool) -> void:
 	_dejavu_laeuft = false
 
 
+## Wartet, bis Pixel am Ende seines Wegs ist. Ist sein Satz schon weg (weitergeklickt), trabt er den Rest; vorher
+## wartete man bis zu 16 Sekunden stumm auf den würdevollen Gang (30.12.2026).
+func _dejavu_zu_ende(pix: CQFigur) -> void:
+	while _dejavu_laeuft:
+		pix.gang_beschleunigen(120.0)
+		await Spiel.get_tree().process_frame
+
+
 func _pixel_zurueck() -> void:
 	if not _dejavu_aktiv():
 		return
-	while _dejavu_laeuft:
-		await Spiel.get_tree().process_frame
+	var pix := C.get_character("Pixel") as CQFigur
+	await _dejavu_zu_ende(pix)
 	if is_instance_valid(C.Max):
-		var pix := C.get_character("Pixel") as CQFigur
 		var ziel: Vector2 = C.Max.position + Vector2(-50 if C.Max.position.x > 100 else 50, 4)
 		await pix.laufen_zu(ziel, 120.0)
 		pix.schauen_zu(C.Max.position.x)

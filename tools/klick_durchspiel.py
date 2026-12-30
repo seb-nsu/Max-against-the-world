@@ -10,6 +10,7 @@ laufender Sitzung geladen und der Weg bis hierher wiederholt.
 Aufruf (aus dem Repo):
   python3 tools/klick_durchspiel.py                    # alle Abschnitte, Tempo 4
   python3 tools/klick_durchspiel.py --proben           # mit Ladeproben (etwa doppelte Laufzeit)
+  python3 tools/klick_durchspiel.py --leerlauf         # dazu stumme Strecken in Szenen auflisten
   python3 tools/klick_durchspiel.py welt-2             # nur ein Abschnitt (Anfangsstand aus game/tests/klickwege/anfang/)
   python3 tools/klick_durchspiel.py --anfang-sichern   # Endstände als feste Anfangsstände ablegen (WF-19)
   python3 tools/klick_durchspiel.py --liste            # Abschnitte als JSON (GitHub Actions: durchspielen.yml)
@@ -88,6 +89,8 @@ def lauf(abschnitt: str, ordner: Path, args) -> bool:
             f"datei={abschnitt}.txt", f"tempo={args.tempo}", "frisch", f"lauf=klicktest-{abschnitt.replace('/', '-')}"]
     if args.proben:
         cmd.append("proben")
+    if args.leerlauf:
+        cmd.append("leerlauf")
     t0 = time.time()
     with open(ordner / "godot.log", "w", encoding="utf-8") as log:
         try:
@@ -104,6 +107,11 @@ def lauf(abschnitt: str, ordner: Path, args) -> bool:
         print("  " + z.strip())
     if code == -1:
         print(f"  Zeitüberschreitung nach {args.zeit} s")
+    if args.leerlauf:
+        log = (ordner / "godot.log").read_text(encoding="utf-8", errors="replace").splitlines()
+        strecken = [z.split("\t")[1:] for z in log if z.startswith("LEERLAUF\t")]
+        for s in sorted(strecken, key=lambda s: -float(s[0])):
+            print(f"  {s[0]:>5} s stumm, davon {s[1]} s ohne Bewegung: {s[2]}, {s[3]} bis {s[4]} {s[5]}")
     # Kontrollpunkte für den nächsten Abschnitt und die Proben einsammeln
     (args.ziel / "staende").mkdir(parents=True, exist_ok=True)
     for f in (ordner / "staende").glob("*.json"):
@@ -116,6 +124,7 @@ def main() -> int:
     p.add_argument("abschnitte", nargs="*", default=list(ABSCHNITTE),
                    help="prolog welt-1 welt-2 welt-3 welt-4 finale, oder ein Fund wie funde/r5-w1-44 (Datei unter game/tests/klickwege/)")
     p.add_argument("--proben", action="store_true", help="an jedem Kontrollpunkt älteren Stand laden und Weg wiederholen")
+    p.add_argument("--leerlauf", action="store_true", help="stumme Strecken in Szenen auflisten (ab 2,5 s)")
     p.add_argument("--tempo", type=float, default=4.0)
     p.add_argument("--zeit", type=int, default=3600, help="Höchstdauer je Abschnitt in Sekunden")
     p.add_argument("--ziel", type=Path, default=Path(tempfile.gettempdir()) / "cq-klicktest")

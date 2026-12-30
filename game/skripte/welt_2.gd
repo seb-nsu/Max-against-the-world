@@ -473,6 +473,10 @@ func _geben(id: String) -> void:
 	await Spiel.geben(Bauplan.gegenstand_script_name(id))
 
 
+func _geben_beide(id: String, id2: String) -> void:
+	await Spiel.geben_beide(Bauplan.gegenstand_script_name(id), Bauplan.gegenstand_script_name(id2))
+
+
 func _abgeben(id: String) -> void:
 	await Spiel.abgeben(Bauplan.gegenstand_script_name(id))
 
@@ -1775,8 +1779,7 @@ func kombi_olivenoel_sandalen() -> bool:
 #region Rätsel 5: Archimedes' Krone und das Training ###############################################
 func option_hieron_0470() -> bool:
 	if not Zustand.geloest("R5") and not _hat("krone"):
-		await _geben("krone")
-		await _geben("goldbarren")
+		await _geben_beide("krone", "goldbarren")
 	return false
 
 
@@ -2363,8 +2366,7 @@ func _tag_1_ende(bestleistung: bool) -> void:
 	# „GESTOHLEN! HEUTE NACHT!“: Dazwischen liegt die Nacht
 	await Spiel.zeitsprung(Spiel.regel_wert.bind("zustand_anwenden", R.current))
 	# Nach Tag 1 findet Max Schallplatte und Wurfscheibe in seinen Taschen; der Diskus ist weg.
-	await _geben("schallplatte")
-	await _geben("wurfscheibe")
+	await _geben_beide("schallplatte", "wurfscheibe")
 	await _szene(["W2_DISK_LEO_0010", "W2_DISK_MAX_0020", "W2_DISK_PIX_0030"])
 
 

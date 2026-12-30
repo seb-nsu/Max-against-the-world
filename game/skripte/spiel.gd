@@ -1484,6 +1484,20 @@ func geben(sn: String) -> void:
 		I.is_restoring = leise
 
 
+## Zwei Gegenstände auf einmal: Die Leiste geht einmal auf und zeigt beide. Vorher ging sie zweimal nacheinander auf,
+## und alle standen über fünf Sekunden stumm da (30.12.2026).
+func geben_beide(sn: String, sn2: String) -> void:
+	if I.is_item_in_inventory(sn2, C.Max):
+		await geben(sn)
+		return
+	if not I.is_item_in_inventory(sn, C.Max):
+		var vorher: bool = I.is_restoring
+		I.is_restoring = true
+		await I.add_item(I.get_item_instance(sn), 1, C.Max)
+		I.is_restoring = vorher
+	await geben(sn2)
+
+
 ## Gegenstand aus Max' Inventar nehmen.
 func abgeben(sn: String) -> void:
 	if I.is_item_in_inventory(sn, C.Max):

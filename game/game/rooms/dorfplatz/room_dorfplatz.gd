@@ -293,30 +293,33 @@ func _max_lage(grad: float) -> void:
 ## Rätsel 3, zweite Ziege (0910–1010): Bestellzettel ans Dorfbrett, Rotkäppchen liefert.
 func xxl_liefern() -> void:
 	await Spiel.abgeben("Bestellzettel")
+	var schluss := []
+	if Zustand.ist("W1_ZIEGE_FOLGT"):
+		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke. Er sagt es, während die Ziege abzieht
+		var zeile := "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012"
+		schluss = [Spiel.z("MAX", zeile), _ziege_aus_dem_bild]
 	await (
 		Spiel
 		. szene(
-			[
-				Spiel.z("MAX", "W1_DORF_MAX_0910"),
-				_lieferung_los,  # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
-				Spiel.z("NAR", "W1_DORF_NAR_0920"),
-				_lieferung_da,
-				Spiel.z("ROT", "W1_DORF_ROT_0930"),
-				Spiel.z("XXL", "W1_DORF_XXL_0940"),
-				Spiel.z("MAX", "W1_DORF_MAX_0950"),
-				Spiel.z("ROT", "W1_DORF_ROT_0960"),
-				Spiel.z("PIX", "W1_DORF_PIX_0970"),
-				Spiel.z("ROT", "W1_DORF_ROT_0980"),
-				_lieferung.bind(false),
-			]
+			(
+				[
+					Spiel.z("MAX", "W1_DORF_MAX_0910"),
+					_lieferung_los,  # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
+					Spiel.z("NAR", "W1_DORF_NAR_0920"),
+					_lieferung_da,
+					Spiel.z("ROT", "W1_DORF_ROT_0930"),
+					Spiel.z("XXL", "W1_DORF_XXL_0940"),
+					Spiel.z("MAX", "W1_DORF_MAX_0950"),
+					Spiel.z("ROT", "W1_DORF_ROT_0960"),
+					Spiel.z("PIX", "W1_DORF_PIX_0970"),
+					Spiel.z("ROT", "W1_DORF_ROT_0980"),
+					_lieferung.bind(false),
+				]
+				+ schluss
+			)
 		)
 	)
 	_lieferung(false)
-	if Zustand.ist("W1_ZIEGE_FOLGT"):
-		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke
-		await Spiel.sagen(
-			"MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012"
-		)
 
 
 ## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
@@ -397,21 +400,35 @@ func _lieferung(an: bool) -> void:
 			if natuerlich > 0.0:
 				tempo = minf(tempo, natuerlich * CQFigur.BEINE_MAX)
 			C.XxlZiege.laufen_zu(ziel, tempo)
+			if Spiel.in_szene > 0 and Zustand.ist("W1_ZIEGE_FOLGT"):
+				await _ziege_vorbei(110.0)  # danach redet Max, sie geht weiter (_ziege_aus_dem_bild)
+				return
 			await _ziege_aus_dem_bild()
 	_zustand_anwenden()
 
 
-## Der Weg zu ihrem Platz ist über 1.100 px lang. Ist sie aus dem Bild, geht es weiter (30.12.2026: Max stand sieben
-## Sekunden stumm vor leerem Platz). Max schaut ihr nach, sobald sie an ihm vorbei ist.
-func _ziege_aus_dem_bild() -> void:
+## Max schaut der Ziege nach, sobald sie an ihm vorbei ist; weiter, wenn sie so viele Pixel hinter ihm ist.
+func _ziege_vorbei(abstand: float) -> void:
 	var z := C.XxlZiege as CQFigur
 	while is_instance_valid(z) and z.laeuft_gerade() and not E.cutscene_skipped:
 		if is_instance_valid(C.Max) and z.position.x < C.Max.position.x - 30.0:
 			C.Max.schauen_zu(z.position.x)
+			if z.position.x < C.Max.position.x - abstand:
+				return
+		await get_tree().process_frame
+
+
+## Der Weg zu ihrem Platz ist über 1.100 px lang. Ist sie aus dem Bild, geht es weiter (30.12.2026: Max stand sieben
+## Sekunden stumm vor leerem Platz).
+func _ziege_aus_dem_bild() -> void:
+	var z := C.XxlZiege as CQFigur
+	await _ziege_vorbei(0.0)
+	while is_instance_valid(z) and z.laeuft_gerade() and not E.cutscene_skipped:
 		var links := (get_viewport().get_canvas_transform().affine_inverse() * Vector2.ZERO).x
 		if z.global_position.x < links - 110.0:
-			return
+			break
 		await get_tree().process_frame
+	_zustand_anwenden()
 
 
 const WELT_1 := preload("res://skripte/welt_1.gd")

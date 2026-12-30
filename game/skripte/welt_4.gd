@@ -585,6 +585,10 @@ func _geben(id: String) -> void:
 	await Spiel.geben(Bauplan.gegenstand_script_name(id))
 
 
+func _geben_beide(id: String, id2: String) -> void:
+	await Spiel.geben_beide(Bauplan.gegenstand_script_name(id), Bauplan.gegenstand_script_name(id2))
+
+
 func _abgeben(id: String) -> void:
 	if _hat(id):
 		await Spiel.abgeben(Bauplan.gegenstand_script_name(id))
@@ -2135,8 +2139,7 @@ func _quiz_r2() -> void:
 		[
 			"W4_GLUE_GER_0180",
 			"W4_GLUE_MAX_0190",
-			_geben.bind("billig_fernbedienung"),
-			_geben.bind("taste_umschalten"),
+			_geben_beide.bind("billig_fernbedienung", "taste_umschalten"),
 			"W4_GLUE_GER_0200",
 			"W4_GLUE_MAX_0210",
 			"W4_GLUE_GER_0220",
@@ -2607,11 +2610,13 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 			_loewe_kroent_sich,
 			"W4_VERH_PIX_0380",
 			"W4_VERH_KOM_0390",
+			func(): _kommissar_kommt(),  # läuft neben dem Satz
 			"W4_VERH_HYA_0400",
 			"W4_VERH_ERZ_0405",
 			_zur_hyaene_schwenken,
 			_hyaene_abgang,
 			"W4_VERH_KOM_0410",
+			Spiel.abgaenge_zu_ende.bind(["Hyaene"]),
 			_geben.bind("taste_rueckspulen"),
 			"W4_VERH_MAX_0420",
 			"W4_VERH_ERZ_0430"
@@ -2854,30 +2859,53 @@ func _loewe_auf_felsen() -> void:
 	l.walk_to_point = l.to_local(LOEWE_GEHE)
 
 
+## Während die Hyäne noch lacht, holt der Kommissar sie: Er stellt sich rechts neben sie, Max macht ihm rückwärts
+## Platz. Vorher ging er erst los, wenn alle fertig geredet hatten, stand dann hinter Max und lief wieder zurück; die
+## Szene war fast 14 Sekunden stumm (30.12.2026).
+func _kommissar_kommt() -> void:
+	var h = C.get_character("Hyaene")
+	var k = C.get_character("Kommissar")
+	if (
+		CQFigur.gesten_aus()
+		or not (h is CQFigur and h.is_inside_tree())
+		or not (k is CQFigur and k.is_inside_tree() and k.visible)
+	):
+		return
+	k.laufen_zu(h.position + Vector2(66, 0), 100.0)
+	var m = C.Max
+	if m.is_inside_tree() and m.position.x > h.position.x and m.position.x < h.position.x + 120.0:
+		await Spiel.get_tree().create_timer(1.6).timeout  # erst, wenn der Kommissar näher kommt
+		if not CQFigur.gesten_aus():
+			m.laufen_zu(Vector2(h.position.x + 134.0, m.position.y), 60.0, "walk", true)
+
+
 ## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
 ## (tools/grafik_w4/tier_meshy.py). Erst nach vorn an den Bildrand, dann links hinaus, damit sie nicht über den
-## liegenden Geparden läuft; danach ist sie weg (Abgang ohne Rückfall in den Stand).
+## liegenden Geparden läuft; der Kommissar wendet sich schon Max zu, während sie noch geht (Spiel.abgaenge_zu_ende).
 func _hyaene_abgang() -> void:
 	var h = C.get_character("Hyaene")
 	if not h is CQFigur or not h.is_inside_tree():
 		return
-	# Der Kommissar geht hin und führt sie ab (PC-Liste Zeile 20): Gang aus dem Lauf-Rig, danach zurück an seinen Platz
 	var k = C.get_character("Kommissar")
-	var k_platz := Vector2.ZERO
-	if k is CQFigur and k.is_inside_tree() and k.visible:
-		k_platz = k.position
-		await k.laufen_zu(Vector2(h.position.x + 50.0, h.position.y), 90.0)
+	var mit_k: bool = k is CQFigur and k.is_inside_tree() and k.visible
+	while mit_k and k.laeuft_gerade() and not E.cutscene_skipped:
+		await Spiel.get_tree().process_frame
+	if mit_k:
+		k.schauen_zu(h.position.x)
+		k.geste("abfuehren", false)
+		if not CQFigur.gesten_aus():
+			await Spiel.get_tree().create_timer(k.bild_zeit("abfuehren", 6)).timeout  # Hand ausgestreckt
 	if h.hat_animation("aufstehen"):
 		await h.geste("aufstehen")
-	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 75.0)
-	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
-	Spiel.figur_hier("Hyaene", false)
-	if k_platz != Vector2.ZERO:
-		# Zu Max statt an seinen Platz 500 Pixel weiter: Er übergibt ihm gleich die Taste (R6-W4-108). Beim nächsten
-		# Betreten steht er wieder am Absperrband.
-		var ziel := Vector2(C.Max.position.x + 64.0, C.Max.position.y)
-		await k.laufen_zu(ziel if C.Max.is_inside_tree() else k_platz, 90.0)
+	var vorn := Vector2(h.position.x - 30.0, 357.0)
+	Spiel.geht_ab("Hyaene", [vorn, Vector2(-100, 357.0)], 78.0)
+	if CQFigur.gesten_aus():
+		Spiel.figur_hier("Hyaene", false)
+		return
+	await Spiel.get_tree().create_timer(1.2).timeout
+	if mit_k and C.Max.is_inside_tree():
 		k.schauen_zu(C.Max.position.x)
+		C.Max.schauen_zu(k.position.x)
 
 
 func gegenstand_geier(_obj, iid) -> bool:

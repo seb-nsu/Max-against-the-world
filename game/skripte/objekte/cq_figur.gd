@@ -517,6 +517,7 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		schauen_zu(ziel.x)
 	var t := create_tween()
 	_lauf_tween = t
+	_lauf_px = tempo
 	# Die gemerkte Position mitführen: Popochiu nimmt sie bei jedem Bildwechsel für die Größe, sonst
 	# springt die Figur beim Laufen in die Tiefe auf die Anfangsgröße zurück (Funde A6 und A7, 27.12.2026).
 	var schritt := func(pos: Vector2) -> void:
@@ -528,6 +529,15 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		_lauf_tween = null
 		sync_buffered_position()
 		_zur_ruhe()
+
+
+## Ein laufendes laufen_zu() auf mindestens dieses Tempo (px/s) bringen, die Beine gehen im Takt mit.
+func gang_beschleunigen(tempo: float) -> void:
+	if not laeuft_gerade() or _lauf_px >= tempo or _lauf_px <= 0.0:
+		return
+	_lauf_tween.set_speed_scale(tempo / _lauf_px)
+	_gang_tempo((get_node("AnimationPlayer") as AnimationPlayer).speed_scale * tempo / _lauf_px)
+	_lauf_px = tempo
 
 
 ## Unterwegs mit laufen_zu()? Dann behält die Figur beim Reden Gang und Blickrichtung. Vorher glitt Leonidas bei
@@ -920,6 +930,7 @@ var _geste_nr := 0
 var _geste_unterbrechbar := false
 var _rede_ersatz := ""
 var _lauf_tween: Tween
+var _lauf_px := 0.0
 
 
 ## Gesten aus: Testmodus (Bildvergleich, Durchspieltests) oder übersprungene Szene.

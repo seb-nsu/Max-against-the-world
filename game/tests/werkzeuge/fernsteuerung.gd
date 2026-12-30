@@ -1,7 +1,7 @@
 extends SceneTree
 ## Fernsteuerung und Klick-Durchspieltest (AP-24). Übernommen aus dem Review 21.11.2026
 ## (docs/review/2026-11-21/werkzeuge/godot/_r5_fernsteuerung.gd), ergänzt um den Stapelbetrieb:
-##   godot --path game --audio-driver Dummy -s res://tests/werkzeuge/fernsteuerung.gd -- ORDNER datei=KLICKWEG [proben] [tempo=4] [frisch]
+##   godot --path game --audio-driver Dummy -s res://tests/werkzeuge/fernsteuerung.gd -- ORDNER datei=KLICKWEG [proben] [leerlauf] [tempo=4] [frisch]
 ## spielt eine Befehlsdatei (game/tests/klickwege/*.txt) ab und beendet sich mit 0 (alles gut) oder 1.
 ## Fehler sind: Antwort mit FEHLER, STEHT, ZEITÜBERSCHREITUNG, ein nicht erfülltes „erwarte“.
 ## „proben“: Nach jedem Kontrollpunkt wird der vorige Kontrollpunkt in laufender Sitzung geladen,
@@ -174,6 +174,8 @@ func _lauf() -> void:
 			_stapel = a.trim_prefix("datei=")
 		elif a == "proben":
 			_proben = true
+		elif a == "leerlauf":
+			root.add_child(load("res://tests/werkzeuge/leerlauf.gd").new())
 		else:
 			ordner = a.replace("\\", "/").trim_suffix("/") + "/"
 	if ordner.is_empty():
