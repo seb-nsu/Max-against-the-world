@@ -104,7 +104,9 @@ def sammeln(basis: str) -> None:
     def kennung(pfad: str) -> list:
         return [git("rev-parse", f"{basis}:{pfad}").strip(), git("hash-object", pfad).strip()]
 
-    geaendert = git("diff", "--name-only", basis, "--", "game/grafik/figuren", "game/daten/figuren").split()
+    # --diff-filter=M: ganz neue Dateien (maklerin_schirm) liegen im Repo und brauchen keinen Nachbau
+    orte = ("game/grafik/figuren", "game/daten/figuren")
+    geaendert = git("diff", "--name-only", "--diff-filter=M", basis, "--", *orte).split()
     figuren = {}
     for fig in sorted({Path(p).stem for p in geaendert if p.endswith((".png", ".json"))}):
         paare = [kennung(BLATT.format(fig)), kennung(WERTE.format(fig))]

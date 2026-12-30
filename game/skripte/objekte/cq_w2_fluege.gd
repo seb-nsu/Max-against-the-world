@@ -1,7 +1,8 @@
 class_name CQW2Fluege
 extends Object
 ## Was in Welt 2 durch die Luft fliegt: die ungeölten Sandalen am Start, Speer und Diskus am Finaltag
-## (Runde 9, 28.12.2026, aus welt_2.gd herausgezogen), Socke und Formulare im Amt (seit 30.12.2026 auch hier).
+## (Runde 9, 28.12.2026, aus welt_2.gd herausgezogen), Socke und Formulare im Amt, das Gewand des Archimedes und der
+## Feigensetzling in Max' Hand (seit 30.12.2026 auch hier).
 ## Alles läuft neben dem Satz her.
 
 ## Eingang des Kampfrichterzelts im Raum „stadion“
@@ -253,3 +254,53 @@ static func rollen_fliegen() -> void:
 				sp.rotation = 0.0
 				sp.frame = 5 if r[3] else 4
 		)
+
+
+## Archimedes wirft sein Gewand ab: Es fliegt hinter ihn und bleibt liegen, bis er es wieder anzieht. Vorher stand
+## er von einem Bild aufs nächste im Handtuch da (30.12.2026).
+static func gewand(arc: CQFigur) -> void:
+	if CQFigur.gesten_aus():
+		return
+	var g := Sprite2D.new()
+	g.name = "Gewand"
+	g.texture = load("res://grafik/props/w2_chiton.png")
+	g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	g.scale = arc.scale.abs()
+	g.modulate = R.current.aktuelles_licht()
+	g.position = arc.position + Vector2(-12, -96)
+	R.current.get_node("Props").add_child(g)
+	g.z_index = arc.z_index + 1
+	await CQFigur.flugbahn(g, arc.position + Vector2(-96, 6), 46.0, 0.75)
+	if is_instance_valid(g):
+		g.texture = load("res://grafik/props/w2_chiton_liegt.png")
+		g.position.y += 10.0
+		g.z_index = 0
+
+
+## „den ein Kind Max in die Hand drückt“: Max hält die Hand auf, der Topf steht darin, bis er ihn einsteckt
+## (30.12.2026: vorher stand er nur da). Die Hand liegt im Blatt 46 px vor und 103 px über dem Fußpunkt.
+static func setzling_in_der_hand() -> void:
+	var m := C.get_character("Max") as CQFigur
+	if CQFigur.gesten_aus() or m == null or not m.is_inside_tree():
+		return
+	var sp := m.get_node("Sprite2D") as Sprite2D
+	var topf := Sprite2D.new()
+	topf.texture = load("res://grafik/gegenstaende/feigensetzling_feigensetzling.png")
+	topf.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	topf.scale = m.scale.abs()
+	topf.modulate = R.current.aktuelles_licht()
+	var vor := -1.0 if sp.flip_h else 1.0
+	topf.position = Vector2(roundf(m.position.x + vor * 46.0 * topf.scale.x), m.position.y + 0.5)
+	topf.offset = Vector2(0, -103.0 - topf.texture.get_height() / 2.0)
+	topf.visible = false
+	R.current.get_node("Props").add_child(topf)
+	var offen := m.sheet_bild("hand_hinhalten", 4)  # gezählt ab dem ersten benutzten Bild
+	sp.frame_changed.connect(
+		func():
+			if not is_instance_valid(topf):
+				return
+			if topf.visible and sp.frame != offen:
+				topf.queue_free()
+			else:
+				topf.visible = sp.frame == offen
+	)

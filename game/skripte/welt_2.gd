@@ -1501,10 +1501,25 @@ func option_beamter_2_0310() -> bool:
 	return false
 
 
+## Hermes joggt durch die Tür links herein.
+func _hermes_joggt_herein() -> void:
+	var hermes := C.get_character("Hermes")
+	var raum := R.current as CQRaum
+	if hermes == null or raum == null or not raum.has_marker("Hermes"):
+		return
+	var ziel: Vector2 = raum.get_marker_position("Hermes")
+	if is_instance_valid(D.current_dialog):  # im Gespräch regelt Popochiu die Eingabe selbst
+		Spiel.hinstellen(hermes, Vector2(-40, ziel.y))
+		await (hermes as CQFigur).laufen_zu(ziel, 125.0, "joggen")
+	else:
+		await _figur_laeuft("Hermes", Vector2(-40, ziel.y), ziel, 125.0, "joggen")
+
+
 func _hermes_im_buero() -> void:
 	if not _einmal("W2_HERMES_IM_BUERO"):
 		return
 	Spiel.regel_wert("zustand_anwenden", R.current)
+	await _hermes_joggt_herein()
 	var gruss := "W2_BUER_HER_0332" if Zustand.ist("W2_HERMES_BUERO_GESAGT") else "W2_BUER_HER_0330"
 	await _szene([gruss, "W2_BUER_MAX_0340", "W2_BUER_HER_0350", "W2_BUER_PIX_0360"])
 
@@ -1641,11 +1656,7 @@ func _schalter(_obj, iid) -> bool:
 	# Hermes leiht Max gleich seine Sandalen
 	Zustand.setze("W2_HERMES_IM_BUERO")
 	Spiel.regel_wert("zustand_anwenden", R.current)
-	# Hermes joggt durch die Tür links herein
-	var hermes = C.get_character("Hermes")
-	if hermes != null and R.current is CQRaum and (R.current as CQRaum).has_marker("Hermes"):
-		var ziel: Vector2 = (R.current as CQRaum).get_marker_position("Hermes")
-		await _figur_laeuft("Hermes", Vector2(-40, ziel.y), ziel, 125.0, "joggen")
+	await _hermes_joggt_herein()
 	await _szene(["W2_BUER_MAX_0600", "W2_BUER_HER_0610"])
 	await _geben("sandalen")
 	return true
@@ -1830,6 +1841,7 @@ func _heureka() -> void:
 	var arc = C.get_character("Archimedes")
 	if arc != null and arc.has_method("grafik_laden"):
 		var start: Vector2 = arc.position
+		CQW2Fluege.gewand(arc)
 		arc.grafik_laden("archimedes_handtuch")
 		arc.geste("heureka_posen", false)  # Sprung und Ruf zusammen (Runde 9, B31)
 		await _szene(["W2_KRON_ARC_0130"])
@@ -1840,9 +1852,14 @@ func _heureka() -> void:
 		await _szene(
 			["W2_KRON_HIE_0140", "W2_KRON_PIX_0150", "W2_KRON_MAX_0160", "W2_KRON_HIE_0170"]
 		)
-		# zurück, wieder angezogen, zum Training
-		arc.grafik_laden("")
-		Spiel.figur_hier("Archimedes", true, start)
+		# „sobald er zurück ist. Und angezogen.“: Er hat keinen Gang, also vergeht die Zeit im Schwarzen
+		await Spiel.zeitsprung(
+			func():
+				if R.current.has_node("Props/Gewand"):
+					R.current.get_node("Props/Gewand").queue_free()
+				arc.grafik_laden("")
+				Spiel.figur_hier("Archimedes", true, start)
+		)
 	else:
 		await _szene(["W2_KRON_ARC_0130"])
 		await _szene(
@@ -2031,7 +2048,7 @@ func benutzen_startlinie(_obj, _x) -> bool:
 
 func _tag_1() -> void:
 	Zustand.setze("W2_TAG1_LAEUFT")
-	Spiel.regel_wert("zustand_anwenden", R.current)
+	await Spiel.zeitsprung(Spiel.regel_wert.bind("zustand_anwenden", R.current))
 	var geoelt := Zustand.ist("W2_SANDALEN_GEOELT")
 	var z := func(id: String) -> Callable: return Spiel.z(id.split("_")[2], id)
 	# R5-AN-63, R5-W2-25: Leonidas rennt bei „MARATHON!“ los, nicht nach der ganzen Erzählung, und Max
@@ -2070,6 +2087,7 @@ func _tag_1() -> void:
 		z.call("W2_TAG1_LEO_0150"),
 		z.call("W2_TAG1_MAX_0160"),
 		z.call("W2_TAG1_PIX_0170"),
+		_barfuss.bind(false),  # solange die Kamera bei Pixel ist: Max hat seine Schuhe wieder an
 		z.call("W2_HEBL_ARC_0010")
 	]
 	if geoelt:
@@ -2342,7 +2360,8 @@ func _tag_1_ende(bestleistung: bool) -> void:
 	Zustand.loese("R12")  # setzt alle Schalter von R12; die Bestleistungen danach richtig
 	Zustand.setze("W2_LAUF_BESTLEISTUNG", Zustand.ist("W2_LAUF_GEOELT"))
 	Zustand.setze("W2_HEBEL_BESTLEISTUNG", bestleistung)
-	Spiel.regel_wert("zustand_anwenden", R.current)
+	# „GESTOHLEN! HEUTE NACHT!“: Dazwischen liegt die Nacht
+	await Spiel.zeitsprung(Spiel.regel_wert.bind("zustand_anwenden", R.current))
 	# Nach Tag 1 findet Max Schallplatte und Wurfscheibe in seinen Taschen; der Diskus ist weg.
 	await _geben("schallplatte")
 	await _geben("wurfscheibe")
@@ -2492,12 +2511,18 @@ func benutzen_inventar_sandale(_obj, _x) -> bool:
 		]
 	)
 	await _geben("brians_schild")
+	# „Ich fahr ans Meer.“ Steht er im Bild, geht er im Schwarzen, sonst unbemerkt
+	var brian := C.get_character("Brian")
+	if is_instance_valid(brian) and Spiel.im_bild(brian):
+		await Spiel.zeitsprung(Spiel.figur_hier.bind("Brian", false))
+	else:
+		Spiel.figur_hier("Brian", false)
 	_menge_draengt()
+	CQW2Fluege.setzling_in_der_hand()
 	await _sag("W2_SAND_NAR_0250")
 	Zustand.setze_wert("W2_FEIGE_ZUSTAND", "setzling")
 	await _geben("feigensetzling")
 	Zustand.loese("R6a")
-	Spiel.figur_hier("Brian", false)
 	return true
 
 
@@ -2942,9 +2967,17 @@ func _grabstein_steht() -> void:
 		props.add_child(stein)
 		props.move_child(stein, grund.get_index() + 1)
 	await C.Max.laufen_zu(MAX_AM_GRAB, 110.0)
-	for sn in ["Max", "Cicero", "Archimedes"]:
-		var f = C.get_character(sn)
-		if f is CQFigur and f.is_inside_tree():
+	C.Max.schauen_zu(320.0)
+
+
+## Cicero und Archimedes stehen erst am Grab, wenn der Stein steht, und sind danach wieder weg.
+func _am_grab(da: bool) -> void:
+	var raum := R.current as CQRaum
+	for sn: String in ["Cicero", "Archimedes"]:
+		var platz := raum.get_marker_position(sn) if raum.has_marker(sn) else Vector2.INF
+		Spiel.figur_hier(sn, da, platz if da else Vector2.INF)
+		var f := C.get_character(sn) as CQFigur
+		if da and f and f.is_inside_tree() and not CQFigur.gesten_aus():
 			f.schauen_zu(320.0)
 
 
@@ -2954,16 +2987,11 @@ func gegenstand_sockel(_obj, iid) -> bool:
 			if _zustand_gegenstand("grabstein") != "verwittert":
 				await _sag("W2_GRAB_MAX_0090")
 				return true
-			var raum: CQRaum = R.current
-			for sn in ["Cicero", "Archimedes"]:
-				var m: String = sn
-				Spiel.figur_hier(
-					sn, true, raum.get_marker_position(m) if raum.has_marker(m) else Vector2.INF
-				)
 			await _szene(
 				[
 					"W2_GRAB_MAX_0160",
 					_grabstein_steht,
+					Spiel.zeitsprung.bind(_am_grab.bind(true)),
 					"W2_GRAB_CIC_0170",
 					"W2_GRAB_ARC_0180",
 					"W2_GRAB_CIC_0190",
@@ -2974,10 +3002,12 @@ func gegenstand_sockel(_obj, iid) -> bool:
 			)
 			await _abgeben("grabstein")
 			Zustand.loese("R10b")
-			if R.current.has_node("Props/Grabstein"):
-				R.current.get_node("Props/Grabstein").queue_free()  # ab hier zeigt ihn der Hintergrund
-			for sn in ["Cicero", "Archimedes"]:
-				Spiel.figur_hier(sn, false)
+			await Spiel.zeitsprung(
+				func():
+					if R.current.has_node("Props/Grabstein"):
+						R.current.get_node("Props/Grabstein").queue_free()  # ab hier zeigt ihn der Hintergrund
+					_am_grab(false)
+			)
 			return true
 		"haufen":
 			await _sag("W2_GRAB_CIC_0240")
@@ -3063,8 +3093,11 @@ func _zuschauer_nicht_auf_max() -> void:
 func _finaltag() -> void:
 	# R5-W2-41: Ramses, die Fächerwedler, Archimedes und Cicero sind beim Finaltag im Stadion
 	Zustand.setze("W2_FINALTAG")
-	Spiel.regel_wert("zustand_anwenden", R.current)
-	_zuschauer_nicht_auf_max()
+	await Spiel.zeitsprung(
+		func():
+			Spiel.regel_wert("zustand_anwenden", R.current)
+			_zuschauer_nicht_auf_max()
+	)
 	await _wurfbahn_frei()
 	var bestochen := Zustand.geloest("R6b")
 	var speer := ["W2_FINA_RAM_0010", "W2_FINA_MAX_0020"]
@@ -3114,7 +3147,7 @@ func _finaltag() -> void:
 	Zustand.setze("W2_RINGEN_BESTLEISTUNG", not nachsicht)
 	if fuenfkampf():
 		await _sag("W2_RING_PIX_0290")
-	Spiel.regel_wert("zustand_anwenden", R.current)
+	await Spiel.zeitsprung(Spiel.regel_wert.bind("zustand_anwenden", R.current))
 	# Parade: das Volk will Brot und Spiele
 	await _szene(["W2_PARA_VOL_0010", "W2_PARA_VOL_0020", "W2_PARA_RAM_0030", "W2_PARA_ZER_0040"])
 	await _geben("paraden_plan")

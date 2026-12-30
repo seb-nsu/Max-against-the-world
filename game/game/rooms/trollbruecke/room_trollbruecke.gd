@@ -149,8 +149,7 @@ func _fell_anlegen() -> void:
 				Spiel.abgeben.bind("ZiegenfellVorleger"),
 				Spiel.z("PIX", "W1_BRUE_PIX_0410"),
 				Spiel.z("MAX", "W1_BRUE_MAX_0420"),
-				Zustand.setze.bind("W1_PIXEL_IM_FELL"),
-				_zustand_anwenden,
+				_fell_wechseln.bind(true),
 				Spiel.z("PIX", "W1_BRUE_PIX_0430"),
 				Spiel.z("WAL", "W1_BRUE_WAL_0440"),
 				Spiel.z("MAX", "W1_BRUE_MAX_0450"),
@@ -295,14 +294,42 @@ func _eimer_auf_waldemar() -> void:
 				Spiel.z("MAX", "W1_BRUE_MAX_0980"),
 				Spiel.z("PIX", "W1_BRUE_PIX_0990"),
 				Spiel.z("WAL", "W1_BRUE_WAL_1000"),
+				_ziege_geht_heim,  # „Leihgaben sind zurückzugeben.“
 				Zustand.setze_wert.bind("W1_EIMER", "leer"),
 				Spiel.z("PIX", "W1_BRUE_PIX_1010"),
 				Spiel.z("MAX", "W1_BRUE_MAX_1020"),
 				Spiel.z("PIX", "W1_BRUE_PIX_1030"),
+				_fell_wechseln.bind(false),
 			]
 		)
 	)
+	await Spiel.abgaenge_zu_ende(["SchmiedeZiege"])
 	await _r4c_setzen()
+
+
+## Die Schmiedeziege trottet vor der großen Ziege den Weg nach links zurück.
+func _ziege_geht_heim() -> void:
+	Spiel.geht_ab("SchmiedeZiege", [Vector2(120, 196), Vector2(-70, 214)], 55.0)
+
+
+## Max bückt sich zu Pixel und zieht ihm das Fell an oder aus (vorher wechselte es von selbst).
+func _fell_wechseln(an: bool) -> void:
+	var mx := C.get_character("Max") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or not has_character("Max"):
+		Zustand.setze("W1_PIXEL_IM_FELL", an)
+		if an:
+			_zustand_anwenden()
+		return
+	mx.schauen_zu(C.Pixel.position.x)
+	mx.geste("aufheben", false)
+	await get_tree().create_timer(mx.bild_zeit("aufheben", 13)).timeout
+	Zustand.setze("W1_PIXEL_IM_FELL", an)
+	if an:
+		_zustand_anwenden()
+	else:
+		(C.Pixel as CQFigur).grafik_laden("")
+	while mx.geste_laeuft:
+		await get_tree().process_frame
 
 
 func _r4c_setzen() -> void:

@@ -1412,7 +1412,15 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Wer etwas reicht, geht hin.** Opa hielt Max den Zettel aus vier Metern Entfernung quer vor Zeldina hin. Jetzt geht er zu ihm, und die Erzählzeile davor deckt den Weg ab (`z_erste`, warten, `z_rest`).
 - **Szenen bis zum Schluss aufnehmen.** Genau dieser Fehler lag hinter der 26. Sekunde, und die Aufnahme war dort zu Ende.
 - **Den Weg nach der Handlung mit ansehen.** Max stand nach dem Melken in der Ziege, und die Ziege klappte beim Drehen um. Aufnahmen erst enden lassen, wenn alle wieder ruhig stehen.
+- **Was auf den Tisch gelegt wird, bleibt liegen, bis es jemand nimmt.** Die weiße Karte von Herrn Vier war nach drei Sekunden weg, und Max sprach über eine Karte, die nicht da war.
+- **Kleidung wechseln, solange die Kamera woanders ist.** Max' Schuhe erschienen in Olympia mitten im Bild.
+- **Ist etwas angehalten, bleibt es angehalten, solange darüber geredet wird.** Die Show spielte schon weiter, während Zappmann sich über die Pause beschwerte.
+- **Der Begleiter setzt sich nie zwischen Max und den, mit dem er spricht.** `partner_platz(…, streng)` nimmt beim Nachlaufen Max' freie Seite.
 - **Ein Lichtschein gehört hinter die Figuren.** `flackern` hat dafür `baseline`: über dem gemalten Feuer, aber hinter jedem, der davor steht.
+- **Niemand ist von einem Bild aufs nächste da oder weg.** Er kommt herein, geht neben den letzten Sätzen ab (`Spiel.geht_ab` und `abgaenge_zu_ende`), oder eine kurze Schwarzblende sagt „Zeit vergeht“ (`Spiel.zeitsprung`). In den alten Aufnahmen fiel es nicht auf, weil sie kurz davor endeten.
+- **Wer beim Laufen spricht, läuft weiter.** `say()` startete die Redebewegung und drehte die Figur zu Max: Leonidas glitt bei „MARATHON!“ mit den Händen in den Hüften rückwärts aus dem Stadion. Seitdem gilt `laeuft_gerade()`.
+- **Kleidung zieht jemand an oder aus.** Max bückt sich für Pixels Ziegenfell, Archimedes wirft sein Gewand ab, und es liegt da, bis er wiederkommt.
+- **Die Regieanweisung neben dem Satz lesen** (`docs/skript/`, rechte Spalte). „Springt mit Schirm von der Wolke“ stand dort seit Monaten, zu sehen war ein Hüpfer, der verblasst.
 
 **Technik**
 - **Urteile auf der Seite vor dem Abschluss noch einmal holen.** Sieben Anmerkungen kamen wenige Minuten vor dem Auftrag und standen in keiner Liste.
@@ -1424,5 +1432,11 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Die Uhr einer Geste läuft weiter, auch wenn das Bild angehalten ist.** Zum Einfrieren `geste_halten(anim, 60)` und danach `geste_ende()`.
 - **Automatisches Weiterschalten muss auf die Stimme warten,** sonst schneidet es Satz und Geste ab. Im Zeitraffer der Tests (`Engine.time_scale` 10) aber nicht: Die Stimme läuft in echter Zeit, und der lange Prolog-Test wurde nicht mehr fertig.
 - **Figur auf einer Treppe:** `ignore_region_scaling` setzen, sonst schrumpft sie beim Steigen, und je Stufe einen Schritt machen statt gleichmäßig zu gleiten (Klon im Büro).
+- **Nach einer Blende das erste sichtbare Bild ansehen,** Bild für Bild: Bedingte Effekte und Größen setzte erst `_process`, also stand einen Moment lang Lichtkreuz und Rauch aus dem Finale im Dachboden. `_vor_dem_ersten_bild()` wendet alles vorher an.
+- **Eine Überblendung muss alle Werte des Shaders selbst setzen.** „tunnel“ ließ `smoothing_window` von der vorigen Blende stehen, und der Vorhang deckte nur halb: Max schwebte einen Moment in der Raummitte.
+- **Testaufnahmen brauchen den echten Spielstand.** Ohne gelösten Prolog saß Pixel im Finale unsichtbar hinter dem Zapp-O-Mat; seitdem steht der Platz auf der Werkbank im Finale fest.
+- **Auftauchen und Verschwinden messen statt suchen:** `Spiel.figur_hier` in einer Kopie des Spiels eine Zeile drucken lassen (Figur, Raum, letzter Satz) und die Anspiel-Tests laufen lassen. Jede Zeile, die nicht beim Raumwechsel kommt, im Raum ansehen. Die Kameralage aus dem Testmodus gilt dabei nicht.
+- **Wer mitten im Laufen aus dem Raum genommen wird, läuft beim nächsten Auftritt weiter.** Sein Tween steht nur still, solange die Figur nicht im Baum ist: Die Schmiedeziege ging später in der Schmiede aus dem Bild. `figur_hier(…, false)` beendet den Weg jetzt vorher (`weg_beenden`). Gefunden hat es nur der Klicktest.
+- **Lose Pixel findet man am schnellsten mit einer Inselsuche:** alle zusammenhängenden Flächen bis 40 Pixel je Zelle auflisten, dreifach vergrößert auf Tafeln ansehen und Tropfen, Funken und Seifenblasen stehen lassen. So kamen 200 Reste in 28 Blättern heraus, einer davon rot und 14 Pixel groß.
 - **`--import` meldet nicht jeden Skriptfehler.** Vor einer Aufnahme die Hauptskripte einmal laden (`tests/regeln_laden.gd`).
 - **Ein `if` in einer einzeiligen Funktion ohne Namen macht die ganze Datei für `gdlint` unlesbar.** Dann prüft es dort nichts mehr. Eigene Funktion schreiben.

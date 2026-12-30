@@ -4072,6 +4072,13 @@ func _studio_pause(an: bool) -> void:
 		z.geste_ende()
 
 
+## Zappmann hört auf zu starren und redet, während um ihn herum alles angehalten ist.
+func _zappmann_regt_sich() -> void:
+	var z := C.get_character("Zappmann") as CQFigur
+	if z and not CQFigur.gesten_aus():
+		z.geste_ende()
+
+
 ## Kampf: Pause, Bild-in-Bild mit Archivband, Stumm, Untertitel, Sendersuchlauf. Falsche Tasten
 ## sagen, was fehlt; Scheitern gibt es nicht.
 func _kampf(t: String) -> void:
@@ -4081,13 +4088,15 @@ func _kampf(t: String) -> void:
 			await _sag("W4_STUD_ZAP_0510")
 		"taste_pause":
 			if schritt == 1:
-				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt
+				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt. Es steht auch
+				# noch, während er sich darüber beschwert (30.12.2026: vorher spielte die Show schon weiter)
 				await _szene(
 					[
 						_studio_pause.bind(true),
 						"W4_STUD_NAR_0200",
-						_studio_pause.bind(false),
+						_zappmann_regt_sich,
 						"W4_STUD_ZAP_0210",
+						_studio_pause.bind(false),
 						"W4_STUD_MAX_0220"
 					]
 				)

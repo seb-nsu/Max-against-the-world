@@ -406,6 +406,81 @@ func _sprecher_zeigen(c: Node2D) -> void:
 	await kamera_zu(c.global_position.x, 290.0)
 
 
+## Steht die Figur gerade im Kamerabild? Wer dort verschwindet, braucht einen Abgang oder einen Zeitsprung.
+func im_bild(figur: Node2D) -> bool:
+	if not is_instance_valid(E.camera) or not figur.is_inside_tree():
+		return false
+	return absf(figur.global_position.x - E.camera.get_screen_center_position().x) < 350.0
+
+
+## Abgang neben den letzten Sätzen einer Szene: Die Figur geht los, während die anderen noch reden. Vorher waren
+## Waldemar, Toadi und die Schmiedeziege nach dem letzten Satz von einem Bild aufs nächste weg (30.12.2026).
+## Danach abgaenge_zu_ende() rufen.
+var _abgaenge := {}
+
+
+func geht_ab(sn: String, ziele: Array, tempo: float) -> void:
+	var f := C.get_character(sn) as CQFigur
+	if CQFigur.gesten_aus() or f == null or not f.is_inside_tree():
+		return
+	_abgaenge[sn] = true
+	f.set_meta("platz_vor_abgang", f.position)
+	for ziel: Vector2 in ziele:
+		if _abgaenge.has(sn):
+			await f.laufen_zu(ziel, tempo)
+	_abgaenge.erase(sn)
+
+
+## Nimmt die Figuren aus dem Raum. Wer nach zwei Sekunden noch im Bild geht (schnell weitergeklickt), blendet aus.
+func abgaenge_zu_ende(namen: Array) -> void:
+	var zeit := 0.0
+	var unterwegs := func(sn: String) -> bool: return _abgaenge.has(sn)
+	while zeit < 2.0 and namen.any(unterwegs) and not E.cutscene_skipped:
+		await get_tree().process_frame
+		zeit += get_process_delta_time()
+	for sn: String in namen:
+		var f := C.get_character(sn) as CQFigur
+		if _abgaenge.erase(sn) and f.is_inside_tree() and im_bild(f):
+			await f.ausblenden_und_weg()
+		figur_hier(sn, false)
+		# Gemerkt bleibt ihr alter Platz, nicht das Ende des Wegs
+		if is_instance_valid(f) and f.has_meta("platz_vor_abgang"):
+			f.position = f.get_meta("platz_vor_abgang")
+			f.remove_meta("platz_vor_abgang")
+			f.reset_buffered_position()
+
+
+## Zwischen zwei Teilen einer Szene vergeht Zeit: kurz ins Schwarze, dort umstellen, wieder auf. Vorher standen im
+## Stadion, in der Werkstatt und am Grab mehrere Figuren von einem Bild aufs nächste da oder waren weg (30.12.2026).
+func zeitsprung(umstellen: Callable) -> void:
+	if CQFigur.gesten_aus():
+		umstellen.call()
+		return
+	var sperren: bool = not E.playing_queue
+	if sperren:
+		G.block()
+	var ebene := CanvasLayer.new()
+	ebene.layer = 40
+	var schwarz := ColorRect.new()
+	schwarz.color = Color.BLACK
+	schwarz.size = Vector2(640, 360)
+	schwarz.modulate.a = 0.0
+	ebene.add_child(schwarz)
+	get_tree().root.add_child(ebene)
+	var zu := schwarz.create_tween()
+	zu.tween_property(schwarz, "modulate:a", 1.0, 0.35)
+	await zu.finished
+	umstellen.call()
+	# So lange blendet der Raum sein Bild über (_hg_ueberblenden); das soll niemand halb sehen
+	await get_tree().create_timer(0.65).timeout
+	var auf := schwarz.create_tween()
+	auf.tween_property(schwarz, "modulate:a", 0.0, 0.45)
+	await auf.finished
+	ebene.queue_free()
+	if sperren:
+		G.unblock()
+
+
 ## Schwenkt die Kamera zu Raum-x (Mitte), wenn x weiter als ab_abstand von der Bildmitte liegt; nach der
 ## Szene oder wenn der Spieler spricht, kehrt sie über kamera_zurueck() zu ihm zurück.
 func kamera_zu(x: float, ab_abstand := 0.0) -> void:
@@ -1299,6 +1374,20 @@ func figur_im_weg(p: Vector2, ausser: Array) -> PopochiuCharacter:
 	return null
 
 
+## Stünde „wer“ an „p“ sichtbar vor oder hinter einer anderen Figur (außer der gesteuerten)? Strenger als
+## figur_im_weg(): Schon ein Viertel Überdeckung zählt, damit Pixel niemandem auf den Füßen sitzt.
+func verdeckt_figur(p: Vector2, wer: PopochiuCharacter) -> bool:
+	if not is_instance_valid(R.current):
+		return false
+	for c in R.current.get_characters():
+		if c == wer or c == C.player or not c.visible:
+			continue
+		var d: Vector2 = c.global_position - p
+		if absf(d.y) < 24.0 and absf(d.x) < (_figur_breite(wer) + _figur_breite(c)) * 0.42:
+			return true
+	return false
+
+
 ## Breite der Klickfläche einer Figur im Raum (mit Skalierung); ohne Klickfläche 50 Pixel.
 func _figur_breite(c: PopochiuCharacter) -> float:
 	var pn := c.get_node_or_null("InteractionPolygon") as CollisionPolygon2D
@@ -1593,6 +1682,10 @@ func figur_hier(sn: String, an: bool, pos := Vector2.INF) -> void:
 	elif an and pos != Vector2.INF:
 		hinstellen(c, pos)
 	elif not an and da:
+		# Einen laufenden Weg vorher beenden: Außerhalb des Baums steht sein Tween nur still und liefe beim
+		# nächsten Auftritt weiter (die Schmiedeziege ging so in der Schmiede aus dem Bild, 30.12.2026)
+		if c is CQFigur:
+			(c as CQFigur).weg_beenden()
 		R.current.remove_character(c)
 		c.reset_buffered_position()
 

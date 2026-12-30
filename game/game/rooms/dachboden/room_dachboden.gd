@@ -193,9 +193,9 @@ func _zustand_anwenden() -> void:
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
 	if is_instance_valid(C.Pixel) and has_character("Pixel") and zwischenspiel() == 0:
-		Spiel.hinstellen(
-			C.Pixel, PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL
-		)
+		# Im Finale immer auf der Werkbank: Am Kabel steht dann der Zapp-O-Mat vor ihm
+		var oben := Zustand.geloest("P1", "prolog") or Zustand.ist("FINALE")
+		Spiel.hinstellen(C.Pixel, PIXEL_WERKBANK if oben else PIXEL_KABEL)
 	_pixel_ruhe()
 
 

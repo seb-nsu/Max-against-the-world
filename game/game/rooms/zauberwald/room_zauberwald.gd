@@ -65,15 +65,21 @@ func r7_szene() -> void:
 				Spiel.z("MAX", "W1_WALD_MAX_0560"),
 				Spiel.z("MAX", "W1_WALD_MAX_0570"),
 				Spiel.z("WAL", "W1_WALD_WAL_0580"),
+				_sie_gehen,
 				Spiel.z("PIX", "W1_WALD_PIX_0590"),
 			]
 		)
 	)
 	Zustand.loese("R7")
-	Spiel.figur_hier("Waldemar", false)
+	await Spiel.abgaenge_zu_ende(["Waldemar", "Toadi"] if _toadi_als_zuschauer else ["Waldemar"])
+	_toadi_als_zuschauer = false
+
+
+## Waldemar geht hinter Max vorbei zurück zu seiner Brücke, Toadi nach rechts aus dem Bild; Pixel redet dabei.
+func _sie_gehen() -> void:
+	Spiel.geht_ab("Waldemar", [Vector2(760, 296), Vector2(210, 296)], 95.0)
 	if _toadi_als_zuschauer:
-		Spiel.figur_hier("Toadi", false)
-		_toadi_als_zuschauer = false
+		Spiel.geht_ab("Toadi", [Vector2(1120, 318)], 70.0)
 
 
 ## R5-W1-17: Die Nummer findet im Bild statt. Max geht vom Eingang zu den Niesrosen (die Kamera folgt),

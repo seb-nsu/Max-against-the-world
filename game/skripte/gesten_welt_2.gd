@@ -22,6 +22,7 @@ const ZEILE := {
 	"W2_FINA_NAR_0165": ["MAX", "diskus_scheibe", "mit"],
 	"W2_FINA_NAR_0170": ["MAX", "diskus_teller", "mit"],
 	"W2_FINA_NAR_0180": ["MAX", "diskus_platte", "mit"],
+	"W2_SAND_NAR_0250_2": ["MAX", "hand_hinhalten", "mit"],  # das Kind drückt ihm den Setzling in die Hand
 	# Nil-Delta und Fähre
 	# beißt auf die leere Dose wie auf eine Münze, redet mit ihr in der Hand; Max nimmt sie zurück
 	"W2_NIL_FAE_0490": ["FAE", "dose_beissen", "vor_rede", "dose_reden"],

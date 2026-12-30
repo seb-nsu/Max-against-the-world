@@ -1283,6 +1283,60 @@ func _schale_zu_max() -> void:
 	)
 
 
+## „Und das hier.“: Zieht Herr Vier die Hand zurück, rutscht die weiße Karte über den Tresen bis vor Max und
+## bleibt dort liegen, bis er sie nimmt (30.12.2026: vorher war sie nach drei Sekunden weg).
+func _karte_kommt() -> void:
+	var vier := C.get_character("HerrVier") as CQFigur
+	if CQFigur.gesten_aus() or not is_instance_valid(vier) or not vier.is_inside_tree():
+		return
+	var gross := absf(vier.scale.x)
+	var hand := vier.position + Vector2(28.0, -107.0) * gross
+	var karte := Sprite2D.new()
+	karte.name = "Karte"
+	karte.texture = load("res://grafik/props/w3_karte.png")
+	karte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	karte.scale = vier.scale.abs()
+	karte.modulate = R.current.aktuelles_licht()
+	karte.position = Vector2(hand.x, 300.5)  # vor dem Tresen (299) und der Schale (300)
+	karte.offset = Vector2(0, (hand.y - 300.5) / gross)
+	karte.visible = false
+	R.current.get_node("Props").add_child(karte)
+	var sp := vier.get_node("Sprite2D") as Sprite2D
+	var gezeigt := vier.sheet_bild("karte_reichen", 2)
+	var zurueck := vier.sheet_bild("karte_reichen", 1)
+	var vorher := [-1]
+	sp.frame_changed.connect(
+		func():
+			if is_instance_valid(karte) and vorher[0] == gezeigt and sp.frame == zurueck:
+				karte.visible = true
+				var weg := karte.create_tween().set_parallel().set_ease(Tween.EASE_OUT)
+				weg.set_trans(Tween.TRANS_QUAD)
+				weg.tween_property(karte, "position:x", 268.0, 0.4)
+				weg.tween_property(karte, "offset:y", (221.0 - 300.5) / gross, 0.4)
+			vorher[0] = sp.frame
+	)
+
+
+## Max greift nach der Karte; sie verschwindet vom Tresen, sobald er sie in den Händen hat.
+func _karte_zu_max() -> void:
+	var m := C.Max as CQFigur
+	var karte := R.current.get_node_or_null("Props/Karte") as Sprite2D
+	if karte == null:
+		return
+	if m != null and karte.visible and not CQFigur.gesten_aus():
+		m.schauen_zu(karte.position.x)
+		var sp := m.get_node("Sprite2D") as Sprite2D
+		var genommen := m.sheet_bild("benutzen", 3)
+		var weg := func():
+			if is_instance_valid(karte) and sp.frame == genommen:
+				karte.visible = false
+		sp.frame_changed.connect(weg)
+		await m.geste("benutzen")
+		sp.frame_changed.disconnect(weg)
+	if is_instance_valid(karte):
+		karte.queue_free()
+
+
 ## Bestellen geht auch ohne den Umweg über das Gespräch, sobald Morphäus' Hinweis da ist.
 func sichtbar_herr_vier_0090() -> Variant:
 	return not Zustand.geloest("R2")
@@ -2854,7 +2908,9 @@ func gegenstand_herr_vier(_obj, iid) -> bool:
 			_schale_zu_max,
 			"W3_SUPP_MAX_0110",
 			"W3_SUPP_WEI_0120",
-			"W3_SUPP_VIE_0130"
+			_karte_kommt,
+			"W3_SUPP_VIE_0130",
+			_karte_zu_max
 		]
 	)
 	await _abgeben("rezeptkarte")

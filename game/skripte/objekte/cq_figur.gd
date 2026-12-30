@@ -51,6 +51,7 @@ func say(dialog: String, params: Variant = null) -> void:
 		and is_instance_valid(C.player)
 		and C.player.get_parent() == get_parent()
 		and blick_fest.is_empty()
+		and not laeuft_gerade()
 	):
 		schauen_zu(C.player.global_position.x)
 	_mund_schluessel = dialog
@@ -126,6 +127,7 @@ func mund_ohne_text() -> void:
 		and is_instance_valid(C.player)
 		and C.player.get_parent() == get_parent()
 		and blick_fest.is_empty()
+		and not laeuft_gerade()
 	):
 		schauen_zu(C.player.global_position.x)
 	if geste_laeuft and _geste_unterbrechbar:
@@ -525,7 +527,13 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 	if _lauf_tween == t:
 		_lauf_tween = null
 		sync_buffered_position()
-		_play_idle()
+		_zur_ruhe()
+
+
+## Unterwegs mit laufen_zu()? Dann behält die Figur beim Reden Gang und Blickrichtung. Vorher glitt Leonidas bei
+## „MARATHON!“ mit den Händen in den Hüften rückwärts aus dem Stadion (30.12.2026).
+func laeuft_gerade() -> bool:
+	return is_instance_valid(_lauf_tween) and _lauf_tween.is_running()
 
 
 ## Stellt die Figur sofort an pos (AP-04, R5-W2-37 bis 41). Popochiu merkt sich die Position zusätzlich
@@ -541,6 +549,15 @@ func hinstellen(pos: Vector2) -> void:
 		stop_walking()
 	position = pos
 	sync_buffered_position()
+
+
+## Beendet laufen_zu() dort, wo die Figur gerade ist. Wer darauf wartet, läuft weiter und beginnt manchmal gleich
+## den nächsten Abschnitt, darum bis zu vier Mal.
+func weg_beenden() -> void:
+	for _i in 4:
+		if not laeuft_gerade():
+			return
+		hinstellen(position)
 
 
 ## Blendet die Figur aus (Abgang durch eine Tür) und nimmt sie aus dem Raum.
@@ -1067,6 +1084,8 @@ var _einleitung_bild := -1
 
 
 func _play_idle() -> void:
+	if laeuft_gerade():
+		return
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
@@ -1139,6 +1158,8 @@ func _ruhe_versetzen(vorher: String) -> void:
 
 
 func _play_talk() -> void:
+	if laeuft_gerade():
+		return
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return

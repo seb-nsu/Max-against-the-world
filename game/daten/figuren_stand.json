@@ -48,6 +48,7 @@
   "loewe": {"brust": 131, "fuss": [-25.5, 80.5], "boden": 0, "atmen": false, "schatten": true},
   "loewe_krone": {"brust": 88, "fuss": [-34.5, 58.5], "boden": 0, "atmen": false, "schatten": true},
   "maklerin": {"brust": 87, "fuss": [-4.5, 12.5], "boden": 0, "atmen": false, "schatten": true},
+  "maklerin_schirm": {"brust": 136, "fuss": [-4.5, 12.5], "boden": 0, "atmen": true, "schatten": true},
   "max": {"brust": 93, "fuss": [11.0, 16.0], "boden": 0, "atmen": false, "schatten": true},
   "max_ente": {"brust": 51, "fuss": [2.0, 16.5], "boden": 8, "atmen": false, "schatten": true},
   "max_kaesemann": {"brust": 93, "fuss": [11.0, 16.0], "boden": 0, "atmen": false, "schatten": true},

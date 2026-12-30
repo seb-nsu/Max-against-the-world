@@ -378,6 +378,21 @@ func _on_room_entered() -> void:
 	await _raum_betreten(erster_besuch)
 	await Spiel.regel("raum_betreten", self, erster_besuch)
 	Spiel.pixel_feld_pruefen()
+	_vor_dem_ersten_bild()
+
+
+## Gleich fällt der Vorhang: Licht, Größen und bedingte Effekte einmal anwenden, sonst stand im ersten
+## sichtbaren Bild, was erst _process ausblendet (Dachboden: Lichtkreuz und Rauch aus dem Finale).
+func _vor_dem_ersten_bild() -> void:
+	if Engine.is_editor_hint():
+		return
+	if tiefe_aktiv():
+		tiefe_anwenden()
+	if bauplan().has("licht") or bauplan().has("licht_nach"):
+		licht_anwenden()
+	if not _effekte.is_empty() and not _effekte_halten:
+		_effekte_bewegen(0.0)
+	_bedingte_anpassen()
 
 
 func _on_room_transition_finished() -> void:
@@ -738,9 +753,9 @@ func _partner_folgen(delta: float) -> void:
 		if z.to_global(z.walk_to_point).distance_to(partner.position) <= FOLGEN_AB:
 			return
 	var seite := -1.0 if partner.position.x < C.player.position.x else 1.0
-	var ziel := partner_platz(partner, seite, partner.position)
+	var ziel := partner_platz(partner, seite, partner.position, true)
 	var hin := get_navigation_path(partner.position, ziel)
-	if hin.is_empty():
+	if hin.is_empty() or hin[-1].distance_to(partner.position) < 6.0:
 		return
 	partner.walk_to(hin[-1])
 
@@ -749,20 +764,31 @@ func _partner_folgen(delta: float) -> void:
 ## oder auf der anderen Seite, wenn dort schon eine Figur steht (Review 21.11., GD-W2-10: Pixel stand
 ## im Hofkater) oder ein hohes Prop davor liegt (4.12.: in Kapitolis verdeckte der Amboss Pixel bis
 ## auf den Kopf). Ohne freien Platz der erste Vorschlag.
-func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
+## streng (beim Nachlaufen, 30.12.2026): Der Partner bleibt nah bei der aktiven Figur und geht lieber auf
+## ihre freie Seite, statt sich vor die Figur zu setzen, mit der sie gerade spricht (Ziege, Philosoph im Fass).
+func partner_platz(
+	partner: PopochiuCharacter, seite: float, von: Vector2, streng := false
+) -> Vector2:
 	var basis := C.player.position
 	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
 	var ohne_weg := Vector2.INF  # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
+	var plaetze: Array = []  # [Seite, Abstand]
 	for sx in [seite, -seite]:
-		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0, FOLGEN_ABSTAND * 3.0]:
-			var p := basis + Vector2(sx * abstand, 0)
-			if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
-				continue
-			var weg := get_navigation_path(von, p)
-			if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
-				return p
-			if ohne_weg == Vector2.INF and abstand == FOLGEN_ABSTAND:
-				ohne_weg = p
+		for n in [1.0, 2.0, 3.0]:
+			plaetze.append([sx, FOLGEN_ABSTAND * n])
+	if streng:
+		plaetze.sort_custom(func(a, b): return a[1] < b[1] or (a[1] == b[1] and a[0] == seite))
+	for platz: Array in plaetze:
+		var p := basis + Vector2(platz[0] * platz[1], 0)
+		if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
+			continue
+		if streng and Spiel.verdeckt_figur(p, partner):
+			continue
+		var weg := get_navigation_path(von, p)
+		if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
+			return p
+		if ohne_weg == Vector2.INF and platz[1] == FOLGEN_ABSTAND:
+			ohne_weg = p
 	return ohne_weg if ohne_weg != Vector2.INF and hinter_prop(erster) != null else erster
 
 
