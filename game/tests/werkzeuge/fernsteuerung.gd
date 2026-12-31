@@ -1767,6 +1767,10 @@ func _lage() -> String:
 		or (p and p.is_moving)
 	):
 		return "beschaeftigt"
+	# Zwischen zwei Szenen eines Ablaufs (Satz beim Umschalten, dann die Ankunftsszene) zählt in_szene kurz null;
+	# auf einem langsamen Rechner klickte der Test genau dort hinein und traf nichts
+	if _S().ablauf_offen():
+		return "beschaeftigt"
 	return "frei"
 
 
