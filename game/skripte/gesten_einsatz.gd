@@ -661,7 +661,6 @@ static func hat_zeile(id: String) -> bool:
 ## „halten_mit“), etwa Pixels entsetztes Gesicht neben Omas Hundekuchen (R6-FA-22).
 const ZEILE_DAZU := {
 	"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5],
-	"W2_NIL_PIX_0500": ["FAE", "dose_halten", "halten_mit", 0.45],  # bis Max nach der Dose greift
 	"W3_TEST_DEC_0310": ["MAX", "hand_hinhalten", "nach", 1.1],  # „Hand her.“: Der Stempel trifft seine Hand
 }
 
@@ -726,7 +725,10 @@ static func zeile(id: String) -> void:
 		"dann":
 			c.geste(e[1], false, e[3])
 		"regel":
-			await CQW3Kehren.vor_zeile(id)
+			if id.begins_with("W2_"):
+				await CQW2Dose.vor_zeile(id)
+			else:
+				await CQW3Kehren.vor_zeile(id)
 
 
 ## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.

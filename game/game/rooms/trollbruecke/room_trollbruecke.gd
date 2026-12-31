@@ -52,6 +52,11 @@ func _zustand_anwenden() -> void:
 	for i in n:
 		if has_character(REIHE[i]):
 			Spiel.hinstellen(C.get_character(REIHE[i]), _brueckenplatz(i))
+	if n < 3 and has_character("XxlZiege") and not (C.XxlZiege as CQFigur).is_moving:
+		C.XxlZiege.schauen_zu(
+			C.XxlZiege.position.x + (-100.0 if C.XxlZiege.position.x > 320.0 else 100.0)
+		)
+	_xxl_dahinter()
 	# Waldemar ist zum Singen im Zauberwald, bis die Rosen offen sind (Review 17.11., Niesrosen)
 	if Zustand.ist("W1_WALDEMAR_SINGT") and not Zustand.geloest("R7"):
 		Spiel.figur_hier("Waldemar", false)
@@ -76,10 +81,16 @@ func _zustand_anwenden() -> void:
 ## R5-AN-58: Plätze auf der Brücke nebeneinander statt übereinander; die XXL-Ziege bleibt am linken
 ## Brückenkopf, sonst verdeckt sie Waldemar und die kleine Ziege. Rechts von Pixel bleiben gut 40 Pixel frei:
 ## Dort steht der Zuber, wenn Waldemar badet (vorher stand Pixel davor und verdeckte ihn, 30.12.2026).
-const BRUECKE_VERSATZ := [2.0, -54.0, -115.0]
+## Die XXL-Ziege steht mit allen vier Hufen auf dem Weg vor der Rampe: Ihre Beine sind 120 Pixel weit auseinander,
+## auf dem schrägen Stück hingen die hinteren über der Wiese (31.12.2026).
+const BRUECKE_VERSATZ := [2.0, -54.0]
+const XXL_AM_WEG := Vector2(112, 195)
+const DECK := [Vector2(398, 178), Vector2(204, 178)]  # so kommt man über die Brücke, ohne auf der Mauer zu laufen
 
 
 func _brueckenplatz(i: int) -> Vector2:
+	if i >= BRUECKE_VERSATZ.size():
+		return XXL_AM_WEG
 	return get_marker_position("BrueckeMitte") + Vector2(BRUECKE_VERSATZ[i], 0)
 
 
@@ -91,8 +102,29 @@ func _geht_auf_die_bruecke(sn: String, i: int) -> void:
 	if not f is CQFigur:
 		return
 	var anim := "gehen" if f.hat_animation("gehen") else "walk"
+	if i == 2 and C.Max.position.x < 222.0:
+		# Wo sie hinwill, steht oft noch Max; sonst verschwindet er hinter ihr
+		C.Max.walk_to(get_marker_position("BrueckeMitte") + Vector2(10, -1))
+	if f.position.x > DECK[0].x:  # die XXL-Ziege wartet rechts der Brücke
+		for ziel: Vector2 in DECK:
+			await f.laufen_zu(ziel, 75.0, anim)
 	await f.laufen_zu(_brueckenplatz(i), 60.0, anim)
 	f.schauen_zu(get_marker_position("BrueckeMitte").x + 200.0)
+	_xxl_dahinter()
+
+
+## Am Weg steht die XXL-Ziege hinter allen anderen: Wer aus dem Dorf kommt oder dorthin geht, läuft vor ihr
+## vorbei. Sonst wäre Max bei der Ankunft hinter ihr nicht zu sehen (31.12.2026).
+func _xxl_dahinter() -> void:
+	if has_character("XxlZiege"):
+		var am_weg: bool = C.XxlZiege.position.distance_to(XXL_AM_WEG) < 3.0
+		C.XxlZiege.z_index = -1 if am_weg else 0
+
+
+func _on_room_exited() -> void:
+	super()
+	if has_character("XxlZiege"):
+		C.XxlZiege.z_index = 0
 
 
 func reihe() -> int:
@@ -285,7 +317,7 @@ func _uebersetzen(sn: String) -> void:
 func _ziege_stuermt() -> void:
 	var z := C.get_character("SchmiedeZiege") as CQFigur
 	if not CQFigur.gesten_aus() and z != null and has_character("SchmiedeZiege"):
-		await z.laufen_zu(Vector2(C.Waldemar.position.x - 84.0, 173.0), 150.0, "gehen")
+		await z.laufen_zu(Vector2(C.Waldemar.position.x - 84.0, 178.0), 150.0, "gehen")
 		z.blick_fest = "rechts"  # sie meckert das Buch an, nicht Pixel hinter ihr
 
 
@@ -347,7 +379,7 @@ func _fell_wechseln(an: bool) -> void:
 		return
 	mx.schauen_zu(C.Pixel.position.x)
 	mx.geste("aufheben", false)
-	await get_tree().create_timer(mx.bild_zeit("aufheben", 13)).timeout
+	await get_tree().create_timer(mx.bild_zeit("aufheben", 7)).timeout
 	Zustand.setze("W1_PIXEL_IM_FELL", an)
 	if an:
 		_zustand_anwenden()
@@ -387,7 +419,7 @@ func _process(delta: float) -> void:
 	var p: Vector2 = C.player.position
 	if p.x > grenze and p.y < 250.0:
 		C.player.stop_walking()
-		C.player.position = Vector2(grenze, clampf(p.y, 172.0, 186.0))
+		C.player.position = Vector2(grenze, clampf(p.y, 173.0, 180.0))
 		C.player.sync_buffered_position()
 		# GD-W1-13: Wer nur zu Waldemar geht (reden, etwas geben), hört die Sperr-Zeile nicht
 		if (

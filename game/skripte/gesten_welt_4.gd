@@ -101,11 +101,10 @@ const ZEILE := {
 	"W4_WERB_SIE_0340": ["SIE", "gaehnen", "mit"],
 	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],
 	"W4_WERB_WER_0060": ["WER", "handy_nehmen", "mit"],  # nimmt Max' Handy, gibt es zurück
-	# W4_WERB_WER_0120 (springt vom Podest) und das Aufrappeln nach 0160: welt_4.gd, _werbepause_…
-	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "teil", 0, 0],  # die Schale liegt
+	# Schale werfen, hingehen, Aufrappeln und der Weg zurück aufs Podest: cq_w4_werbeset.gd
 	"W4_WERB_NAR_0160_2": ["WER", "ausrutschen", "teil_mit", 1, 29],  # tritt drauf, rutscht aus
 	"W4_WERB_WER_0170": ["WER", "aufkleber_kurz", "mit"],  # grinst, unverletzt im Angebot
-	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],  # hält sich die Nase, rennt weg
+	# Stinkbombe (0200 bis 0200_3): Nase zuhalten, weglaufen und die Taste ebenfalls dort
 	"W4_WERB_NAR_0230_2": ["WER", "amboss", "mit"],  # der Amboss liegt daneben (effekte.gd), er blinzelt
 	# Empfang (Rätsel 12)
 	"W4_EMPF_SIC_0180": ["SIC", "seitschritt", "mit"],  # beide treten vor den Aufzug

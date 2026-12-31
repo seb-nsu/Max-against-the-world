@@ -1451,3 +1451,34 @@ Sebastian wollte alle Animationen noch einmal durchgesehen haben, auch die Klein
 - **Lose Pixel findet man am schnellsten mit einer Inselsuche:** alle zusammenhängenden Flächen bis 40 Pixel je Zelle auflisten, dreifach vergrößert auf Tafeln ansehen und Tropfen, Funken und Seifenblasen stehen lassen. So kamen 200 Reste in 28 Blättern heraus, einer davon rot und 14 Pixel groß.
 - **`--import` meldet nicht jeden Skriptfehler.** Vor einer Aufnahme die Hauptskripte einmal laden (`tests/regeln_laden.gd`).
 - **Ein `if` in einer einzeiligen Funktion ohne Namen macht die ganze Datei für `gdlint` unlesbar.** Dann prüft es dort nichts mehr. Eigene Funktion schreiben.
+
+## 68. Dritte Runde: 105 Urteile von der Animationsseite (31. Dezember 2026)
+
+Sebastian hat 105 Bewegungen mit „passt nicht“ bewertet, dazu drei Fragen gestellt. Zu Max schrieb er: „die hände sehen oftmals noch nicht passend aus“, „die maske sitzt nicht richtig“, „der Pilzhut sitzt nicht auf dem kopf sondern ist wie davor oder daneben gesetzt“. Verbrauch: 242 von 400 freigegebenen PixelLab-Generierungen.
+
+**Figuren**
+- **Wirkt eine Geste geflickt, die ganze Figur neu zeichnen.** Angesetzte Arme und Hände fielen in jeder Runde wieder auf. PixelLab bekommt das Standbild als erstes und letztes Bild und den Satz als Beschreibung. So passen Anfang und Ende genau an den Stand, und es kommen keine zweiten Hände dazu.
+- **Farben danach auf die eigene Palette ziehen und seltene Farben aufräumen.** Haar und Konturen wurden bei Cicero in jeder Geste dunkler, weil die Zwischenbilder eigene Töne mitbrachten.
+- **Bewegt sich nur der Kopf, kommt der Körper aus dem Stand.** Bei Tiros Umsehen flackerten Konturen und Täfelchen, weil jedes Bild einen eigenen Körper hatte.
+- **Münder nicht mit Code malen.** Ein vergrößerter Kopfausschnitt mit „redet“ als Beschreibung, daraus drei Mundstellungen, wieder an die Stelle im Blatt gesetzt. Dieselben drei Münder kommen über die Suche nach dem Kopf auch in die Gesten.
+- **Wer in einer Geste redet, bewegt den Mund nach der Stimme.** Die Bildfolge entsteht aus der Lautstärkekurve (`daten/mund/de.json`), nicht aus einem festen Muster.
+- **Maske und Hut sind eine gemalte Vorlage, die am Kopf ausgerichtet wird.** Je Kopfhaltung eine Vorlage, der Platz kommt aus dem Vergleich mit dem Kopf im Bild. Der Hut braucht eine Krempe hinter dem Haar und eine davor, sonst klebt er vor dem Gesicht.
+- **Gang: das nahe Bein noch einmal als fernes Bein nehmen.** Dieselbe Hose, derselbe Schuh, einen halben Schritt versetzt und einen Ton dunkler. Auf Treppen nur Hüfte und Knie anders beugen, die Schuhe bleiben die aus dem Gang.
+- **Größe messen, nicht schätzen.** Fächerwedler und Löwe wurden in der Bewegung größer. Kopfhöhe und Fußlinie jedes Bilds mit dem Stand vergleichen.
+
+**Szenen**
+- **Gegenstände kommen von irgendwo und gehen irgendwohin.** Bananenschale, Handy, Löffel, Kelle und Dose erschienen einfach. Jetzt holt sie jemand aus der Tasche, von unter der Theke oder steckt sie weg.
+- **Übergabe: beide Figuren so stellen, dass der Gegenstand in beiden Händen am selben Fleck liegt,** und die Bilder im selben Augenblick wechseln. Dann schwebt nichts dazwischen.
+- **Lose Teile wie Scherben mit in die Bewegung zeichnen lassen.** Erstes Bild mit Scherben am Boden, letztes mit Scherben im Blech. Die Flicken im Hintergrund dürfen dabei keine anderen losen Dinge verdecken (hier lag ein Zettelchen daneben).
+- **Leine, Halsband und ähnliche dünne Dinge darf Code zeichnen,** wenn für jedes Bild die Punkte an Hand und Hals in einer Tabelle stehen.
+- **Kein Sprung, wenn ein Schritt reicht.** Dr. Werbepause sprang vom Podest und wirkte gekünstelt, jetzt steigt er herunter. Und wer ausrutscht, bleibt am Fleck, statt durch das Bild zu gleiten.
+- **Füße an die Bodenlinie des Bilds stellen, nicht an die Zahl im Layout.** Waldemar, Hocker, Zuber und die XXL-Ziege standen neben oder über der Brücke.
+- **Menschen im Hintergrund brauchen eine kleine eigene Bewegung,** sonst wirken sie wie Standbilder. Drei Streifen mit vier bis acht Bildern reichen.
+- **Zeigt eine Handlung nicht von selbst, was passiert, fehlt ein Zeichen.** „Das packen passt nicht“: Erst Halsband und Leine machen klar, dass die Hyäne abgeführt wird.
+
+**Technik**
+- **Nach neuen Bildern alle Bildnummern im Code prüfen.** `bild_zeit`, `sheet_bild` und `geste(…, ab, bis)` zählen Zellen. Beim Sparschwein und bei der wirbelnden Socke zeigten sie nach dem Tausch auf ein anderes Bild.
+- **Verschieben sich Redebilder im Blatt, gleich `alles_pruefen.py --erzeugen` laufen lassen, noch vor dem Filmen.** `daten/mund/figuren.json` nennt feste Zellen. Bei acht Figuren zeigte der Mund zum Ton noch auf alte Bilder, in den Filmen sah es wie ein Zeichenfehler aus.
+- **Nach jeder neuen Aufstellung auch die Rückkehr in den Raum ansehen.** Die XXL-Ziege stand an der Brücke richtig, beim Zurückkommen aus dem Dorf aber auf demselben Platz wie Pixel. Gefunden hat das erst der Prolog-Durchlauf (`standplatz_probleme`).
+- **Neue Zellen so sortieren, dass sich wiederholen lässt, was gebaut wurde:** je Figur ein Bauskript von einem festen Stand aus, danach `tools/nacharbeit/pruefung_3112.py --sammeln`.
+- **Für die Ansicht jeden geänderten Satz im Raum aufnehmen** (71 Gesten, 31 Redebilder in acht Minuten bei vier Läufen gleichzeitig) und nur das Auffällige vergrößern.

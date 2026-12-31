@@ -35,7 +35,12 @@ NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_sc
 EIGENE_AB = {"aufheben": 8}
 # Von hinten liegt das Band der Maske mit seinem Knoten im Haar (25.12.2026)
 RUECKEN = ("gehen_hinten",)
-MASKE = [K.GELB, K.GELB_D, K.GELB_K]
+# Hier verdeckt sein Arm den Kopf oder das Maskenfeld; vergrößert angesehen (31.12.2026)
+VERDECKT = ("kopf_kratzen", "gaehnen")
+# Seit 31.12.2026 (Sebastian: „maske passt nicht“) ist die Maske an jedem Kopf neu gesetzt, mit eigenen Farben:
+# Käse hell und schattiert. Rand und Band haben die Farbe der Kontur und zählen hier nicht.
+KAESE = [(253, 200, 52), (227, 147, 42)]
+MASKE = [K.GELB, K.GELB_D, K.GELB_K, *KAESE]
 
 
 def pruefen(blatt):
@@ -50,7 +55,7 @@ def pruefen(blatt):
     paare, ruecken = set(), set()
     for name, ak in dk["animationen"].items():
         am = d["animationen"].get(name)
-        if am is None or name in NUR_MAX:
+        if am is None or name in NUR_MAX or name in VERDECKT:
             continue
         for i in range(min(int(am["bilder"]), int(ak["bilder"]), EIGENE_AB.get(name, 10 ** 6))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))
@@ -80,10 +85,13 @@ def pruefen(blatt):
         nachbar = ndimage.binary_dilation(grund)
         lab, teile = ndimage.label(maske, structure=np.ones((3, 3)))
         for i in range(1, teile + 1):
-            if not (nachbar & (lab == i)).any():
-                ys, xs = np.nonzero(lab == i)
+            teil = lab == i  # die losen Enden des Knotens wehen neben dem Kopf, aber dicht am übrigen Band
+            if teil.sum() < 0.25 * maske.sum() and (ndimage.binary_dilation(teil, iterations=8) & maske & ~teil).any():
+                continue
+            if not (nachbar & teil).any():
+                ys, xs = np.nonzero(teil)
                 fehler.append(f"Bild {n}: Maskenteil bei y{int(ys.mean())} x{int(xs.mean())} grenzt nicht an Haut oder Haar")
-        feld = neu & (K.farbe(b, K.GELB) | K.farbe(b, K.GELB_D))
+        feld = neu & np.logical_or.reduce([K.farbe(b, f) for f in (K.GELB, K.GELB_D, *KAESE)])
         if not feld.any():
             fehler.append(f"Bild {n}: nur Band, kein Maskenfeld")
             continue

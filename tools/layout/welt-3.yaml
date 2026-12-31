@@ -316,8 +316,8 @@ kueche_orakel:
   farbe: '#b49a72'
   hintergrund: res://grafik/hintergruende/w3_bg_kueche_orakel_v02.png   # W3-R07 (drittes Glas ergänzt)
   hintergrund_nach:
-    W3_SPARSCHWEIN_ZERBROCHEN: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # R6-FA-12: schon zur Zeile W3_KUCH_NAR_0200_2
-    R4: res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v01.png   # die Oma hat die Scherben zusammengekehrt (cq_w3_kehren.gd)
+    W3_SPARSCHWEIN_ZERBROCHEN: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v03.png   # R6-FA-12: schon zur Zeile W3_KUCH_NAR_0200_2
+    R4: res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v02.png   # vier Scherben hat die Oma aufgekehrt, ein Rest liegt noch (cq_w3_kehren.gd)
   licht: "#f6f2e8"             # Simulation, warmes Küchenlicht (unter der Bildschirm-Toleranz) (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.72                 # Hinterkante y 285 an der Wand
@@ -351,7 +351,7 @@ kueche_orakel:
     sparschwein: {rect: [380, 114, 37, 28], gehe: [400, 334], vor: R4}   # ab R4 liegen nur noch Scherben
     glaeser_auf_dem_regal: {rect: [433, 110, 46, 32], gehe: [456, 330]}
     eieruhr: {rect: [426, 178, 26, 26], gehe: [440, 330]}
-    scherben: {rect: [380, 330, 68, 28], gehe: [462, 334], boden: true, nach: R4}   # erst nach dem Sparschwein (W3-R03-01)
+    scherben: {rect: [398, 330, 50, 28], gehe: [462, 334], boden: true, nach: R4}   # erst nach dem Sparschwein (W3-R03-01)
   ausgaenge:
     stadtstrasse: {rect: [487, 115, 76, 172], gehe: [525, 300]}
 buero_50:

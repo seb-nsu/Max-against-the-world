@@ -1556,7 +1556,9 @@ func _kuchen_szene() -> void:
 ## Oma dreht sich zum Couchtisch und schneidet zum Satz „Oma schneidet an“ (Fund B9: vorher schnitt sie mit dem
 ## Rücken zum Kuchen vor Max in die Luft, und schon bei der Ankunft).
 const OMA_AM_KUCHEN := 5.0  # hier liegt das Messer über dem Kuchen, und er bleibt zu sehen
-const DRITTER_SCHNITT := 2.4  # Sekunden nach Beginn von kuchen_schneiden
+const MESSER_GENOMMEN := 0.1  # Sekunden nach Beginn von kuchen_schneiden: Es liegt vorher und nachher auf dem Tisch
+const DRITTER_SCHNITT := 2.5
+const MESSER_ABGELEGT := 3.0
 
 
 func _oma_schneidet() -> void:
@@ -1567,12 +1569,20 @@ func _oma_schneidet() -> void:
 	oma.schauen_zu(oma.position.x + 100.0)
 	oma.geste("kuchen_schneiden", false)
 	_kuchen_ist_angeschnitten()
+	_messer_liegt_nicht()
 
 
 ## Angeschnitten ist er, wenn sie das Messer nach dem dritten Schnitt hebt, nicht erst nach dem ganzen Satz
 func _kuchen_ist_angeschnitten() -> void:
 	await Spiel.get_tree().create_timer(DRITTER_SCHNITT).timeout
 	Zustand.setze("FI_KUCHEN_AN")
+
+
+func _messer_liegt_nicht() -> void:
+	await Spiel.get_tree().create_timer(MESSER_GENOMMEN).timeout
+	Zustand.setze("FI_MESSER_HAND")
+	await Spiel.get_tree().create_timer(MESSER_ABGELEGT - MESSER_GENOMMEN).timeout
+	Zustand.setze("FI_MESSER_HAND", false)
 
 
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)

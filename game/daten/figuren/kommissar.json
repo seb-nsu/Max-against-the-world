@@ -3,6 +3,7 @@
   224,
   198
  ],
+ "spalten": 71,
  "animationen": {
   "idle": {
    "von": 0,
@@ -234,6 +235,37 @@
     1
    ]
   },
+  "leine_ziehen": {
+   "von": 100,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false
+  },
+  "leine_bereit": {
+   "von": 103,
+   "bilder": 1,
+   "ms": 800,
+   "schleife": true
+  },
+  "leine_anlegen": {
+   "von": 104,
+   "bilder": 21,
+   "ms": 90,
+   "schleife": false
+  },
+  "leine_stand": {
+   "von": 125,
+   "bilder": 1,
+   "ms": 800,
+   "schleife": true
+  },
+  "leine_gehen": {
+   "von": 126,
+   "bilder": 13,
+   "ms": 88,
+   "schleife": true,
+   "schritt_px": 124
+  },
   "walk": {
    "von": 33,
    "bilder": 12,
@@ -253,6 +285,5 @@
    "ms": 154,
    "schleife": true
   }
- },
- "spalten": 73
+ }
 }

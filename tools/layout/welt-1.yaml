@@ -301,24 +301,26 @@ trollbruecke:
   # deshalb starke Tiefe wie am Dorfplatz.
   hintergrund: res://grafik/hintergruende/w1_bg_trollbruecke_v01.png
   tiefe: 0.58
-  laufbereich: [[0, 178], [120, 178], [152, 168], [430, 168], [470, 183], [530, 203], [639, 212],
-                [639, 359], [450, 359], [432, 330], [410, 300], [400, 268], [470, 238], [525, 218],
-                [445, 188], [160, 188], [125, 200], [150, 230], [230, 280], [212, 320], [180, 359],
-                [0, 359]]
+  # 31.12.2026 am Bild nachgemessen: Das Deck liegt zwischen den Brüstungen bei y 171 bis 179, links und rechts
+  # gehen Rampen hinunter. Vorher durfte man bis y 168 (hintere Brüstung) und 188 (vordere Mauer).
+  laufbereich: [[0, 186], [118, 187], [150, 186], [213, 173], [400, 173], [470, 191], [530, 206], [639, 212],
+                [639, 359], [450, 359], [432, 330], [410, 300], [400, 268], [470, 244], [532, 230],
+                [435, 187], [397, 180], [197, 180], [118, 203], [150, 230], [230, 280], [212, 320],
+                [180, 359], [0, 359]]
   marker:
     start: [60, 192]
     von_dorfplatz: [60, 192]
     von_zauberwald: [615, 228]
-    von_wasserschloss: [488, 196]
+    von_wasserschloss: [488, 203]
     ziegen: [110, 196]            # Dorfende der Brücke: hier warten die Ziegen
-    xxl: [620, 204]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.); 30.12.2026: 28 Punkte weiter rechts, sonst ging Waldemar durch sie hindurch in den Wald
+    xxl: [546, 214]               # XXL-Ziege auf dem Weg rechts der Brücke, Blick zur Brücke (31.12.2026): Schild, Brücke und Fußbad bleiben frei (GD-W1-10, Sebastian 3.12.), sie ist ganz im Bild und alle Hufe stehen auf dem Weg
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
   text_unter: {waldemar: 245}   # Text auf der Brückenmauer unter ihm: über dem Kopf ist kein Platz, sonst liegt er auf Gesicht oder Buch
   gespraech:
-    waldemar: [300, 176]         # Platz für Regelbuch und Fußbad zwischen beiden (Zuber von x 329 bis 385, 30.12.2026)
+    waldemar: [300, 177]         # Platz für Regelbuch und Fußbad zwischen beiden (Zuber von x 329 bis 385, 30.12.2026)
   figuren:
-    waldemar: [395, 168]   # Füße auf der Lauffläche, nicht auf der Brüstung (Review 17.11., W1-23)
+    waldemar: [395, 177]   # Füße, Zuber und Hocker auf dem Deck zwischen den Brüstungen (31.12.2026; 168 war die hintere Brüstung)
   alias:
     lore: bruecke
   hotspots:
@@ -330,8 +332,8 @@ trollbruecke:
     wildblumen: {rect: [0, 300, 90, 60], gehe: [100, 320], name: Wildblumen}
   ausgaenge:
     dorfplatz: {rect: [0, 165, 50, 45], gehe: [12, 192], id: ausgang_dorfplatz}
-    zauberwald: {rect: [590, 170, 50, 80], gehe: [620, 228], id: waldweg, name: Waldweg, gesperrt: W1_BRUE_MAX_0190}
-    wasserschloss: {rect: [410, 105, 100, 60], gehe: [490, 196], id: weg_zum_wasserschloss, name: Weg zum Wasserschloss, gesperrt: W1_BRUE_MAX_0190}
+    zauberwald: {rect: [566, 186, 74, 62], gehe: [620, 228], id: waldweg, name: Waldweg, gesperrt: W1_BRUE_MAX_0190}
+    wasserschloss: {rect: [410, 105, 100, 60], gehe: [490, 203], id: weg_zum_wasserschloss, name: Weg zum Wasserschloss, gesperrt: W1_BRUE_MAX_0190}
 
 wasserschloss:
   farbe: "#4f7a9a"

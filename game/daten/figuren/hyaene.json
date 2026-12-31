@@ -3,6 +3,7 @@
   200,
   120
  ],
+ "spalten": 80,
  "animationen": {
   "idle": {
    "von": 0,
@@ -288,8 +289,32 @@
     5,
     6
    ]
+  },
+  "aufstehen_leine": {
+   "von": 104,
+   "bilder": 7,
+   "ms": 110,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    4,
+    5,
+    6
+   ],
+   "schleife": false
+  },
+  "walk_leine": {
+   "von": 111,
+   "bilder": 15,
+   "ms": 70,
+   "schleife": true,
+   "schritt_px": 85
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 81
+ "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

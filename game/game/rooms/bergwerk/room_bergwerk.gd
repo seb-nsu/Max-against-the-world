@@ -24,6 +24,7 @@ func _zustand_anwenden() -> void:
 		tuer.visible = Zustand.geloest("R10")
 		tuer.clickable = false
 	_lichtschein(Zustand.geloest("R10"))
+	CQW1Streik.beleben(self)
 
 
 ## Violetter Lichtschein der offenen Rune-Tür auf dem Boden davor (Review P15), weich und

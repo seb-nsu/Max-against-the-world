@@ -43,7 +43,7 @@ REDEGESTEN = {
     "beamter_1": ["reden_pose", "gaehnen"],
     "beamter_2": ["reden_pose", "haare_richten"],
     "brian": ["reden_pose", "abwehren", "reden_pose", "seufzen"],
-    "cicero": ["reden_pose", "rede", "reden_pose", "toga_zupfen"],  # Räuspern: Faust vor dem Mund, nur ohne Satz
+    "cicero": ["reden_pose", "rede", "reden_pose", "toga_zupfen_rede"],  # Räuspern: Faust vor dem Mund, nur ohne Satz
     "faecherwedler": ["arm_ausschuetteln"],
     "faehrmann": ["bart_kratzen"],
     "hermes": ["reden_pose", "tasche"],

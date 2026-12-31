@@ -32,6 +32,7 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=1541140012]
 
 [node name="Boden" parent="WalkableAreas" unique_id=1979980672 instance=ExtResource("2_ewqp7")]
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(0, 186, 118, 187, 150, 186, 213, 173, 400, 173, 470, 191, 530, 206, 639, 212, 639, 359, 450, 359, 432, 330, 410, 300, 400, 268, 470, 244, 532, 230, 435, 187, 397, 180, 197, 180, 118, 203, 150, 230, 230, 280, 212, 320, 180, 359, 0, 359)])
 
 [node name="Props" type="Node2D" parent="." unique_id=421389606]
 
@@ -93,18 +94,18 @@ cursor = 9
 interaction_polygon = PackedVector2Array(-25, -22.5, 25, -22.5, 25, 22.5, -25, 22.5)
 
 [node name="Waldweg" parent="Hotspots" unique_id=515465258 instance=ExtResource("12_bq62v")]
-position = Vector2(615, 210)
+position = Vector2(603, 217)
 description = "UI_OBJ_WALDWEG"
-baseline = 40
-walk_to_point = Vector2(5, 18)
+baseline = 31
+walk_to_point = Vector2(17, 11)
 cursor = 9
-interaction_polygon = PackedVector2Array(-25, -40, 25, -40, 25, 40, -25, 40)
+interaction_polygon = PackedVector2Array(-37, -31, 37, -31, 37, 31, -37, 31)
 
 [node name="WegZumWasserschloss" parent="Hotspots" unique_id=14882811 instance=ExtResource("13_x6a6m")]
 position = Vector2(460, 135)
 description = "UI_OBJ_WEG_ZUM_WASSERSCHLOSS"
 baseline = 30
-walk_to_point = Vector2(30, 61)
+walk_to_point = Vector2(30, 68)
 cursor = 9
 interaction_polygon = PackedVector2Array(-50, -30, 50, -30, 50, 30, -50, 30)
 
@@ -122,7 +123,7 @@ position = Vector2(60, 192)
 position = Vector2(615, 228)
 
 [node name="VonWasserschloss" parent="Markers" unique_id=1771471729 instance=ExtResource("17_oms12")]
-position = Vector2(488, 196)
+position = Vector2(488, 203)
 
 [node name="Ziegen" parent="Markers" unique_id=1432009190 instance=ExtResource("18_n6alj")]
 position = Vector2(110, 196)
@@ -134,9 +135,9 @@ position = Vector2(290, 178)
 position = Vector2(320, 330)
 
 [node name="Xxl" parent="Markers" unique_id=2072775370 instance=ExtResource("21_ejwgi")]
-position = Vector2(620, 204)
+position = Vector2(546, 214)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1488514382]
 
 [node name="CharacterWaldemar *" parent="Characters" unique_id=584786914 instance=ExtResource("21_uuubw")]
-position = Vector2(395, 168)
+position = Vector2(395, 177)

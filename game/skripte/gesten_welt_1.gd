@@ -16,6 +16,8 @@ const ZEILE := {
 	# Wasserschloss: Toadi rennt heran und keucht
 	"W1_WASS_TOA_0020": ["TOA", "keuchen", "halten_mit", 2.4],
 	# Taverne
+	"W1_TAV_GOL_0740": ["GOL", "umschauen", "mit"],  # drückt das Kästchen an sich und schaut sich um
+	"W1_TAV_GOL_1110": ["GOL", "talk_geste", "mit"],
 	"W1_TAV_GOL_1210": ["GOL", "ring_werfen", "mit"],  # R1c
 	"W1_TAV_PIX_1470": ["HUH", "plustern", "mit"],  # Pixel übersetzt Berta
 	# Zauberstab-Laden: der Kochlöffel-Zauberstab

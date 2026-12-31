@@ -3,7 +3,7 @@
   198,
   223
  ],
- "spalten": 75,
+ "spalten": 80,
  "animationen": {
   "idle": {
    "von": 0,
@@ -19,7 +19,7 @@
   },
   "bruellen": {
    "von": 16,
-   "bilder": 12,
+   "bilder": 15,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -27,19 +27,20 @@
     1,
     2,
     3,
+    4,
+    12,
+    13,
     3,
     4,
-    3,
+    13,
+    14,
+    13,
     4,
+    12,
     3,
-    4,
-    3,
-    4,
-    3,
-    4,
-    3,
-    3,
+    13,
     2,
+    1,
     11,
     5,
     8,
@@ -74,7 +75,7 @@
    ]
   },
   "dehnen": {
-   "von": 75,
+   "von": 78,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -114,14 +115,14 @@
    ]
   },
   "losrennen": {
-   "von": 56,
+   "von": 59,
    "bilder": 10,
    "ms": 100,
    "schleife": true,
    "schritt_px": 260
   },
   "pfeife_drehen": {
-   "von": 66,
+   "von": 69,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -161,7 +162,7 @@
    ]
   },
   "talk": {
-   "von": 28,
+   "von": 31,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -189,13 +190,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 34,
+   "von": 37,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 38,
+   "von": 41,
    "bilder": 2,
    "ms": 150,
    "schleife": true,
@@ -213,14 +214,14 @@
    ]
   },
   "walk": {
-   "von": 85,
+   "von": 88,
    "bilder": 16,
    "ms": 60,
    "schleife": true,
    "schritt_px": 164
   },
   "rueckwaerts": {
-   "von": 85,
+   "von": 88,
    "bilder": 16,
    "ms": 110,
    "schleife": true,
@@ -246,7 +247,7 @@
   },
   "bruellen_kurz": {
    "von": 16,
-   "bilder": 12,
+   "bilder": 15,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -254,14 +255,15 @@
     1,
     2,
     3,
+    4,
+    12,
+    3,
+    13,
+    4,
+    12,
+    13,
     3,
     4,
-    3,
-    4,
-    3,
-    4,
-    3,
-    3,
     2,
     1,
     0
@@ -269,22 +271,24 @@
   },
   "bruellen_satz": {
    "von": 16,
-   "bilder": 12,
+   "bilder": 15,
    "ms": 120,
    "schleife": true,
    "folge": [
     2,
     3,
-    3,
     4,
-    3,
+    13,
+    12,
     4,
+    13,
+    14,
+    13,
+    3,
+    12,
     4,
-    3,
-    4,
-    3,
-    3,
-    4
+    13,
+    3
    ]
   }
  }

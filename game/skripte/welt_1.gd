@@ -167,6 +167,18 @@ static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 ## Lösungsstufen, wenn alle vier Teile im Notizbuch stehen; vorher sagt Pixel, welcher Teil fehlt
 ## und wo er steckt (Review Fund 14).
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
+	# Pixel steht als kleine Ziege auf der Brücke und bleibt dort, bis Waldemar badet (vorher lief er Max gleich
+	# wieder nach und stand neben der Brücke, 31.12.2026)
+	if art == "partner_bleibt" and is_instance_valid(R.current):
+		return (
+			true
+			if (
+				R.current.script_name == "Trollbruecke"
+				and int(Zustand.wert("W1_R4A_REIHE", 0)) > 0
+				and not Zustand.geloest("R4c")
+			)
+			else null
+		)
 	if art == "hinweis_vorher" and obj == "R11a":
 		return passwort_fehlt()
 	if art == "hinweis_wegweiser":

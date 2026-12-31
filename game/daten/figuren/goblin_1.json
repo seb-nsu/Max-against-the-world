@@ -18,13 +18,13 @@
   },
   "walk": {
    "von": 8,
-   "bilder": 8,
-   "ms": 40,
+   "bilder": 12,
+   "ms": 72,
    "schleife": true,
-   "schritt_px": 24
+   "schritt_px": 78
   },
   "pickel": {
-   "von": 26,
+   "von": 30,
    "bilder": 12,
    "ms": 80,
    "schleife": true,
@@ -76,7 +76,7 @@
    ]
   },
   "talk": {
-   "von": 20,
+   "von": 24,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -104,13 +104,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 16,
+   "von": 20,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 38,
+   "von": 42,
    "bilder": 8,
    "ms": 120,
    "schleife": true,

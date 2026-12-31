@@ -723,6 +723,8 @@ func _partner_folgen(delta: float) -> void:
 		return
 	if Spiel.regel_wert("partner_getrennt", self) == true:
 		return
+	if Spiel.regel_wert("partner_bleibt", self) == true:
+		return  # steht mit Absicht an seinem Platz (Pixel als Ziege auf der Troll-Brücke)
 	var sn := "Max" if C.player.script_name == "Pixel" else "Pixel"
 	if not has_character(sn):
 		return

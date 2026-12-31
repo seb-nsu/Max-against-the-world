@@ -6,6 +6,7 @@ sonder_sprecher: [NAR]               # Regie- und Animationszeilen ohne Sprecher
 # Hilfsschalter und -werte ohne eigenes Rätsel (05-spielsysteme.md, Speichern)
 weitere_schalter:
   - FI_RIEGEL                # der Riegel liegt auf der Bodenluke (FI_DACH_NAR_0240, R6-FI-21)
+  - FI_MESSER_HAND           # Oma hat das Kuchenmesser in der Hand, sonst liegt es vor dem Kuchen (FI_WOHN_NAR_0010)
   - FI_OMA_KLOPFT            # nach dem Geständnis: Oma klopft, der Spieler macht die Luke auf (R6-FI-11)
   - FI_ZELDINA_GEFRAGT       # Wert: Fragen aus Zeldinas Menü auf dem Dachboden, die schon gestellt sind (R6-FI-23)
   - FI_OMA_ERSTE_REIHE       # Omas Geschichte von der ersten Reihe gespielt (FI_WOHN 0180–0430, Prüffund 429)

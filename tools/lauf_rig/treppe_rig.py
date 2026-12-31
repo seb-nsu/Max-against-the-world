@@ -20,6 +20,10 @@ passend aus“).
 Nach dem Einbau (tools/nacharbeit/nacharbeit_2512.py max) schreibt `--tabelle` game/daten/figuren_treppe.json: je Bild der
 Standfuß (Knöchel und Sohle relativ zum Figurenursprung), damit CQRaum den Körper genau auf die Stufe setzt.
 
+Seit 31.12.2026 überholt: Die Treppengänge im Spiel sind neu gezeichnet (Schuhe, Hose und Knie aus dem neuen
+Seitengang), Bilder und figuren_treppe.json kommen aus tools/nacharbeit/pruefung_3112.py. `--tabelle` würde die Werte
+mit denen des alten Gangs überschreiben, also nicht mehr aufrufen.
+
 Aufruf:  python3 tools/lauf_rig/treppe_rig.py            (Streifen bauen und prüfen)
          Streifen in die Quellen der Nacharbeit legen, tools/nacharbeit/nacharbeit_2512.py max
          python3 tools/lauf_rig/treppe_rig.py --tabelle   (nach dem Einbau)

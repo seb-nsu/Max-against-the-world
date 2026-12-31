@@ -237,7 +237,8 @@ func r1c_loesen(mit_frage := true) -> void:
 ## Humberts Füße beim Abstellen, Blick nach rechts: Der Krug steht dann mitten auf der Platte zwischen dem Holzkrug
 ## und dem Topf (vorher links an der Hinterkante, er schwebte vor dem Dunkel darunter; Sebastian, 28. Dezember 2026)
 const KRUG_STAND := Vector2(162, 244)
-const TUER_STAND := Vector2(133, 217)  # hier liegt seine Faust auf dem Riegel
+const TUER_STAND := Vector2(127, 226)  # hier liegt seine Hand auf dem Riegel (neues Bild vom 31.12.2026)
+const SCHWELLE_Y := 217.0  # auf dieser Höhe geht er durch die Tür
 const TUER_ECKE := Vector2(141, 95)
 const TUER_MITTE := 171.0
 const DUCKEN := 42.0  # so weit bückt er sich, bis der Kopf unter den Türsturz passt
@@ -368,10 +369,11 @@ func _humbert_durch_die_tuer(hinein: bool) -> void:
 			kopie.reparent(eltern, false)
 		var tief := DUCKEN * minf(k, 1.0) + 95.0 * maxf(k - 1.0, 0.0)
 		var x := lerpf(TUER_STAND.x, TUER_MITTE, minf(k, 1.0))
-		kopie.frame = hum.sheet_bild("gehen_leer", int(k * 6.0) % 8)
-		kopie.position = Vector2(roundf(x), 0.0 if drin else TUER_STAND.y)
+		kopie.frame = hum.sheet_bild("gehen_leer", int(k * 9.0) % 12)
+		var y := lerpf(TUER_STAND.y, SCHWELLE_Y, minf(k, 1.0))
+		kopie.position = Vector2(roundf(x), roundf(y))
 		if drin:
-			kopie.position.y = TUER_STAND.y - 157.0
+			kopie.position.y = SCHWELLE_Y - 157.0
 		kopie.offset = sp.offset + Vector2(0, roundf(tief / kopie.scale.y))
 		kopie.modulate = licht.lerp(Color(0.25, 0.18, 0.22), clampf((k - 0.8) * 1.2, 0.0, 1.0))
 	stelle.call(0.0 if hinein else 2.0)
@@ -395,7 +397,7 @@ func _humbert_in_den_keller() -> void:
 		return
 	await hum.laufen_zu(KRUG_STAND, 90.0)
 	await _krug_bewegen(false)
-	await hum.laufen_zu(TUER_STAND, 60.0, "gehen_leer")
+	await hum.laufen_zu(TUER_STAND, 78.0, "gehen_leer")
 	hum.schauen_zu(400.0)
 	var offen := _ding("w1_kellertuer_offen", TUER_ECKE, 155.0)
 	_tuerblatt = _ding("w1_kellertuer_blatt", TUER_ECKE, 156.0)
@@ -436,7 +438,7 @@ func _humbert_kommt_hoch() -> void:
 	hum.geste_ende()
 	offen.queue_free()
 	_tuerblatt.queue_free()
-	await hum.laufen_zu(KRUG_STAND, 60.0, "gehen_leer")
+	await hum.laufen_zu(KRUG_STAND, 78.0, "gehen_leer")
 	await _krug_bewegen(true)
 	await hum.laufen_zu(HOME_HUMBERT, 90.0)
 	hum.schauen_zu(400.0)

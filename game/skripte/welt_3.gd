@@ -1263,7 +1263,7 @@ func _schale_kommt() -> void:
 	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 7.5)
 	schale.visible = false
 	props.add_child(schale)
-	var losgelassen := vier.sheet_bild("schale_hinstellen", 6)
+	var losgelassen := vier.sheet_bild("schale_hinstellen", 7)
 	sp.frame_changed.connect(
 		func():
 			if is_instance_valid(schale) and sp.frame == losgelassen:
@@ -1498,7 +1498,7 @@ func _klon_wirft() -> void:
 
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 5)
+		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 3)
 	_locher_fliegt()  # läuft nebenher, während der Erzähler die Zeitlupe beschreibt
 
 
@@ -1583,7 +1583,7 @@ func _konfetti(raum: Node2D, pos: Vector2, s: float) -> void:
 
 func _zeitlupe_aufrichten() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, "", 6)
+		(C.Max as CQFigur).geste("zeitlupe", false, "", 4)
 
 
 ## Der Weg am Automaten vorbei (Layout apothekengasse: Automat bei x 572 bis 708).
@@ -2375,7 +2375,7 @@ const SCHWEIN_REGAL := Rect2(375, 105, 46, 39)
 const SCHWEIN_MITTE := Vector2(397, 128)
 ## Mitte des Schweins über Max' Kopf (Bild 3 von „sparschwein“), vom Fußpunkt aus im Maß des Blatts
 const SCHWEIN_HAND := Vector2(23, -185)
-const KUECHE_SCHERBEN := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png")
+const KUECHE_SCHERBEN := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v03.png")
 const SCHERBEN := Rect2(370, 326, 82, 32)
 var _schwein_in_hand := false
 var _schwein_gefallen := false
@@ -2425,7 +2425,7 @@ func _zettelchen_nehmen() -> void:
 	if mx is CQFigur and mx.hat_animation("aufheben") and not CQFigur.gesten_aus():
 		mx.schauen_zu(_zettelchen.position.x)
 		mx.geste("aufheben", false)
-		await Spiel.get_tree().create_timer(mx.bild_zeit("aufheben", 4)).timeout
+		await Spiel.get_tree().create_timer(mx.bild_zeit("aufheben", 7)).timeout
 	if is_instance_valid(_zettelchen):
 		_zettelchen.queue_free()
 
@@ -2449,7 +2449,7 @@ func _sparschwein_schuetteln() -> void:
 	mx.geste("sparschwein", false, CQFigur.GESTE_HALTEN)
 	_schwein_in_hand = true
 	var fall := 0.16
-	await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein", 3) - fall).timeout
+	await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein", 4) - fall).timeout
 	if not _schwein_in_hand or not is_instance_valid(R.current):
 		return
 	var props := R.current.get_node("Props")
@@ -2480,7 +2480,7 @@ func _sparschwein_schuetteln() -> void:
 	await t.finished
 	schwein.queue_free()
 	var rest: float = mx.get_node("AnimationPlayer").get_animation("sparschwein").length
-	await Spiel.get_tree().create_timer(rest - mx.bild_zeit("sparschwein", 3)).timeout
+	await Spiel.get_tree().create_timer(rest - mx.bild_zeit("sparschwein", 4)).timeout
 	if _schwein_in_hand and not _schwein_gefallen and _raum_id() == "kueche_orakel":
 		await _schwein_rutscht()
 

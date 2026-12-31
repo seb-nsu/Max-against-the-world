@@ -102,6 +102,7 @@ FEST = {
                                "gehen_vorn), daher wie gehen_vorn 58"),
     ("max", "treppe_walk"): (32, "Prüffund 862 Runde 4 (13.12.2026): Schuhe nach dem Stand neu gemalt, Beine und Takt "
                                  "gleich; die Band-Messung liefert mit der neuen Sohle 48 statt 32"),
+    ("max", "treppe_ab_walk"): (80, "Beintakt wie bisher; auf der Treppe führt daten/figuren_treppe.json die Füße Stufe für Stufe"),
     ("max_kaesemann", "treppe_walk"): (32, "wie max treppe_walk (Prüffund 862)"),
     ("sobek_land", "kriechen"): (50, "Bauch am Boden, Band-Messung greift nicht; die Vorderpfote wandert im Stand 33 px "
                                      "in 12 von 18 Bildern (GIF Nr. 97, 22.12.2026)"),
@@ -116,6 +117,11 @@ FEST = {
     ("tourist", "walk"): (75, "PixelLab-Gang 25.12.2026: ein Doppelschritt aus dem Stand, Standfuß nachgemessen"),
     ("touristin", "walk"): (60, "PixelLab-Gang 25.12.2026: ein Schritt aus dem Stand, Standfuß nachgemessen"),
     ("toadi", "walk"): (58, "PixelLab-Gang 25.12.2026, dritte Runde: 16 Bilder, Schuhe 3,5 bis 4 px je Bild"),
+    ("dr_werbepause", "gehen"): (78, "PixelLab-Gang 31.12.2026: 12 Bilder sind ein Schritt, Abstand der Schuhe beim Auftreten 78 px"),
+    ("goblin_1", "walk"): (78, "PixelLab-Gang 31.12.2026: Standfuß nachgemessen"),
+    ("kommissar", "leine_gehen"): (124, "PixelLab-Gang 31.12.2026: Standfuß 9 bis 10 px je Bild, 13 Bilder; Band-Messung 130"),
+    ("hyaene", "walk_leine"): (85, "wie walk, nur mit Halsband"),
+    ("humbert", "gehen_leer"): (112, "PixelLab-Gang 31.12.2026: Standfuß nachgemessen"),
     ("pixel", "walk"): (42, "PixelLab-Gang 25.12.2026, dritte Runde: 12 Bilder, Pfoten 3,5 px je Bild"),
 }
 GRENZE = 0.15

@@ -1374,7 +1374,11 @@ func nach_uebergang_werbespot_set(_raum, _x) -> bool:
 			zeilen[6] = "W4_WERB_MAX_0072"
 		if not _hat("taste_stumm"):
 			zeilen.append("W4_WERB_PIX_0510")
+		if not Spiel.zeile_gesagt.is_connected(CQW4Werbeset.handy):
+			Spiel.zeile_gesagt.connect(CQW4Werbeset.handy)
 		await _szene(zeilen)
+		if Spiel.zeile_gesagt.is_connected(CQW4Werbeset.handy):
+			Spiel.zeile_gesagt.disconnect(CQW4Werbeset.handy)
 		return true
 	return false
 
@@ -1810,9 +1814,9 @@ func _taste(t: String, oid: String) -> bool:
 					[
 						"W4_WERB_NAR_0100",
 						"W4_WERB_MAX_0110",
-						_werbepause_springt,
+						CQW4Werbeset.vom_podest,
 						"W4_WERB_WER_0120",
-						_werbepause_aufs_podest
+						CQW4Werbeset.aufs_podest
 					]
 				)
 				Zustand.loese("R11b")
@@ -2610,13 +2614,13 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 			_loewe_kroent_sich,
 			"W4_VERH_PIX_0380",
 			"W4_VERH_KOM_0390",
-			func(): _kommissar_kommt(),  # läuft neben dem Satz
+			func(): CQW4Leine.kommen(),  # läuft neben dem Satz
 			"W4_VERH_HYA_0400",
-			"W4_VERH_ERZ_0405",
 			_zur_hyaene_schwenken,
-			_hyaene_abgang,
+			CQW4Leine.abfuehren,
+			"W4_VERH_ERZ_0405",
+			CQW4Leine.ende,
 			"W4_VERH_KOM_0410",
-			Spiel.abgaenge_zu_ende.bind(["Hyaene"]),
 			_geben.bind("taste_rueckspulen"),
 			"W4_VERH_MAX_0420",
 			"W4_VERH_ERZ_0430"
@@ -2857,55 +2861,6 @@ func _loewe_auf_felsen() -> void:
 	l.position = LOEWE_FELSEN
 	l.sync_buffered_position()
 	l.walk_to_point = l.to_local(LOEWE_GEHE)
-
-
-## Während die Hyäne noch lacht, holt der Kommissar sie: Er stellt sich rechts neben sie, Max macht ihm rückwärts
-## Platz. Vorher ging er erst los, wenn alle fertig geredet hatten, stand dann hinter Max und lief wieder zurück; die
-## Szene war fast 14 Sekunden stumm (30.12.2026).
-func _kommissar_kommt() -> void:
-	var h = C.get_character("Hyaene")
-	var k = C.get_character("Kommissar")
-	if (
-		CQFigur.gesten_aus()
-		or not (h is CQFigur and h.is_inside_tree())
-		or not (k is CQFigur and k.is_inside_tree() and k.visible)
-	):
-		return
-	k.laufen_zu(h.position + Vector2(66, 0), 100.0)
-	var m = C.Max
-	if m.is_inside_tree() and m.position.x > h.position.x and m.position.x < h.position.x + 120.0:
-		await Spiel.get_tree().create_timer(1.6).timeout  # erst, wenn der Kommissar näher kommt
-		if not CQFigur.gesten_aus():
-			m.laufen_zu(Vector2(h.position.x + 134.0, m.position.y), 60.0, "walk", true)
-
-
-## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
-## (tools/grafik_w4/tier_meshy.py). Erst nach vorn an den Bildrand, dann links hinaus, damit sie nicht über den
-## liegenden Geparden läuft; der Kommissar wendet sich schon Max zu, während sie noch geht (Spiel.abgaenge_zu_ende).
-func _hyaene_abgang() -> void:
-	var h = C.get_character("Hyaene")
-	if not h is CQFigur or not h.is_inside_tree():
-		return
-	var k = C.get_character("Kommissar")
-	var mit_k: bool = k is CQFigur and k.is_inside_tree() and k.visible
-	while mit_k and k.laeuft_gerade() and not E.cutscene_skipped:
-		await Spiel.get_tree().process_frame
-	if mit_k:
-		k.schauen_zu(h.position.x)
-		k.geste("abfuehren", false)
-		if not CQFigur.gesten_aus():
-			await Spiel.get_tree().create_timer(k.bild_zeit("abfuehren", 6)).timeout  # Hand ausgestreckt
-	if h.hat_animation("aufstehen"):
-		await h.geste("aufstehen")
-	var vorn := Vector2(h.position.x - 30.0, 357.0)
-	Spiel.geht_ab("Hyaene", [vorn, Vector2(-100, 357.0)], 78.0)
-	if CQFigur.gesten_aus():
-		Spiel.figur_hier("Hyaene", false)
-		return
-	await Spiel.get_tree().create_timer(1.2).timeout
-	if mit_k and C.Max.is_inside_tree():
-		k.schauen_zu(C.Max.position.x)
-		C.Max.schauen_zu(k.position.x)
 
 
 func gegenstand_geier(_obj, iid) -> bool:
@@ -3541,9 +3496,9 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 			if _zustand_gegenstand("bananenschale") != "Stinkbombe":
 				await _szene(
 					[
-						_werbepause_vom_podest,
+						CQW4Werbeset.schale_werfen,
 						"W4_WERB_NAR_0160",
-						_werbepause_aufs_podest,
+						CQW4Werbeset.aufs_podest,
 						"W4_WERB_WER_0170",
 						"W4_WERB_MAX_0180"
 					]
@@ -3560,6 +3515,7 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 					_wurf_vorbereiten,
 					"W4_WERB_MAX_0190",
 					_wurf_abschliessen,
+					CQW4Werbeset.stinkbombe,
 					"W4_WERB_NAR_0200",
 					"W4_WERB_WER_0210",
 					_werbepause_flucht,
@@ -3620,121 +3576,9 @@ func _wurf_abschliessen() -> void:
 		await E.get_tree().process_frame
 
 
-## Werbepause steht auf dem Podest. Zum Ausrutschen läuft er auf den freien Boden rechts davon, damit er und die
-## Schale nicht über Podest und Max liegen; danach steht er wieder oben (Sebastian 27.12.2026).
-const PODEST := Vector2(693, 271)
-const RUTSCHPLATZ := Vector2(790, 306)
-
-
-func _werbepause() -> CQFigur:
-	var w = C.get_character("DrWerbepause")
-	if CQFigur.gesten_aus() or not w is CQFigur or not w.is_inside_tree():
-		return null
-	return w
-
-
-func _werbepause_vom_podest() -> void:
-	var w := _werbepause()
-	if w == null:
-		return
-	# Er springt schwungvoll herunter, die Schale liegt einen Schritt vor ihm. Vorher rannte er grundlos auf sie zu
-	# (Sebastian, 28.12.2026)
-	w.schauen_zu(w.position.x + 100.0)
-	await _werbepause_huepft(w, RUTSCHPLATZ, "sprung_kurz", 0.4, 0.6)
-	if not is_instance_valid(w) or CQFigur.gesten_aus():
-		return
-	C.Max.schauen_zu(w.position.x)
-	if not Spiel.zeile_gesagt.is_connected(_werbepause_rappelt):
-		Spiel.zeile_gesagt.connect(_werbepause_rappelt)
-
-
-## „rutscht quer durchs Set, durch die Kulisse, zurück durch die Kulisse“: Vorher fiel er nur um und lag bis zum
-## Ende des Satzes still (30.12.2026). Vom Aufschlag an gleitet er rechts aus dem Bild und kommt wieder herein.
-func _werbepause_rutscht(w: CQFigur) -> void:
-	await E.get_tree().create_timer(w.bild_zeit("ausrutschen", 12)).timeout
-	if not is_instance_valid(w) or CQFigur.gesten_aus():
-		return
-	var gleiten := func(x: float):
-		w.position.x = x
-		w.sync_buffered_position()
-	var t := w.create_tween()
-	t.tween_method(gleiten, RUTSCHPLATZ.x, RUTSCHPLATZ.x + 330.0, 0.75)
-	t.tween_interval(0.55)
-	(
-		t
-		. tween_method(gleiten, RUTSCHPLATZ.x + 330.0, RUTSCHPLATZ.x, 1.0)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_OUT)
-	)
-
-
-## Zur dritten Blase („Dann steht er wieder auf dem Podest“): aufrappeln, dann zurück.
-func _werbepause_rappelt(blase: String) -> void:
-	var w := _werbepause()
-	if w != null and blase == "W4_WERB_NAR_0160_2":
-		_werbepause_rutscht(w)
-	if blase != "W4_WERB_NAR_0160_3":
-		return
-	Spiel.zeile_gesagt.disconnect(_werbepause_rappelt)
-	if w == null:
-		return
-	await w.geste("aufrappeln")
-	if is_instance_valid(w) and not CQFigur.gesten_aus():
-		await w.laufen_zu(PODEST, 260.0, "rennen")
-
-
-func _werbepause_aufs_podest() -> void:
-	if Spiel.zeile_gesagt.is_connected(_werbepause_rappelt):
-		Spiel.zeile_gesagt.disconnect(_werbepause_rappelt)
-	var w = C.get_character("DrWerbepause")
-	if not w is CQFigur or not w.is_inside_tree():
-		return
-	while (
-		is_instance_valid(w) and (w.geste_laeuft or (w._lauf_tween and w._lauf_tween.is_running()))
-	):
-		await Spiel.get_tree().process_frame
-		if CQFigur.gesten_aus():
-			break
-	if not is_instance_valid(w):
-		return
-	if w.position.distance_to(PODEST) > 2.0:
-		await w.laufen_zu(PODEST, 260.0, "rennen")
-	if is_instance_valid(w):
-		w.hinstellen(PODEST)
-		w.schauen_zu(C.Max.position.x)
-
-
-## „springt vom Podest“ (W4_WERB_WER_0120): Während der Flugbilder geht es nach vorn auf den Boden.
-func _werbepause_springt() -> void:
-	var w := _werbepause()
-	if w == null or not w.hat_animation("sprung"):
-		return
-	var seite := -1.0 if C.Max.position.x < w.position.x else 1.0
-	w.schauen_zu(w.position.x + seite * 100.0)
-	var ziel := Vector2(PODEST.x + (66.0 if seite > 0.0 else 40.0), 312.0)
-	await _werbepause_huepft(w, ziel, "sprung", 0.8, 0.9)
-
-
-func _werbepause_huepft(w: CQFigur, ziel: Vector2, geste: String, ab: float, flug: float) -> void:
-	var t := w.create_tween()
-	t.tween_interval(ab)
-	t.tween_method(
-		func(pos: Vector2):
-			w.position = pos
-			w.sync_buffered_position(),
-		w.position,
-		ziel,
-		flug
-	)
-	await w.geste(geste)
-
-
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
 func _werbepause_flucht() -> void:
-	var w = C.get_character("DrWerbepause")
-	if not w is CQFigur or not w.is_inside_tree():
-		return
-	await w.laufen_zu(Vector2(1400, 308), 330.0, "rennen")
+	await CQW4Werbeset.flucht_zu_ende()
 	Spiel.figur_hier("DrWerbepause", false)
 
 
@@ -4280,7 +4124,7 @@ func _goldene_nehmen(blase: String) -> void:
 	if blase != "W4_STUD_ZAP_0390_2" or not mx.hat_animation("goldene_nehmen"):
 		return
 	mx.geste("goldene_nehmen", false)
-	await Spiel.get_tree().create_timer(mx.bild_zeit("goldene_nehmen", 5)).timeout
+	await Spiel.get_tree().create_timer(mx.bild_zeit("goldene_nehmen", 4)).timeout
 	if is_instance_valid(z) and z.geste_laeuft:
 		z.geste_ende()
 

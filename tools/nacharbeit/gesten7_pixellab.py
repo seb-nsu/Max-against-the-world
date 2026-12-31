@@ -20,6 +20,10 @@ Nacharbeit je Zwischenbild:
 - lose Krümel (< 4 px) weg
 
 Länge: Die gehaltene Pose wird um die Zahl der neuen Bilder kürzer, die Geste dauert etwa so lang wie vorher.
+Ciceros armreif, raeuspern und toga_zupfen sind seit 31.12.2026 als ganze Bewegung neu gezeichnet
+(tools/nacharbeit/pruefung_3112.py), weil Haar und Konturen in der Geste dunkler wurden. Dieses Skript dafür nicht mehr
+aufrufen.
+
 Aufruf: python3 tools/nacharbeit/gesten7_pixellab.py [fid ...]
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """

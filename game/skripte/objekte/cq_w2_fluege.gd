@@ -88,7 +88,7 @@ const WURF_LOS := {
 	"diskus": [12, -154.0, 100.0],
 	"diskus_teller": [12, -154.0, 100.0],
 	"diskus_platte": [12, -154.0, 100.0],
-	"speer": [9, -160.0, 60.0]
+	"speer": [11, -142.0, 84.0]
 }
 
 
@@ -175,7 +175,7 @@ static func socke_wirbelt() -> void:
 	if C.Max is CQFigur and C.Max.hat_animation("benutzen"):
 		C.Max.schauen_zu(BERG.x)
 		C.Max.geste("benutzen", false, CQFigur.GESTE_HALTEN, 1, 2)
-		hand = C.Max.position + Vector2(46.0 * seite, -124.0) * absf(C.Max.scale.y)
+		hand = C.Max.position + Vector2(47.0 * seite, -104.0) * absf(C.Max.scale.y)
 		wurf = 0.35  # bis der Arm vorn ist
 		sp.visible = false
 	var runde := func(k: float) -> Vector2:

@@ -70,8 +70,8 @@
   },
   "gehen_hinten": {
    "von": 42,
-   "bilder": 10,
-   "ms": 90,
+   "bilder": 12,
+   "ms": 75,
    "schleife": true,
    "schritt_px": 58
   }

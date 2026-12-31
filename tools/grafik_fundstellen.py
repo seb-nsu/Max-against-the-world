@@ -116,7 +116,9 @@ def main() -> int:
             if n == "walk" and fig not in ("max", "pixel", "schwarze_katze"):   # die Katze läuft per _katze_schleife
                 da = geladen and fig in gehen
             else:
-                da = geladen and (n in IMMER or n in strings)
+                # „X_ein“ spielt CQFigur beim Reden von selbst vor X: Es zählt der Aufruf von X
+                stamm = n.removesuffix("_ein") if n.removesuffix("_ein") in d["animationen"] else n
+                da = geladen and (n in IMMER or n in strings or stamm in strings)
             if schluessel in ZURUECKGESTELLT:
                 (fehler if da else offen).append(f"{schluessel}: zurückgestellt, hat aber eine Fundstelle" if da
                                                  else schluessel)

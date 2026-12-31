@@ -2,31 +2,22 @@ class_name CQW3Kehren
 extends Object
 ## Orakel-Oma kehrt die Scherben des Sparschweins zusammen (W3_KUCH_ORA_0220, Regie „kehrt zusammen“; Sebastian
 ## 29.12.2026). Während Max noch redet (0210), stellt sie das Backblech auf den Herd, holt Handfeger und Kehrblech
-## neben dem Ofen und geht zu den Scherben. Den Satz sagt sie beim Kehren. Danach geht sie zurück, das Häufchen
+## neben dem Ofen und geht zu den Scherben. Den Satz sagt sie beim Kehren: Der erste Zug (kehren_ein) schiebt vier
+## Scherben ins Kehrblech, sie sind Teil ihrer Bilder; danach kehrt sie mit vollem Blech weiter. Ein kleiner Rest
 ## bleibt liegen („Sie hat sie noch nicht weggefegt“, 0740), die Herzscherbe daneben (0745).
-## Das Häufchen steht nach R4 im Raumbild (w3_bg_kueche_orakel_haufen_v01.png, Layout hintergrund_nach).
+## Der Rest steht nach R4 im Raumbild (w3_bg_kueche_orakel_haufen_v02.png, Layout hintergrund_nach).
 
-const SAUBER := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_v02.png")
+const REST := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v02.png")
 const BLECH := preload("res://grafik/props/w3_backblech.png")
 const WAND := preload("res://grafik/props/w3_kehrblech_weg.png")
-const TEILE := preload("res://grafik/props/w3_scherben_einzeln.png")
-## Boden unter den Scherben, die sie zusammenkehrt (ohne Herz und die Scherbe ganz rechts)
-const BODEN := [Rect2(370, 326, 58, 23), Rect2(370, 349, 52, 9)]
+## Boden unter den vier Scherben, die sie beim ersten Zug mitnimmt (rechts daneben liegt noch das Zettelchen)
+const BODEN := Rect2(370, 326, 54, 32)
 const WAND_ORT := Vector2(175, 251)
-const TEIL := Vector2(19, 11)
-## [Ort nach dem Sturz, Ort im Häufchen, Besenstrich]; Reihenfolge wie in w3_scherben_einzeln.png (hinten zuerst)
-const WEGE := [
-	[Vector2(405, 328), Vector2(396, 337), 5],
-	[Vector2(387, 332), Vector2(386, 339), 1],
-	[Vector2(403, 342), Vector2(408, 343), 4],
-	[Vector2(391, 348), Vector2(395, 344), 3],
-	[Vector2(376, 336), Vector2(387, 346), 0],
-	[Vector2(413, 344), Vector2(394, 348), 2],
-]
 ## Blech in ihren Händen, linke obere Ecke in der Zelle des Blatts (blech_ab, Bild 4)
 const BLECH_ZELLE := Vector2(121, 72)
 const AM_OFEN := Vector2(146, 306)  # das Kehrblech in ihrer Hand liegt hier genau auf dem gemalten
-const AN_DEN_SCHERBEN := Vector2(353, 353)
+## Hier liegen die Scherben ihrer Bilder (kehren_ein) genau auf den gemalten; y 356 = Maßstab 1
+const AN_DEN_SCHERBEN := Vector2(353.5, 356)
 const MAX_BEISEITE := Vector2(472, 336)
 const TEMPO := 78.0
 
@@ -138,16 +129,15 @@ static func kehren() -> void:
 	_zusammen(oma)
 
 
+## Mit dem ersten Bild von kehren_ein verschwinden die vier Scherben aus dem Raumbild, sie liegen jetzt in ihrem Bild.
 static func _zusammen(o: CQFigur) -> void:
-	for b: Rect2 in BODEN:
-		_bild(SAUBER, b.position, b)
-	var strich: float = o.get_node("AnimationPlayer").get_animation("kehren").length / 3.0
-	for i in WEGE.size():
-		var s := _bild(TEILE, WEGE[i][0], Rect2(Vector2(i * TEIL.x, 0), TEIL))
-		var t := s.create_tween()
-		t.tween_interval(0.25 + strich * float(WEGE[i][2]))
-		t.tween_property(s, "position:x", WEGE[i][1].x, 0.3)
-		t.parallel().tween_property(s, "offset:y", WEGE[i][1].y - 181.0, 0.3)
+	var ap := o.get_node("AnimationPlayer") as AnimationPlayer
+	for i in 120:
+		if not _da(o) or String(ap.current_animation).begins_with("kehren"):
+			break
+		await o.get_tree().process_frame
+	o.idle_animation = "feger_voll"
+	_bild(REST, BODEN.position, BODEN)
 
 
 ## Mit der Zeile danach (Radio), neben dem Gespräch her
