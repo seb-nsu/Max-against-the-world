@@ -1576,3 +1576,9 @@ Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max 
 - **Nach dem eigenen Abhaken noch einmal alle Bilder einer Figur nebeneinander ansehen.** Der zweite Durchgang über alle 828 Bilder von Max fand noch orange Schuhe, ausgefranste Ärmel beim Benutzen und auf der Treppe, eine Faust ohne Handgelenk am Speer und fleckige Hände beim Gang nach vorn.
 - **Ein Farbfilter bekommt immer einen Bereich.** „Rot wird Orange“ für die goldene Fernbedienung färbte die Schuhe mit.
 - **Zwei halbe Schritte dürfen gleich aussehen.** Auf der Treppe trägt jetzt derselbe Oberkörper wie im Gang beide Schritthälften. Das ist ruhiger als 14 einzeln gezeichnete Pullis.
+
+**Was erst die Szenenfilme gezeigt haben**
+- **Eine allgemeine Bewegung braucht eine allgemeine Hand.** „benutzen“ hatte kurz einen Zeigefinger. In der Einzelansicht sah er gut aus, im Spiel hing das Portalgerät hinter dem ausgestreckten Finger. Jetzt greift die offene Grundhand.
+- **Übergaben auf das Bild legen, nicht auf die Zeit** (`CQFigur.auf_bild()`). Mit einem Timer hielten Max und Zappmann rund 70 ms lang beide eine goldene Fernbedienung.
+- **Zwischen zwei Bewegungen mit demselben Gegenstand darf er nicht verschwinden.** Der Milchkrug war nach dem Melken eine halbe Sekunde weg. Jetzt steht er am Boden, und Max hebt ihn auf (`cq_w1_krug.gd`).
+- **Ein Gegenstand sieht in jeder Bewegung gleich aus.** Der Krug war beim Melken dunkelbraun und danach hell.

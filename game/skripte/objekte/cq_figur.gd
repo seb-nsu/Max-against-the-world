@@ -1340,6 +1340,20 @@ func bild_zeit(anim: String, nr: int) -> float:
 	)
 
 
+## Wartet, bis die laufende Geste ihr Bild nr wirklich zeigt (oder endet). Für Übergaben genauer als ein
+## Timer mit bild_zeit: Sonst halten kurz beide den Gegenstand in der Hand (Runde 4, 1.1.2027).
+func auf_bild(anim: String, nr: int) -> void:
+	if not geste_laeuft or not hat_animation(anim):
+		return
+	var a := (get_node("AnimationPlayer") as AnimationPlayer).get_animation(anim)
+	var erstes := 1 << 30
+	for k in a.track_get_key_count(0):
+		erstes = mini(erstes, int(a.track_get_key_value(0, k)))
+	var sp := get_node("Sprite2D") as Sprite2D
+	while geste_laeuft and sp.frame != erstes + nr:
+		await sp.frame_changed
+
+
 ## Waagrechter Versatz im Bild (nach Blickrichtung), um den die Figur in Sheet-Bild b gegenüber
 ## Sheet-Bild a liegt: so lassen sich zwei Bewegungen aneinanderfügen, deren Posen im Sheet
 ## verschieden ausgerichtet sind (Max liegt nach dem Fall anders als beim Aufstehen).

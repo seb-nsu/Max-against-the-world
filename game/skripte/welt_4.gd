@@ -4145,9 +4145,10 @@ func _goldene_nehmen(blase: String) -> void:
 	if blase != "W4_STUD_ZAP_0390_2" or not mx.hat_animation("goldene_nehmen"):
 		return
 	mx.geste("goldene_nehmen", false)
-	await Spiel.get_tree().create_timer(mx.bild_zeit("goldene_nehmen", 4)).timeout
+	await mx.auf_bild("goldene_nehmen", 4)  # Auf das Bild warten: Sonst halten kurz beide eine Fernbedienung
 	if is_instance_valid(z) and z.geste_laeuft:
 		z.geste_ende()
+		(z.get_node("AnimationPlayer") as AnimationPlayer).advance(0.0)
 
 
 func _sieg() -> void:

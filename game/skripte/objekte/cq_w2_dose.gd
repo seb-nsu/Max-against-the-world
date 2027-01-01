@@ -55,9 +55,10 @@ static func _nehmen() -> void:
 		return
 	if mx and not CQFigur.gesten_aus():
 		mx.geste("dose_nehmen", false)
-		await Spiel.get_tree().create_timer(mx.bild_zeit("dose_nehmen", 4)).timeout
+		await mx.auf_bild("dose_nehmen", 4)
 	if is_instance_valid(f) and f.is_inside_tree():
 		f.idle_animation = _ruhe
 		if not f.is_talking and not f.is_moving:
 			f._play_idle()
+			(f.get_node("AnimationPlayer") as AnimationPlayer).advance(0.0)
 	_ruhe = ""

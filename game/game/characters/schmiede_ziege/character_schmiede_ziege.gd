@@ -86,6 +86,8 @@ func _melken_zeigen(an: bool) -> void:
 	if not an:
 		var stand_auf := is_instance_valid(m) and m.geste_laeuft
 		if stand_auf:
+			if not CQFigur.gesten_aus() and not E.cutscene_skipped:
+				CQW1Krug.hinstellen(m)
 			m.geste_ende()
 		visible = true
 		# Sie schaut weiter dorthin, wohin sie beim Melken schaute; er tritt einen Schritt zurück, damit er nicht in
@@ -94,6 +96,7 @@ func _melken_zeigen(an: bool) -> void:
 			schauen_zu(position.x + 100.0)
 			await m.laufen_zu(position + ABSTAND_DANACH * scale.y, 90.0, "walk", true)
 			m.schauen_zu(position.x)
+			await m.geste("aufheben", true, "", -1, 10)  # Er nimmt den Krug mit (CQW1Krug)
 		return
 	if CQFigur.gesten_aus() or not is_instance_valid(m) or not m.hat_animation("melken"):
 		return
