@@ -1571,3 +1571,8 @@ Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max 
 **PixelLab**
 - **Es ändert keine Stelle, die es nicht als falsch erkennt.** Zwei Versuche an der Schulter des Schmieds kamen unverändert zurück. Kleine Lücken gleich von Hand schließen.
 - **Ein Ablauf mit Gegenstand gelingt besser als einzelne Bilder:** Herr Vier steckt die Kelle weg, hebt die Schale mit beiden Händen und holt die Kelle zurück.
+
+**Zweiter Blick**
+- **Nach dem eigenen Abhaken noch einmal alle Bilder einer Figur nebeneinander ansehen.** Der zweite Durchgang über alle 828 Bilder von Max fand noch orange Schuhe, ausgefranste Ärmel beim Benutzen und auf der Treppe, eine Faust ohne Handgelenk am Speer und fleckige Hände beim Gang nach vorn.
+- **Ein Farbfilter bekommt immer einen Bereich.** „Rot wird Orange“ für die goldene Fernbedienung färbte die Schuhe mit.
+- **Zwei halbe Schritte dürfen gleich aussehen.** Auf der Treppe trägt jetzt derselbe Oberkörper wie im Gang beide Schritthälften. Das ist ruhiger als 14 einzeln gezeichnete Pullis.
