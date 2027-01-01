@@ -702,6 +702,7 @@ func _sack_bereitstellen(opa: CQFigur) -> void:
 	_opa_sack.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_opa_sack.scale = Vector2.ONE * absf(opa.scale.x)
 	_opa_sack.offset = Vector2(0, -20)
+	_opa_sack.modulate = R.current.FINALE_TOENUNG  # wie Opas Blatt, das den Sack danach zeigt
 	_opa_sack.position = SACK_AM_BODEN + Vector2(0, -1)
 	(R.current.get_node_or_null("Props") as Node).add_child(_opa_sack)
 
@@ -748,9 +749,8 @@ func _mehlsack_dazu(blase: String) -> void:
 		if _opa_platz != Vector2.INF and not CQFigur.gesten_aus():
 			opa.schauen_zu(FASSUNG_RECHTS.x - 40.0)
 			opa.geste("mehlsack_heben", false)
-			await Spiel.get_tree().create_timer(2 * 0.12).timeout
-			_sack_weg()
-			await Spiel.get_tree().create_timer(13 * 0.12).timeout
+			_sack_weg()  # ab dem ersten Bild zeigt sein Blatt den Sack
+			await Spiel.get_tree().create_timer(opa.bild_zeit("mehlsack_heben", 17)).timeout
 	_sack_weg()
 	if _opa_platz != Vector2.INF:
 		_in_fassung("res://grafik/props/f_mehlsack_klein.png", FASSUNG_RECHTS)
@@ -1555,7 +1555,7 @@ func _kuchen_szene() -> void:
 
 ## Oma dreht sich zum Couchtisch und schneidet zum Satz „Oma schneidet an“ (Fund B9: vorher schnitt sie mit dem
 ## Rücken zum Kuchen vor Max in die Luft, und schon bei der Ankunft).
-const OMA_AM_KUCHEN := 5.0  # hier liegt das Messer über dem Kuchen, und er bleibt zu sehen
+const OMA_AM_KUCHEN := -7.0  # kleiner Schritt zurück: Das Messer liegt über dem Kuchen statt dahinter
 const MESSER_GENOMMEN := 0.1  # Sekunden nach Beginn von kuchen_schneiden: Es liegt vorher und nachher auf dem Tisch
 const DRITTER_SCHNITT := 2.5
 const MESSER_ABGELEGT := 3.0
@@ -1565,7 +1565,7 @@ func _oma_schneidet() -> void:
 	var oma = C.get_character("Oma")
 	if CQFigur.gesten_aus() or not oma is CQFigur or not oma.is_inside_tree():
 		return
-	await oma.laufen_zu(oma.position + Vector2(OMA_AM_KUCHEN, 0), 90.0)
+	await oma.laufen_zu(oma.position + Vector2(OMA_AM_KUCHEN, 0), 60.0, "walk", true)
 	oma.schauen_zu(oma.position.x + 100.0)
 	oma.geste("kuchen_schneiden", false)
 	_kuchen_ist_angeschnitten()

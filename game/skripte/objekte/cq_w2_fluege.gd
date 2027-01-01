@@ -174,8 +174,8 @@ static func socke_wirbelt() -> void:
 	var wurf := 0.0
 	if C.Max is CQFigur and C.Max.hat_animation("benutzen"):
 		C.Max.schauen_zu(BERG.x)
-		C.Max.geste("benutzen", false, CQFigur.GESTE_HALTEN, 1, 2)
-		hand = C.Max.position + Vector2(47.0 * seite, -104.0) * absf(C.Max.scale.y)
+		C.Max.geste("benutzen", false, CQFigur.GESTE_HALTEN, 1, 4)
+		hand = C.Max.position + Vector2(72.0 * seite, -115.0) * absf(C.Max.scale.y)
 		wurf = 0.35  # bis der Arm vorn ist
 		sp.visible = false
 	var runde := func(k: float) -> Vector2:

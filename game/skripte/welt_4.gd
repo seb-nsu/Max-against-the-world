@@ -2488,10 +2488,10 @@ func _drehbuch_klauen(obj, p: CQFigur, e: CQFigur) -> void:
 	await p.laufen_zu(Vector2(e.position.x + HEFT_ANGELN_X, p.position.y), 60.0, "kriechen")
 	p.schauen_zu(e.position.x)
 	p.geste("drehbuch_angeln", false, CQFigur.GESTE_HALTEN)
-	await zeit.call(p.bild_zeit("drehbuch_angeln", 7) + 0.38)  # zweites Zupfen: das Heft gibt nach
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 9))  # die Pfote zieht es herunter
 	_heft_vom_erzaehler(obj)
 	var heft := _heft_rutscht(p, e)
-	await zeit.call(p.bild_zeit("drehbuch_angeln", 11) - p.bild_zeit("drehbuch_angeln", 7) - 0.38)
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 20) - p.bild_zeit("drehbuch_angeln", 9))
 	if is_instance_valid(heft):
 		heft.queue_free()
 	await zeit.call(0.25)
@@ -3562,9 +3562,8 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 ## „PFFFT“ kommt erst, wenn die Schale aus der Hand ist.
 const WURF_ZEILE := "W4_WERB_MAX_0190"
 const WURF_VORLAUF := 1.5
-const WURF_FLUG := 1.3  # Sekunden vom Ausholen, bis die Schale weg ist
 var _wurf_offen := false
-var _wurf_start := 0
+var _wurf_laeuft := false
 
 
 func _wurf_vorbereiten() -> void:
@@ -3582,8 +3581,9 @@ func _wurf_auf_stichwort() -> void:
 
 func _werfen() -> void:
 	_wurf_offen = false
-	_wurf_start = Time.get_ticks_msec()
-	C.Max.geste("werfen", false)
+	_wurf_laeuft = true
+	await CQW4Werbeset.bombe_werfen()  # bis sie bei Werbepause platzt
+	_wurf_laeuft = false
 
 
 func _wurf_abschliessen() -> void:
@@ -3592,11 +3592,7 @@ func _wurf_abschliessen() -> void:
 		return
 	if _wurf_offen:
 		_werfen()
-	while (
-		C.Max.geste_laeuft
-		and Time.get_ticks_msec() - _wurf_start < WURF_FLUG * 1000
-		and not CQFigur.gesten_aus()
-	):
+	while _wurf_laeuft and not CQFigur.gesten_aus():
 		await E.get_tree().process_frame
 
 
@@ -3821,6 +3817,7 @@ func _angebot() -> void:
 						"W4_STUD_MAX_0070",
 						func(): _bildszene = await CQW4Szenen.albtraum_an(),
 						"W4_STUD_NAR_0100",
+						func(): CQW4Szenen.albtraum_pixel_kommt(_bildszene),
 						"W4_STUD_MAX_0110",
 						func(): await CQW4Szenen.albtraum_pixel(_bildszene),
 						"W4_STUD_PIX_0120",

@@ -8,8 +8,8 @@ const Data := preload("room_testkammer_1_state.gd")
 
 var state: Data = load("res://game/rooms/testkammer_1/room_testkammer_1.tres")
 
-const MAX_X := 172.0  # von hier reicht die Hand unter die Halterung
-const HAND := Vector2(38, -110)  # Hand in „benutzen“ vor Max' Fußpunkt
+const MAX_X := 138.0  # von hier reicht die Hand unter die Halterung
+const HAND := Vector2(72, -115)  # Hand in „benutzen“ (Bild 4) vor Max' Fußpunkt
 
 var _geraet: Sprite2D
 

@@ -1528,3 +1528,24 @@ Sebastian: „prüfst du die animationen mit dem prompt, den ich dir mal gesende
 - **Effekte an das Satzende hängen, nicht an eine feste Zeit** (Blitz im Thronsaal, Werbepause und die Stinkbombe).
 - **In breiten Räumen prüfen, ob die Kamera die Geste überhaupt zeigt.** Der Fächerwedler verneigte sich seit Runde 9 außerhalb des Bildes. Das fiel erst im Szenenfilm auf, nicht im Einzelbild. Erst die Kamera hinfahren, dann die Geste starten (`CQW2Hofstaat`).
 - **Nach einem neuen Skript mit `class_name` das Projekt einmal einlesen** (`godot --headless --path game --import`), sonst scheitern Klick- und Spieltests mit „Identifier not declared“.
+
+## 71. Sechste Runde: 71 Urteile, Hände und der Saum vom Pulli (1. Januar 2027)
+
+Sebastian: „hände sehen noch schlimmer aus“, „warum ist das so schwer eine/zwei hände zu malen?“ und „bei max bitte noch prüfen: der übergang von Pulli zu den beinen“. Verbrauch: 103 von 400 freigegebenen PixelLab-Generierungen. Nächster Vergleich im Prüfablauf gegen den Commit dieser Runde.
+
+**Hände**
+- **Eine schlechte Hand nicht ausbessern, sondern ersetzen.** Eine Hand hat hier rund 12 × 14 Pixel, jeder Finger ist ein bis zwei Pixel breit. Jede Korrektur daran verschiebt einen anderen Finger. Sauber wird es mit einer fertigen Hand aus einem guten Bild (Handrücken, Griff, offen), die an das Ärmelende gesetzt und mit der Gliedmaße gedreht wird.
+- **Zuerst festlegen, welche Hand zu sehen ist.** Max schaut nach rechts, der nahe Arm ist der rechte. Die nahe Hand zeigt den Handrücken. Zeigt ein Bild den Daumen auf der falschen Seite, ist es die falsche Hand, egal wie sauber sie gezeichnet ist.
+- **Nach dem Einsetzen nach losen Hautpunkten suchen.** In neun Zellen lag neben der neuen Hand noch ein Rest der alten (Diskus, Treppe, Speer).
+
+**Kleidung**
+- **Der Saum ist ein Maß, das über alle Bewegungen gleich sein muss:** Bund in derselben Höhe über der Hüfte, darunter eine dunkle Linie, dann die Hose. Ein Skript fand 428 Zellen, in denen Pulli und Hose ohne Linie aneinanderstießen.
+- **Trägt eine Variante dieselbe Bewegung, aus dem neuen Blatt ableiten.** Der Käsemann bekommt Maske und Umhang auf die neuen Max-Bilder gesetzt. Der Umhang reicht dabei hinter dem Körper bis ans Bein, sonst bleibt zwischen Stoff und Hose ein Loch.
+
+**Reden**
+- **Ein Mund, der „sich nicht bewegt“, hat meist nur zwei Stufen oder steht am falschen Ort.** Erst die Lage am Stand messen, dann drei Stufen zeichnen und den Kiefer mitnehmen.
+
+**Szenen**
+- **Wirft oder fängt eine Figur etwas, braucht sie dafür eine eigene Bewegung, und der Gegenstand ist ein eigenes Ding.** Losfliegen und Ankommen hängen am Bild der Bewegung (`frame_changed`), nicht an einer Zeit.
+- **Der Gegenstand am Boden braucht dieselbe Raumtönung wie das Figurenblatt,** das ihn danach zeigt. Der Mehlsack wurde beim Aufheben einen Ton dunkler.
+- **Jede Szene mit allen Varianten der Spielfigur aufnehmen** (mit und ohne Käsemaske). „Max wirft nicht“ galt nur für den Käsemann, dem die Bewegung fehlte.

@@ -24,7 +24,27 @@ const SCHRITT := 155.0 / 1.2  # Schrittlänge im Blatt je Sekunde („gehen“, 
 ## Lage im Blatt, gemessen vom Fußpunkt (Blickrichtung rechts)
 const SCHALE_LIEGT := Vector2(91, -17)  # „ausrutschen“, Bild 0
 const SCHALE_FLIEGT := Vector2(158, -68)  # Bild 7, danach ist sie aus dem Blatt
-const MAX_HAND := Vector2(55, -94)
+const MAX_HAND := Vector2(72, -115)  # „benutzen“, Bild 4
+## Wurf (1.1.2027, Sebastian: „max wirft nicht“, „das Fangen und Werfen sieht noch nicht passend aus“): Lage der Schale
+## in Max' Hand je Bild von „werfen“, danach ist sie los. Der Käsemann hat sie im Blatt selbst in der Hand.
+const WURF_HAND: Array[Vector2] = [
+	Vector2(7, -92), Vector2(-25, -139), Vector2(-56, -162), Vector2(-76, -169), Vector2(-82, -160)
+]
+const WURF_LOS := Vector2(96, -128)  # Bild 5; Käsemann ab Bild 11
+const WURF_LOS_KAESEMANN := Vector2(122, -140)
+## „fangen“: Hände offen vor der Brust ab Bild 2, dann zur Tasche; mit dem letzten Bild steckt sie ein
+const FANG_HAND: Array[Vector2] = [
+	Vector2(36, -124),
+	Vector2(34, -122),
+	Vector2(29, -117),
+	Vector2(27, -112),
+	Vector2(26, -108),
+	Vector2(25, -103),
+	Vector2(25, -97),
+	Vector2(24, -86)
+]
+const BOMBE_BILD := "res://grafik/gegenstaende/bananenschale_stinkbombe.png"
+const BOMBE_PLATZT := Vector2(0, -78)  # vor Werbepauses Bauch, dort steht danach die Stinkwolke
 const MAX_HAND_FLACH := Vector2(49, -106)  # „hand_hinhalten“, Bild 5
 const WER_HAND := Vector2(17, -136)  # „handy_nehmen“, Bild 6
 const WER_ANFLUG := Vector2(87, -150)  # Bild 10: Ab hier fliegt das Handy im Blatt selbst bis in die Hand
@@ -113,6 +133,40 @@ static func _weg_beenden() -> void:
 	_weg = null
 
 
+## Max holt aus und wirft; das Ding liegt ihm bis zum Loslassen in der Hand und fliegt dann im Bogen ins Ziel.
+## Beim Käsemann steckt es schon im Blatt und wird erst beim Loslassen sichtbar.
+static func _max_wirft(
+	ding: Node2D, ziel: Vector2, hoehe: float, dauer: float, drehung: float, anim: String
+) -> void:
+	var mx := C.Max as CQFigur
+	var im_blatt := mx.hat_animation("maske_ab")  # nur der Käsemann hat sie
+	var los := 11 if im_blatt else WURF_HAND.size()
+	ding.visible = not im_blatt
+	mx.geste(anim, false)
+	var erst := mx.sheet_bild(anim, 0)
+	var sp := mx.get_node("Sprite2D") as Sprite2D
+	var mitgehen := _in_der_hand.bind(mx, sp, ding, erst, [] if im_blatt else WURF_HAND)
+	mitgehen.call()
+	sp.frame_changed.connect(mitgehen)
+	while is_instance_valid(ding) and not CQFigur.gesten_aus() and mx.geste_laeuft:
+		if sp.frame - erst >= los:
+			break
+		await sp.frame_changed
+	sp.frame_changed.disconnect(mitgehen)
+	if CQFigur.gesten_aus() or not is_instance_valid(ding):
+		return
+	ding.visible = true
+	ding.position = _punkt(mx, WURF_LOS_KAESEMANN if im_blatt else WURF_LOS)
+	await _bogen(ding, ding.position, ziel, hoehe, dauer, drehung)
+
+
+## Das Ding liegt zu jedem Bild der Bewegung dort, wo die Hand gerade ist.
+static func _in_der_hand(mx: CQFigur, sp: Sprite2D, ding: Node2D, erst: int, lage: Array) -> void:
+	var nr := sp.frame - erst
+	if nr >= 0 and nr < lage.size() and is_instance_valid(ding) and is_instance_valid(mx):
+		ding.position = _punkt(mx, lage[nr])
+
+
 ## Vor „Die gelbe Schale liegt.“: Max wirft sie über den Sessel, sie landet vor dem Podest.
 static func schale_werfen() -> void:
 	var w := werbepause()
@@ -123,17 +177,25 @@ static func schale_werfen() -> void:
 		Spiel.zeile_gesagt.connect(_zur_schale)
 	var gross: float = R.current.skala_bei(BODEN_Y)
 	mx.schauen_zu(w.position.x)
-	mx.geste("benutzen", false)
-	await _warten(mx.bild_zeit("benutzen", 2))
-	if CQFigur.gesten_aus():
-		return
 	_schale = _ding(SCHALE_BILD, gross)
-	_schale.position = _punkt(mx, MAX_HAND)
-	await _warten(0.35)
-	if CQFigur.gesten_aus() or not is_instance_valid(_schale):
-		return
+	_schale.position = _punkt(mx, WURF_HAND[0])
 	var platz := RUTSCHPLATZ + SCHALE_LIEGT * gross
-	await _bogen(_schale, _schale.position, platz, 92.0, 0.85, 1.0)
+	var anim := "werfen_gelb" if mx.hat_animation("werfen_gelb") else "werfen"
+	await _max_wirft(_schale, platz, 70.0, 0.75, 1.0, anim)
+
+
+## Die Stinkbombe fliegt zu Werbepause und platzt vor ihm („PFFFT“ kommt gleich danach).
+static func bombe_werfen() -> void:
+	var w := werbepause()
+	var mx := C.Max as CQFigur
+	if w == null or mx == null:
+		return
+	mx.schauen_zu(w.position.x)
+	var bombe := _ding(BOMBE_BILD, mx.scale.abs().x * 1.3)
+	bombe.position = _punkt(mx, WURF_HAND[0])
+	await _max_wirft(bombe, _punkt(w, BOMBE_PLATZT), 34.0, 0.45, 1.0, "werfen")
+	if is_instance_valid(bombe):
+		bombe.queue_free()
 
 
 ## Zu den drei Blasen des Erzählers: hingehen, ausrutschen, wieder aufs Podest.
@@ -212,14 +274,26 @@ static func _schale_zurueck(von: Vector2, gross: float) -> void:
 	_schale_weg()
 	var schale := _ding(SCHALE_BILD, gross)
 	_schale = schale
-	var flug := 1.15
-	var greifen := mx.bild_zeit("benutzen", 3)
-	_bogen(schale, von, _punkt(mx, MAX_HAND), 130.0, flug, -2.0)
-	await _warten(flug - greifen)
+	const FLUG := 1.15
+	var greifen := mx.bild_zeit("fangen", 2)
+	_bogen(schale, von, _punkt(mx, FANG_HAND[0]), 130.0, FLUG, -2.0)
+	await _warten(FLUG - greifen)
 	if CQFigur.gesten_aus() or not is_instance_valid(schale):
 		return
-	mx.geste("benutzen", false)
-	await _warten(mx.bild_zeit("benutzen", 6))
+	mx.schauen_zu(von.x)
+	mx.geste("fangen", false)
+	var erst := mx.sheet_bild("fangen", 2)
+	var sp := mx.get_node("Sprite2D") as Sprite2D
+	await _warten(greifen)
+	if is_instance_valid(schale):
+		schale.rotation = 0.0
+	var mitgehen := _in_der_hand.bind(mx, sp, schale, erst, FANG_HAND)
+	sp.frame_changed.connect(mitgehen)
+	while is_instance_valid(schale) and not CQFigur.gesten_aus() and mx.geste_laeuft:
+		if sp.frame - erst >= FANG_HAND.size():
+			break
+		await sp.frame_changed
+	sp.frame_changed.disconnect(mitgehen)
 	if is_instance_valid(schale):
 		_schale_weg()
 

@@ -2,7 +2,8 @@ class_name CQW2Blitz
 extends Object
 ## Brennspiegel im Thronsaal (W2_DUEL_NAR_0260; Sebastian 01.01.2027, GIF „Hofkater fällt vom Kissen“): Mit dem
 ## ersten Satz schießt der Lichtstrahl über die Säulen und endet in einem weißen Blitz, mit dem zweiten fällt
-## der Hofkater vom Kissen. Der Strahl startet so spät, dass der Blitz kurz vor dem Sturz kommt.
+## der Hofkater vom Kissen. Der Strahl startet so, dass er genau zum zweiten Satz einschlägt, und der Kater fällt mit
+## dem Blitz (Sebastian: „Zeitversatz zwischen Blitz treffen und Kater-Animation“).
 
 const ZEILE := "W2_DUEL_NAR_0260"
 ## Punkte auf den Säulen, an denen der Strahl abprallt
@@ -11,7 +12,7 @@ const SAEULEN: Array[Vector2] = [
 ]
 const SPIEGEL := Vector2(30, -112)  # Hand mit dem Spiegel vor Max' Fußpunkt
 const TEMPO := 1500.0  # Pixel je Sekunde
-const VORLAUF := 1.7  # so lange vor dem Ende des ersten Satzes geht der Strahl los
+const SCHRECK := 0.08  # Sekunden vom Einschlag bis zum ersten Bild des Sturzes
 
 static var _geschossen := false
 
@@ -44,21 +45,43 @@ static func _zeile(id: String) -> void:
 		# Der Satz steht so lange wie in Spiel.text_ueber_bild()
 		var steht := clampf(TranslationServer.translate(id).length() / 13.0, 1.6, 8.0)
 		var warten := kater.create_tween()
-		warten.tween_interval(maxf(steht - VORLAUF, 0.3))
+		warten.tween_interval(maxf(steht - _dauer(kater), 0.3))
 		warten.tween_callback(_schiessen.bind(kater))
 		return
 	if not _geschossen:  # erster Satz weggeklickt: erst der Blitz, dann der Sturz
-		await kater.get_tree().create_timer(_schiessen(kater)).timeout
-	if is_instance_valid(kater) and kater.hat_animation("faellt"):
-		kater.geste("faellt", false)
+		_schiessen(kater)
 
 
-## Gibt zurück, nach wie vielen Sekunden der Blitz einschlägt.
-static func _schiessen(kater: CQFigur) -> float:
+static func _schiessen(kater: CQFigur) -> void:
 	if _geschossen or not kater.is_inside_tree():
-		return 0.0
+		return
 	_geschossen = true
-	return _strahl(kater)
+	_strahl(kater)
+
+
+static func _faellt(kater: CQFigur) -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(kater) or not kater.hat_animation("faellt"):
+		return
+	kater.geste("faellt", false)
+
+
+static func _punkte(kater: CQFigur) -> PackedVector2Array:
+	var mx := C.Max as CQFigur
+	var links: bool = (mx.get_node("Sprite2D") as Sprite2D).flip_h
+	var von := mx.position + Vector2(-SPIEGEL.x if links else SPIEGEL.x, SPIEGEL.y) * mx.scale.y
+	return weg(von, kater.position + Vector2(0, -74.0) * absf(kater.scale.y))
+
+
+static func _laenge(punkte: PackedVector2Array) -> float:
+	var laenge := 0.0
+	for i in range(1, punkte.size()):
+		laenge += punkte[i].distance_to(punkte[i - 1])
+	return laenge
+
+
+## Sekunden, die der Strahl bis zum Kater braucht
+static func _dauer(kater: CQFigur) -> float:
+	return _laenge(_punkte(kater)) / TEMPO
 
 
 ## Weg des Lichts: Spiegel, jede Säule zwischen Max und Kater, dann knapp über den Kater.
@@ -87,15 +110,9 @@ static func _linie(breite: float, farbe: Color) -> Line2D:
 	return l
 
 
-static func _strahl(kater: CQFigur) -> float:
-	var mx := C.Max as CQFigur
-	var links: bool = (mx.get_node("Sprite2D") as Sprite2D).flip_h
-	var von := mx.position + Vector2(-SPIEGEL.x if links else SPIEGEL.x, SPIEGEL.y) * mx.scale.y
-	var ziel := kater.position + Vector2(0, -74.0) * absf(kater.scale.y)
-	var punkte := weg(von, ziel)
-	var laenge := 0.0
-	for i in range(1, punkte.size()):
-		laenge += punkte[i].distance_to(punkte[i - 1])
+static func _strahl(kater: CQFigur) -> void:
+	var punkte := _punkte(kater)
+	var laenge := _laenge(punkte)
 	var halter := Node2D.new()
 	halter.z_index = 60
 	var schein := _linie(7.0, Color(1.0, 0.92, 0.55, 0.35))
@@ -114,11 +131,11 @@ static func _strahl(kater: CQFigur) -> float:
 		laenge,
 		laenge / TEMPO
 	)
-	t.tween_callback(_blitz.bind(ziel))
+	t.tween_callback(_blitz.bind(punkte[-1]))
+	t.parallel().tween_callback(_faellt.bind(kater)).set_delay(SCHRECK)
 	t.tween_interval(0.25)
 	t.tween_property(halter, "modulate:a", 0.0, 0.45)
 	t.tween_callback(halter.queue_free)
-	return laenge / TEMPO
 
 
 static func _bis(punkte: PackedVector2Array, strecke: float) -> PackedVector2Array:

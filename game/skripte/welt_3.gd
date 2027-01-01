@@ -1263,7 +1263,7 @@ func _schale_kommt() -> void:
 	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 9.0)
 	schale.visible = false
 	props.add_child(schale)
-	var losgelassen := vier.sheet_bild("schale_hinstellen", 7)
+	var losgelassen := vier.sheet_bild("schale_hinstellen", 9)
 	sp.frame_changed.connect(
 		func():
 			if is_instance_valid(schale) and sp.frame == losgelassen:
@@ -1330,7 +1330,7 @@ func _karte_zu_max() -> void:
 	if m != null and karte.visible and not CQFigur.gesten_aus():
 		m.schauen_zu(karte.position.x)
 		var sp := m.get_node("Sprite2D") as Sprite2D
-		var genommen := m.sheet_bild("benutzen", 3)
+		var genommen := m.sheet_bild("benutzen", 4)
 		var weg := func():
 			if is_instance_valid(karte) and sp.frame == genommen:
 				karte.visible = false

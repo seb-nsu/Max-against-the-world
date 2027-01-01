@@ -39,29 +39,32 @@
    ]
   },
   "reden_huefte": {
-   "von": 8,
-   "bilder": 2,
-   "ms": 120,
+   "von": 33,
+   "bilder": 4,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
+    2,
+    3,
+    2,
     1,
+    3,
+    3,
+    2,
     1,
+    2,
+    3,
     1,
+    2,
+    2,
+    3,
+    2,
     1,
+    3,
+    2,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
     0
    ]
   },
@@ -139,5 +142,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (sitcom_mutter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (sitcom_mutter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 33
 }

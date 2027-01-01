@@ -114,8 +114,8 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 ## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
 ## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
 const STAB := "res://grafik/props/w1_zauberstab.png"
-const STAB_IN_DER_HAND := Vector2(58, -197)  # Mitte des Stabs in der ersten Faust, vom Fußpunkt aus (Blattpixel)
-const STAB_DREHUNG := 0.89  # Neigung des Stabs in dieser Faust gegenüber dem Stab-Bild (Bogenmaß)
+const STAB_IN_DER_HAND := Vector2(59, -176)  # Mitte des Stabs in der ersten Faust, vom Fußpunkt aus (Blattpixel)
+const STAB_DREHUNG := 1.46  # Neigung des Stabs in dieser Faust gegenüber dem Stab-Bild (Bogenmaß)
 const STAB_FLUG := 0.77  # elf Schritte à 70 ms: der Stab landet, wenn sich die Hand schließt
 
 

@@ -35,14 +35,16 @@ const DANACH_PIXEL := Vector2(118, 330)
 const ALB_MAX := Vector2(156, 160)
 const ALB_TV := Vector2(454, 152)
 const ALB_BILDER := 22
-const ALB_TAKT := 0.34
+const ALB_TAKT := 0.24  # 1.1.2027: vorher 0,34, das Zuwachsen zog sich
 const ALB_MAX_PLATZ := Vector2(206, 316)  # für die Sprechblase über dem Sitzenden
-const ALB_PIXEL_PLATZ := Vector2(308, 318)  # der Stoff im Maul reicht bis ans Polster
-const ALB_PIXEL_VON := Vector2(470, 330)  # hier läuft er ins Bild
+const ALB_PIXEL_PLATZ := Vector2(297, 318)  # der Stoff im Maul reicht bis ins Polster
+const ALB_PIXEL_VON := Vector2(700, 334)  # rechts außerhalb des Bilds, von dort kommt er gelaufen
+const ALB_PIXEL_WARTET := 1.6  # so lange hört man Max zuerst allein zu
 const ALB_NACHT := Color(0.74, 0.63, 0.78)  # Pixel im Licht des Albtraums
 
 var _fertig := false
 var _eile := false
+var _pixel_da := false
 var _vorher := {}
 var _max_bild: Sprite2D
 var _tv: Sprite2D
@@ -381,7 +383,7 @@ static func albtraum_an() -> CQW4Szenen:
 
 
 func _wachsen() -> void:
-	if not await _warte(0.9):
+	if not await _warte(0.5):
 		return
 	for i in ALB_BILDER:
 		_max_bild.frame = i
@@ -392,21 +394,37 @@ func _wachsen() -> void:
 	_fertig = true
 
 
-## Pixel kommt an das Sofa und zieht am Hoodie (Geste zu STUD_PIX_0120).
+## Zu Max' Satz („Ich kann nicht aufstehen.“): Pixel läuft von rechts ins Bild, statt danach mitten im Zimmer zu
+## erscheinen (Sebastian 1.1.2027).
+static func albtraum_pixel_kommt(n: CQW4Szenen) -> void:
+	if is_instance_valid(n) and not CQFigur.gesten_aus() and await n._warte(ALB_PIXEL_WARTET):
+		n._pixel_laeuft()
+
+
+func _pixel_laeuft() -> void:
+	var pixel = C.get_character("Pixel")
+	if _vorher.has("pixel") or not (pixel is CQFigur) or not pixel.is_inside_tree():
+		return
+	_merken(pixel, "pixel", position + ALB_PIXEL_VON)
+	pixel.z_index = z_index + 1
+	pixel.modulate = ALB_NACHT
+	pixel.schauen_zu(pixel.position.x - 50.0)
+	await pixel.laufen_zu(position + ALB_PIXEL_PLATZ, 165.0)
+	_pixel_da = true
+
+
+## Vor Pixels Satz: warten, bis er am Sofa ist; er zieht mit der Geste zu STUD_PIX_0120.
 static func albtraum_pixel(n: CQW4Szenen) -> void:
 	if not is_instance_valid(n) or CQFigur.gesten_aus():
 		return
 	n._eile = true
-	while is_instance_valid(n) and not n._fertig and not CQFigur.gesten_aus():
+	n._pixel_laeuft()
+	while (
+		is_instance_valid(n)
+		and not (n._fertig and (n._pixel_da or not n._vorher.has("pixel")))
+		and not CQFigur.gesten_aus()
+	):
 		await n.get_tree().process_frame
-	var pixel = C.get_character("Pixel")
-	if not is_instance_valid(n) or not (pixel is CQFigur) or not pixel.is_inside_tree():
-		return
-	n._merken(pixel, "pixel", n.position + ALB_PIXEL_VON)
-	pixel.z_index = n.z_index + 1
-	pixel.modulate = ALB_NACHT
-	pixel.schauen_zu(pixel.position.x - 50.0)
-	await pixel.laufen_zu(n.position + ALB_PIXEL_PLATZ, 150.0)
 
 
 ## „Schnitt.“: harter Schnitt zurück ins Studio, alle stehen wieder an ihrem Platz.

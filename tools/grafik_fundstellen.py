@@ -59,7 +59,8 @@ ZURUECKGESTELLT = {
     "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
                         "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
-    "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
+    # morphaeus/fangen ist abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64). Der Name
+    # steht hier nicht mehr, weil seit dem 01.01.2027 Max eine Bewegung „fangen“ hat (cq_w4_werbeset.gd).
     "deckert/walk": "Deckert geht im Skript nirgends hin",
     "schmidt/walk": "Schmidt geht im Skript nirgends hin",
     "kalle_ohne_laptop/idle": "Stand ohne Laptop ist nur die Quelle der Gesten im Kalle-Blatt",

@@ -29,7 +29,8 @@ import kaesemann as K  # noqa: E402
 # diskus und hinsetzen (24.12.2026, PR 181) macht der Käsemann im Spiel nie; Sebastian: nur nachziehen, was vorkommt.
 # lichtroehre_schwingen (26.12.2026): der Käsemann hat seit der siebten Nacharbeit eigene Bilder (18 statt der von Max),
 # Maske in jedem Bild vergrößert angesehen.
-NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_schwingen")
+# werfen (01.01.2027): Max wirft seit heute eine Schale aus der Hand, der Käsemann holt seine Banane aus der Tasche.
+NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_schwingen", "werfen")
 # Ab dieser Bildnummer hat der Käsemann eigene Zwischenbilder (30.12.2026, PixelLab), der Vergleich mit Max passt dort
 # nicht. Alle neun Bilder vergrößert angesehen.
 EIGENE_AB = {"aufheben": 8}

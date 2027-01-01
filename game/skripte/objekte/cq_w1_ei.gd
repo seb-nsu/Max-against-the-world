@@ -2,10 +2,12 @@ class_name CQW1Ei
 extends Object
 ## Smaugi schiebt das Drachenei mit dem Federwedel vor („Nimm das Ei. Es war nie meins.“, W1_SMAU_SMA_0620;
 ## Sebastians GIF vom 01.01.2027). Die Figur hat das Ei nicht im Blatt: Es ist ein eigenes Bild und folgt den
-## Bildern der Bewegung, damit es danach liegen bleibt, bis Max es einsteckt.
+## Bildern der Bewegung, damit es danach liegen bleibt, bis Max es einsteckt. Vorher legt Smaugi den Wedel weg, holt
+## das Ei mit der Pfote hinter sich hervor und stellt es auf den Boden („ei_holen“, dort ist es noch im Blatt).
 
 const BILD := "res://grafik/props/w1_smaugi_ei.png"
 const GESTE := "ei_vorschieben"
+const HOLEN := "ei_holen"
 ## Ab diesem Bild der Bewegung: [Ausschnitt im Blatt des Eis, Abstand vor Smaugis Fußpunkt]
 const WEG := {
 	0: [0, 138.0],
@@ -19,7 +21,6 @@ const WEG := {
 	15: [5, 159.0]
 }
 const BODEN := -5.0
-const HINTER_DEM_BAUCH := 62.0  # hier ist das Ei noch ganz verdeckt
 const PLATZ_FUER_MAX := 236.0  # so weit tritt Max zurück, damit das Ei zwischen den beiden Platz hat
 
 static var _ei: Sprite2D = null
@@ -54,25 +55,15 @@ static func holen() -> void:
 	f.get_parent().add_child(_ei)
 	f.get_parent().move_child(_ei, f.get_index())
 	_ei.z_index = f.z_index
-	_setzen(f, HINTER_DEM_BAUCH)
-	var t := _ei.create_tween()
-	(
-		t
-		. tween_method(
-			func(k: float) -> void:
-				if is_instance_valid(f) and is_instance_valid(_ei):
-					_setzen(f, lerpf(HINTER_DEM_BAUCH, WEG[0][1], k))
-					_ei.rotation = sin(k * TAU * 1.5) * 0.09 * (1.0 - k),
-			0.0,
-			1.0,
-			0.7
-		)
-		. set_trans(Tween.TRANS_SINE)
-		. set_ease(Tween.EASE_OUT)
-	)
+	_setzen(f, WEG[0][1])
+	_ei.visible = false
+	var ei := _ei
+	await f.geste(HOLEN)
+	if CQFigur.gesten_aus() or not is_instance_valid(ei) or ei != _ei or not is_instance_valid(f):
+		return
+	_ei.visible = true  # steht genau dort, wo das Blatt es abgestellt hat
 	var sp := f.get_node("Sprite2D") as Sprite2D
 	sp.frame_changed.connect(_mitgehen.bind(f, sp, _ei))
-	await t.finished
 
 
 static func _max_macht_platz(f: CQFigur) -> void:
