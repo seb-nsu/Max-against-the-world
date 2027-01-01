@@ -17,8 +17,8 @@
    ]
   },
   "talk": {
-   "von": 4,
-   "bilder": 6,
+   "von": 15,
+   "bilder": 18,
    "ms": 110,
    "schleife": true,
    "folge": [
@@ -41,7 +41,47 @@
     0,
     1,
     2,
-    1
+    1,
+    8,
+    7,
+    6,
+    10,
+    11,
+    11,
+    10,
+    9,
+    7,
+    8,
+    8,
+    6,
+    10,
+    9,
+    11,
+    10,
+    6,
+    7,
+    8,
+    7,
+    14,
+    13,
+    12,
+    16,
+    17,
+    17,
+    16,
+    15,
+    13,
+    14,
+    14,
+    12,
+    16,
+    15,
+    17,
+    16,
+    12,
+    13,
+    14,
+    13
    ]
   },
   "tuscheln": {
@@ -80,5 +120,6 @@
    ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (flamingos) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (flamingos) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 15
 }

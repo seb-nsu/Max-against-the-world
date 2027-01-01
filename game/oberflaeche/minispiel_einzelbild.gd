@@ -17,7 +17,7 @@ const AUSSCHNITT := Rect2(66, 76, 520, 270)
 const ARBEITER := Vector2(535, 306)
 const LAUFBAND := Rect2(345, 170, 145, 76)
 ## Bewegung und Bild des Arbeiters je Einzelbild
-const POSE := [["idle", 0], ["hebel", 14], ["hebel", 24], ["idle", 2]]
+const POSE := [["idle", 0], ["hebel", 10], ["hebel", 18], ["idle", 2]]
 
 var _fenster: Panel
 

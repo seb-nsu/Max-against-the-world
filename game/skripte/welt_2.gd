@@ -1390,6 +1390,7 @@ func _duell_pruefen() -> void:
 		and Zustand.ist("W2_DUELL_WUNDER")
 	):
 		return
+	await _sobek_kommt_an()
 	_hofstaat_verneigt_sich()  # neben dem Satz
 	await _szene(
 		[
@@ -1405,6 +1406,16 @@ func _duell_pruefen() -> void:
 	Spiel.figur_hier("Hofkater", false)
 	if Zustand.geloest("R2a"):
 		await _audienz()
+
+
+## Sobek kriecht erst zu Ende, bevor er sich verbeugt: Die Geste brach sonst den Gang ab, und er glitt liegend durch
+## den Saal (Runde 1.1.2027).
+func _sobek_kommt_an() -> void:
+	if CQFigur.gesten_aus() or not R.current.has_character("Sobek"):
+		return
+	var sobek := C.get_character("Sobek") as CQFigur
+	while is_instance_valid(sobek) and sobek.laeuft_gerade() and not CQFigur.gesten_aus():
+		await R.get_tree().process_frame
 
 
 ## W2_DUEL_NAR_0280: Sobek verbeugt sich laut Gestentabelle, Schreiber und Fächerwedler senken den Kopf (Runde 9, B36)

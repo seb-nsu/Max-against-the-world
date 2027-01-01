@@ -39,9 +39,9 @@
    ]
   },
   "walk": {
-   "von": 10,
-   "bilder": 12,
-   "ms": 95,
+   "von": 36,
+   "bilder": 16,
+   "ms": 72,
    "schleife": true,
    "schritt_px": 125
   },
@@ -62,11 +62,12 @@
    ]
   },
   "gehen": {
-   "von": 24,
-   "bilder": 12,
-   "ms": 95,
+   "von": 36,
+   "bilder": 16,
+   "ms": 72,
    "schleife": true,
    "schritt_px": 125
   }
- }
+ },
+ "spalten": 36
 }

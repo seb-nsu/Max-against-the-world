@@ -119,7 +119,7 @@ func _landung() -> void:
 	if _max_gesten():
 		await _max_pose("")
 		C.Max.geste("fallen", false, CQFigur.GESTE_HALTEN)
-		fall = maxf(0.3, C.Max.bild_zeit("fallen", 3))  # Bild 3: Aufprall
+		fall = maxf(0.3, C.Max.bild_zeit("fallen", 4))  # Bild 4: Aufprall
 	var t := create_tween()
 	t.tween_property(C.Max, "position", _ziel_max, fall).set_trans(Tween.TRANS_QUAD).set_ease(
 		Tween.EASE_IN

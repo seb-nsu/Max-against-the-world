@@ -497,7 +497,7 @@ zappmanns_studio:
     - {art: ausschnitt, rect: [245, 127, 33, 26], bewegung: stoerung, pause: [3, 8], dauer: 0.4}
     - {art: glitzern, bereich: [240, 172, 170, 40]}   # Glanz auf dem Goldsofa
     - {art: bild, bild: 'res://grafik/ambiente/w4_publikum_jubel.png', bilder: 2, pos: [573, 252], fps: 3, sonst: W4_APPLAUS_AUS}   # Publikum jubelt, solange der Applaus an ist (Gemini-Bild 5.12., nur die Silhouetten)
-    - {art: bild, bild: 'res://grafik/ambiente/w4_band_klatscht.png', bilder: 2, pos: [482, 140], fps: 4, sonst: W4_APPLAUS_AUS}   # W4-B38: die Band klatscht mit (tools/nacharbeit/band_klatscht.py)
+    - {art: bild, bild: 'res://grafik/ambiente/w4_band_klatscht.png', bilder: 2, pos: [502, 180], fps: 4, sonst: W4_APPLAUS_AUS}   # W4-B38: die Band klatscht mit (tools/nacharbeit/band_klatscht.py)
   hintergrund_nach:
     W4_APPLAUS_AUS: res://grafik/hintergruende/w4_bg_zappmanns_studio_applaus_aus_v01.png
     W4_QUOTE_ROT: res://grafik/hintergruende/w4_bg_zappmanns_studio_quote_rot_v01.png

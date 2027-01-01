@@ -169,6 +169,9 @@ func einfrieren(an: bool, ausser: Array = []) -> void:
 		if ap == null:
 			continue
 		if an and ap.is_playing():
+			# nicht mitten im Blinzeln anhalten: Max stand die ganze Pause mit geschlossenen Augen da (1.1.2027)
+			if ap.current_animation == c.get("idle_animation"):
+				ap.seek(0.0, true)
 			ap.pause()
 		elif not an and not ap.is_playing() and ap.assigned_animation != "":
 			ap.play()

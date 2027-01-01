@@ -853,21 +853,10 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_genre_zeilen.append_array(_genre_anwenden(GENRE.get(rid, "")))
 
 
-## Comic-Kanal (W4-G7): Max (auch als Käsemann) und Pixel mit Kontur und Rasterpunkten per Shader;
-## beim ersten Mal läuft eine Welle aus Rasterpunkten über das Bild (W4-B40). Sonst Shader aus.
+## Comic-Kanal (W4-B40): beim ersten Mal läuft eine Welle aus Rasterpunkten über das Bild. Den Figuren-Shader mit
+## dicker Kontur und Rasterpunkten (W4-G7) gibt es seit 1.1.2027 nicht mehr: Max war damit viel dunkler als alle
+## anderen im Raum, seine Augen verschwanden, und Pixel hatte einen schwarzen Rand.
 func _comic_look(an: bool) -> void:
-	var mat: ShaderMaterial = null
-	if an:
-		mat = ShaderMaterial.new()
-		mat.shader = load("res://shader/comic_figur.gdshader")
-	for sn in ["Max", "Pixel"]:
-		var c = C.get_character(sn)
-		if not is_instance_valid(c):
-			continue
-		for teil in ["Sprite2D", "Pose"]:
-			var sp := c.get_node_or_null(teil) as CanvasItem
-			if sp:
-				sp.material = mat
 	if an and _einmal("W4_COMIC_LOOK_GESEHEN") and not Spiel.testmodus:
 		_comic_welle()
 
@@ -2452,9 +2441,9 @@ func benutzen_drehbuch(obj, _x) -> bool:
 	await _szene(
 		[
 			"W4_VERH_PIX_0200",
-			_drehbuch_stibitzen.bind(obj),
+			_drehbuch_diebstahl.bind(obj),
 			"W4_VERH_ERZ_0210",
-			_drehbuch_ablegen,
+			_drehbuch_liegt_da,
 			"W4_VERH_PIX_0220",
 			"W4_VERH_MAX_0230"
 		]
@@ -2469,68 +2458,99 @@ func benutzen_drehbuch(obj, _x) -> bool:
 	return true
 
 
-## Zu „Die Katze nähert sich dem Skript“ schleicht Pixel los und nimmt das Heft ins Maul; ab da liegt es nicht
-## mehr beim Erzähler. Der sucht es erst am Ende seines Satzes („Der Erzähler ist … Moment.“, gesten_welt_4.gd).
+## Während der Erzähler „Die Katze nähert sich dem Skript …“ erzählt, angelt Pixel ihm das Heft mit der Pfote unter
+## dem Arm heraus, trägt es hinter Max und legt es vor sich hin. Der Erzähler sucht es erst am Ende seines Satzes
+## („Moment.“, gesten_welt_4.gd). Runde 1.1.2027: vorher fiel es von selbst herunter, und Pixel saß bis zum Vorlesen
+## mit dem Heft im Maul vor ihm.
 const HEFT_BILD := "res://grafik/props/drehbuch_heft.png"
-const HEFT_IM_MAUL := 1.4  # Sekunden bis zu dem Bild, in dem er zubeißt
 const HEFT_IN_DER_HAND := 64  # Blattbild, ab dem der Erzähler es beim Aufheben (drehbuch_zurueck) selbst hält
+const HEFT_ANGELN_X := -58.0  # Platz links vom Erzähler, von dem aus die Pfote ans Heft reicht
+const HEFT_WEG_X := 112.0  # so weit trägt er es weg
+
+var _heft_unterwegs := false
 
 
-func _drehbuch_stibitzen(obj) -> void:
-	var p = C.get_character("Pixel")
-	if CQFigur.gesten_aus() or not p is CQFigur or not p.is_inside_tree():
+## Nicht abwarten: läuft neben dem Satz des Erzählers her, _drehbuch_liegt_da() wartet auf das Ende.
+func _drehbuch_diebstahl(obj) -> void:
+	var p := C.get_character("Pixel") as CQFigur
+	var e := C.get_character("Erzaehler") as CQFigur
+	if CQFigur.gesten_aus() or p == null or e == null or not p.is_inside_tree():
+		_heft_vom_erzaehler(obj)
 		return
-	p.geste("drehbuch_stibitzen", false, CQFigur.GESTE_HALTEN)
-	await p.get_tree().create_timer(HEFT_IM_MAUL - 0.6).timeout
-	if is_instance_valid(obj) and obj is PopochiuProp:
-		obj.hide()
-	var heft := _heft_rutscht(p)
-	_erzaehler_heft(false)
-	await p.get_tree().create_timer(0.6).timeout
+	_heft_unterwegs = true
+	_drehbuch_klauen(obj, p, e)
+
+
+func _drehbuch_klauen(obj, p: CQFigur, e: CQFigur) -> void:
+	var zeit := func(s: float) -> void: await p.get_tree().create_timer(s).timeout
+	await zeit.call(0.5)
+	await p.laufen_zu(Vector2(e.position.x + HEFT_ANGELN_X, p.position.y), 60.0, "kriechen")
+	p.schauen_zu(e.position.x)
+	p.geste("drehbuch_angeln", false, CQFigur.GESTE_HALTEN)
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 7) + 0.38)  # zweites Zupfen: das Heft gibt nach
+	_heft_vom_erzaehler(obj)
+	var heft := _heft_rutscht(p, e)
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 11) - p.bild_zeit("drehbuch_angeln", 7) - 0.38)
 	if is_instance_valid(heft):
 		heft.queue_free()
+	await zeit.call(0.25)
+	p.geste_ende()
+	await p.laufen_zu(p.position - Vector2(HEFT_WEG_X, 0), 92.0, "drehbuch_tragen")
+	p.schauen_zu(e.position.x)
+	p.geste("drehbuch_hinlegen", false, CQFigur.GESTE_HALTEN)
+	await zeit.call(p.bild_zeit("drehbuch_hinlegen", 2))
+	_heft_vor_die_pfoten(p)
+	await zeit.call(0.8)
+	_heft_unterwegs = false
 
 
-## Das Heft rutscht dem Erzähler unter dem Arm heraus und landet flach vor Pixels Nase (Runde 9, C134)
-func _heft_rutscht(p: CQFigur) -> Sprite2D:
-	var e := C.get_character("Erzaehler") as CQFigur
-	if e == null or not e.is_inside_tree():
-		return null
+func _heft_vom_erzaehler(obj) -> void:
+	if is_instance_valid(obj) and obj is PopochiuProp:
+		obj.hide()
+	_erzaehler_heft(false)
+
+
+func _heft_neu(p: CQFigur) -> Sprite2D:
 	var heft := Sprite2D.new()
 	heft.texture = load(HEFT_BILD)
 	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	heft.scale = e.scale.abs()
+	heft.scale = p.scale.abs()
 	heft.z_index = 1
-	heft.position = e.position + Vector2(1.0, -62.0) * e.scale.abs()
 	R.current.add_child(heft)
+	return heft
+
+
+## Platz des liegenden Hefts vor Pixels Nase
+func _heft_platz(p: CQFigur) -> Vector2:
 	var links := (p.get_node("Sprite2D") as Sprite2D).flip_h
-	var ziel := p.position + Vector2(-44.0 if links else 44.0, -5.0) * p.scale.abs()
+	return (p.position + Vector2(-56.0 if links else 56.0, -5.0) * p.scale.abs()).round()
+
+
+## Das Heft rutscht dem Erzähler unter dem Arm heraus und landet flach vor Pixels Nase (Runde 9, C134)
+func _heft_rutscht(p: CQFigur, e: CQFigur) -> Sprite2D:
+	var heft := _heft_neu(p)
+	heft.position = e.position + Vector2(1.0, -62.0) * e.scale.abs()
+	var ziel := _heft_platz(p)
 	var t := heft.create_tween().set_parallel()
 	t.tween_property(heft, "position:x", ziel.x, 0.38)
 	t.tween_property(heft, "position:y", ziel.y, 0.38).set_ease(Tween.EASE_IN).set_trans(
 		Tween.TRANS_QUAD
 	)
-	t.tween_property(heft, "scale", heft.scale * Vector2(0.9, 0.4), 0.12).set_delay(0.26)
+	t.tween_property(heft, "scale", heft.scale * Vector2(1.0, 0.4), 0.12).set_delay(0.26)
 	return heft
 
 
-## Er legt das Heft vor sich ab und liest daraus vor.
-func _drehbuch_ablegen() -> void:
-	var p = C.get_character("Pixel")
-	if CQFigur.gesten_aus() or not p is CQFigur or not p.is_inside_tree():
-		return
-	p.geste_ende()
-	var heft := Sprite2D.new()
-	heft.texture = load(HEFT_BILD)
-	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	heft.scale = p.scale.abs() * Vector2(0.9, 0.4)
-	heft.position = (
-		(p.position + Vector2(-42.0 if (p.get_node("Sprite2D") as Sprite2D).flip_h else 42.0, -6.0))
-		. round()
-	)
-	heft.z_index = p.z_index
-	R.current.add_child(heft)
-	_heft_liegt = heft
+func _heft_vor_die_pfoten(p: CQFigur) -> void:
+	_heft_liegt = _heft_neu(p)
+	_heft_liegt.scale *= Vector2(1.0, 0.4)
+	_heft_liegt.position = _heft_platz(p)
+
+
+## Vor dem Vorlesen: warten, bis Pixel das Heft abgelegt hat (der Satz kann schneller weggeklickt sein).
+func _drehbuch_liegt_da() -> void:
+	while _heft_unterwegs and is_instance_valid(R.current) and not CQFigur.gesten_aus():
+		await R.get_tree().process_frame
+	_heft_unterwegs = false
 
 
 var _heft_liegt: Sprite2D
@@ -2543,8 +2563,11 @@ func _erzaehler_heft(da: bool) -> void:
 		e.idle_animation = "idle" if da else "stand_ohne_heft"
 		e.talk_animation = "talk" if da else "talk_ohne_heft"
 		# sofort umschalten, sonst steckt das Heft noch unter dem Arm, während es schon fällt (30.12.2026)
-		if e.is_inside_tree() and not e.is_talking and not e.is_moving:
-			e._play_idle()
+		if e.is_inside_tree() and not e.is_moving:
+			if e.is_talking:
+				e._play_talk()
+			else:
+				e._play_idle()
 
 
 func _erzaehler_heft_gleich() -> void:

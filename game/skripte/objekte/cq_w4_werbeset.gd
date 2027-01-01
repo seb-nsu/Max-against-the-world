@@ -20,13 +20,14 @@ const TASTE_BODEN := Vector2(790, 312)
 const TASTE_ZIEL := Vector2(985, 331)  # Prop „TasteSendersuchlauf“ am rechten Ende der Comic-Panels
 const SCHALE_BILD := "res://grafik/props/w4_bananenschale.png"
 const HANDY_BILD := "res://grafik/props/w4_handy.png"
-const SCHRITT := 78.0 / 0.624  # Schrittlänge im Blatt je Sekunde („gehen“, 12 Bilder zu 52 ms)
+const SCHRITT := 155.0 / 1.2  # Schrittlänge im Blatt je Sekunde („gehen“, 25 Bilder zu 48 ms)
 ## Lage im Blatt, gemessen vom Fußpunkt (Blickrichtung rechts)
 const SCHALE_LIEGT := Vector2(91, -17)  # „ausrutschen“, Bild 0
 const SCHALE_FLIEGT := Vector2(158, -68)  # Bild 7, danach ist sie aus dem Blatt
 const MAX_HAND := Vector2(55, -94)
 const MAX_HAND_FLACH := Vector2(49, -106)  # „hand_hinhalten“, Bild 5
 const WER_HAND := Vector2(17, -136)  # „handy_nehmen“, Bild 6
+const WER_ANFLUG := Vector2(87, -150)  # Bild 10: Ab hier fliegt das Handy im Blatt selbst bis in die Hand
 
 static var _schale: Sprite2D = null
 static var _weg: Tween = null
@@ -388,7 +389,7 @@ static func handy(blase: String) -> void:
 	var flach := mx.hat_animation("hand_hinhalten")
 	var geste := "hand_hinhalten" if flach else "benutzen"
 	var lage := MAX_HAND_FLACH if flach else MAX_HAND
-	var da := w.bild_zeit("handy_nehmen", 6)  # ab hier hält er es
+	var da := w.bild_zeit("handy_nehmen", 10)  # ab hier zeigt sein Blatt das Handy im Anflug
 	const FLUG := 0.6
 	await _warten(0.45)
 	mx.schauen_zu(w.position.x)
@@ -403,17 +404,17 @@ static func handy(blase: String) -> void:
 	if CQFigur.gesten_aus() or not is_instance_valid(w):
 		ding.queue_free()
 		return
-	await _bogen(ding, ding.position, _punkt(w, WER_HAND), 46.0, FLUG, 1.0)
+	await _bogen(ding, ding.position, _punkt(w, WER_ANFLUG), 30.0, FLUG, 1.0)
 	ding.visible = false
-	# zurück: Bild 9 (leere Hand) kommt nach dem Lesen ein zweites Mal
-	var los := _letzte_zeit(w, "handy_nehmen", 6)
+	# zurück: Bild 10 (Handy verlässt das Blatt) kommt nach dem Lesen ein zweites Mal
+	var los := _letzte_zeit(w, "handy_nehmen", 10)
 	await _warten(los - da)
 	if CQFigur.gesten_aus() or not is_instance_valid(w) or not w.geste_laeuft:
 		ding.queue_free()
 		return
 	mx.geste(geste, false)
 	ding.visible = true
-	await _bogen(ding, _punkt(w, WER_HAND), _punkt(mx, lage), 46.0, FLUG, -1.0)
+	await _bogen(ding, _punkt(w, WER_ANFLUG), _punkt(mx, lage), 30.0, FLUG, -1.0)
 	await _warten(0.45)
 	ding.queue_free()
 	if is_instance_valid(mx) and mx.geste_laeuft and not mx.is_talking:

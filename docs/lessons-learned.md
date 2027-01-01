@@ -1483,3 +1483,25 @@ Sebastian hat 105 Bewegungen mit „passt nicht“ bewertet, dazu drei Fragen ge
 - **Neue Zellen so sortieren, dass sich wiederholen lässt, was gebaut wurde:** je Figur ein Bauskript von einem festen Stand aus, danach `tools/nacharbeit/pruefung_3112.py --sammeln`.
 - **Für die Ansicht jeden geänderten Satz im Raum aufnehmen** (71 Gesten, 31 Redebilder in acht Minuten bei vier Läufen gleichzeitig) und nur das Auffällige vergrößern.
 - **Der Klicktest wartet jetzt, bis ein Ablauf ganz zu Ende ist (`Spiel.ablauf_offen()`).** Nach dem Umschalten zählte `in_szene` zwischen dem Satz des Erzählers und der Ankunftsszene null, und der Test klickte auf langsamen Rechnern in diese Lücke. Das war auch der Grund für das gelegentliche Scheitern bei „klick @kommissar“.
+
+## 69. Vierte Runde: 59 Urteile, ein Gesicht für Max (1. Januar 2027)
+
+Sebastian: „machmal glaube ich, dass sich das gesicht zu arg ändert“ und „Die Maske sieht besser aus, passt aber in den Bewegungen immer noch nicht, heißt sie bewegt sich nicht korrekt mit.“ Dazu 59 Kommentare. Verbrauch: rund 97 von 400 freigegebenen PixelLab-Generierungen.
+
+**Figuren**
+- **Ein Kopf für alle Bewegungen.** Bilder aus PixelLab bringen jedes Mal ein leicht anderes Gesicht mit. Den Kopf aus dem Stand nehmen, an der Lage des alten Kopfs ausrichten und den ganzen Kopf ersetzen, nicht nur Auge oder Mund. Reste alter Umrisse verraten sonst den Tausch.
+- **Maske und Hut zusammen mit dem Kopf einsetzen,** nie einzeln über ein fertiges Bild legen. Dann geht die Maske von selbst mit. Was schon richtig saß (Ruhe, Gang, Gähnen), bleibt unangetastet, sonst gehen Blinzeln und Gähnen verloren.
+- **Gegenstände in der Hand aus dem Inventarbild ableiten.** Scheibe, Platte, Teller und goldene Fernbedienung haben dann in jedem Bild dieselben Farben.
+- **Gruppen reden reihum.** Die drei Flamingos haben je Sprecher einen Block aus sechs Redebildern. `tools/mund_kurve.py` schreibt daraus sechs Atemlagen, und das Spiel wechselt zur Stimme durch.
+
+**Szenen**
+- **Läuft eine Figur noch, darf keine Geste beginnen.** Sobek glitt über den Boden, weil die Verbeugung mitten in seinem Gang startete. Erst ankommen lassen (`_sobek_kommt_an`).
+- **Ein Shader nur für die Hauptfiguren fällt auf.** Im Comic-Kanal hatten Max und Pixel dicke Konturen und Rasterpunkte, alle anderen nicht. Sie wirkten zu dunkel, und die Augen verschwanden.
+- **Beim Anhalten nicht auf dem Blinzelbild stehen bleiben.** In der Studiopause stand Max die ganze Zeit mit geschlossenen Augen da. `CQRaum.einfrieren` springt jetzt vorher auf das erste Ruhebild.
+- **Wechselt eine Figur mitten im Satz ihre Redebewegung, muss die neue sofort starten.** Der Erzähler hielt das Heft noch, als Pixel schon damit weglief (`_erzaehler_heft`).
+- **Silhouetten im Hintergrund vergrößert und aufgehellt prüfen.** Die klatschenden Arme der Band hingen 40 Pixel zu hoch und sahen wie fliegende Trommelstöcke aus.
+
+**Technik**
+- **Prüffilme in 1280×720 aufnehmen, nicht in 640×360.** Im Spiel stehen Figuren oft auf 85 Prozent. In 640×360 fallen dann ganze Pixelzeilen weg, und zwar je nach Atembild andere: Mund und Augenweiß verschwanden und kamen wieder. Im Spielfenster (doppelte Größe) passiert das nicht. Ein Teil des Eindrucks „das Gesicht ändert sich“ kam aus diesen Filmen.
+- **Auch Minispiele zählen Bilder aus den Figurenblättern** (`POSE` in `minispiel_einzelbild.gd`). Nach neuen Zellen alle `figur_bild(` und `bild_zeit(` durchsehen.
+- **Zweimal derselbe Funktionsname legt die ganze Weltdatei lahm,** und `--import` meldet es nicht. Nach jeder Änderung an `welt_N.gd` zuerst `tests/regeln_laden.gd`.

@@ -6145,8 +6145,8 @@
      "bild": "res://grafik/ambiente/w4_band_klatscht.png",
      "bilder": 2,
      "pos": [
-      482,
-      140
+      502,
+      180
      ],
      "fps": 4,
      "sonst": "W4_APPLAUS_AUS"
