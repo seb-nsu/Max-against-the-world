@@ -1549,3 +1549,4 @@ Sebastian: „hände sehen noch schlimmer aus“, „warum ist das so schwer ein
 - **Wirft oder fängt eine Figur etwas, braucht sie dafür eine eigene Bewegung, und der Gegenstand ist ein eigenes Ding.** Losfliegen und Ankommen hängen am Bild der Bewegung (`frame_changed`), nicht an einer Zeit.
 - **Der Gegenstand am Boden braucht dieselbe Raumtönung wie das Figurenblatt,** das ihn danach zeigt. Der Mehlsack wurde beim Aufheben einen Ton dunkler.
 - **Jede Szene mit allen Varianten der Spielfigur aufnehmen** (mit und ohne Käsemaske). „Max wirft nicht“ galt nur für den Käsemann, dem die Bewegung fehlte.
+- **Die Richtung einer Geste im Raum ansehen, nicht im Blatt.** Die Orakel-Oma beugte sich mit dem Backblech sauber gezeichnet nach links, der Ofen steht aber rechts von ihr. Auf der Karte sah das richtig aus, erst der Szenenfilm zeigte sie an der Wand.
