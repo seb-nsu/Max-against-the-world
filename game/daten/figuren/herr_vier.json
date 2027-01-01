@@ -244,11 +244,12 @@
   },
   "schale_hinstellen": {
    "von": 73,
-   "bilder": 14,
+   "bilder": 15,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
+    1,
     1,
     2,
     3,
@@ -257,13 +258,15 @@
     6,
     7,
     8,
-    8,
     9,
     9,
     10,
     11,
     12,
-    13
+    13,
+    14,
+    14,
+    0
    ]
   },
   "vier_finger": {

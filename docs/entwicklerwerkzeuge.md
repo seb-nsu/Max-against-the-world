@@ -100,7 +100,8 @@ Touristin, der ohne Übergabe die Hand wechselt, und den herabhängenden Arm des
 
 ### Prüfablauf für jede neue oder geänderte Bewegung
 
-1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens dreifach vergrößert ansehen.
+1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens vierfach vergrößert ansehen, auch auf dunklem Grund.
+   Bei Max, Käsemann und Pilz-Max vorher `tools/umriss_pruefen.py` laufen lassen: Es zählt Pixel ohne Umriss an Pulli, Hose, Haar und Haut.
 2. Den vorderen (nahen) und den hinteren (fernen) Arm getrennt durch alle Bilder verfolgen, von der Schulter bis zur Hand. Je Bild notieren:
    sichtbar, verdeckt (wovon?) oder fehlt. Hing ein Arm eben noch da und ist nicht verdeckt, ist das ein Fehler.
 3. Je Gegenstand notieren, welche Hand ihn hält: vordere, hintere, beide, keine. Ein Wechsel ist nur mit einem sichtbaren Bild der

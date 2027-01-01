@@ -1263,7 +1263,7 @@ func _schale_kommt() -> void:
 	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 9.0)
 	schale.visible = false
 	props.add_child(schale)
-	var losgelassen := vier.sheet_bild("schale_hinstellen", 9)
+	var losgelassen := vier.sheet_bild("schale_hinstellen", 10)
 	sp.frame_changed.connect(
 		func():
 			if is_instance_valid(schale) and sp.frame == losgelassen:

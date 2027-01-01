@@ -1550,3 +1550,24 @@ Sebastian: „hände sehen noch schlimmer aus“, „warum ist das so schwer ein
 - **Der Gegenstand am Boden braucht dieselbe Raumtönung wie das Figurenblatt,** das ihn danach zeigt. Der Mehlsack wurde beim Aufheben einen Ton dunkler.
 - **Jede Szene mit allen Varianten der Spielfigur aufnehmen** (mit und ohne Käsemaske). „Max wirft nicht“ galt nur für den Käsemann, dem die Bewegung fehlte.
 - **Die Richtung einer Geste im Raum ansehen, nicht im Blatt.** Die Orakel-Oma beugte sich mit dem Backblech sauber gezeichnet nach links, der Ofen steht aber rechts von ihr. Auf der Karte sah das richtig aus, erst der Szenenfilm zeigte sie an der Wand.
+
+## 72. Siebte Runde: Grundhand überall, halb gemalter Pulli (1. Januar 2027, abends)
+
+Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max einsetzen, wo es noch nicht passt?“ und „Ich kann kaum glauben, dass es durch die prüfung gekommen ist.“ Er hatte recht: In 719 von 1.071 Bildern von Max fehlte irgendwo der dunkle Umriss. Verbrauch: rund 158 von 400 freigegebenen PixelLab-Generierungen. Nächster Vergleich im Prüfablauf gegen den Commit dieser Runde.
+
+**Warum die Prüfung es nicht gesehen hat**
+- **Angesehen wurde auf hellem Grund und zu klein.** Ein Pulli ohne Umriss wirkt dort heil, im dunklen Raum endet er plötzlich. Immer mindestens vierfach ansehen, und die Ränder zählen statt schätzen.
+- **`tools/umriss_pruefen.py` zählt jetzt in jedem Bild die Pixel ohne Umriss** und läuft in `alles_pruefen.py` mit. Ursache waren Freistellen und Farbangleich: Beide hatten die dunkle Außenlinie mit weggenommen.
+
+**Hände**
+- **Eine Grundhand für die ganze Figur.** Faust, offene Hand, Zeigefinger und Griff stammen aus „werfen“ und werden je Blickwinkel gedreht oder gespiegelt eingesetzt. Jede neue Bewegung bekommt ihre Hände aus diesem Satz.
+- **Die Hand mit dem Ärmelbund zusammen einsetzen.** Sitzt nur die Hand, bleibt am Handgelenk eine Lücke oder eine doppelte Linie.
+
+**Pulli, Symbol, Gegenstand**
+- **Das Symbol auf der Brust ist ein festes Teil mit fester Größe.** Es fehlt nur, wenn ein Arm oder Gegenstand davor ist.
+- **Ein Gegenstand wird einmal ganz gezeichnet und dann in jedes Bild gesetzt.** Halb gemalte Speere und Dosen entstanden, weil jedes Bild einzeln erzeugt war.
+- **Fliegt der Gegenstand danach weiter, muss das Flugbild genauso aussehen** (`gegenstaende/speer.png`).
+
+**PixelLab**
+- **Es ändert keine Stelle, die es nicht als falsch erkennt.** Zwei Versuche an der Schulter des Schmieds kamen unverändert zurück. Kleine Lücken gleich von Hand schließen.
+- **Ein Ablauf mit Gegenstand gelingt besser als einzelne Bilder:** Herr Vier steckt die Kelle weg, hebt die Schale mit beiden Händen und holt die Kelle zurück.
