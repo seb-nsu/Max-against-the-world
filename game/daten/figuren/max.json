@@ -230,9 +230,9 @@
    "schritt_px": 58
   },
   "gehen_vorn": {
-   "von": 155,
-   "bilder": 12,
-   "ms": 75,
+   "von": 1230,
+   "bilder": 11,
+   "ms": 72,
    "schleife": true,
    "schritt_px": 58
   },
@@ -267,37 +267,34 @@
    ]
   },
   "speer": {
-   "von": 49,
-   "bilder": 16,
-   "ms": 100,
+   "von": 1241,
+   "bilder": 22,
+   "ms": 95,
    "schleife": false,
    "folge": [
     0,
     1,
-    1,
-    2,
     2,
     3,
     4,
     5,
     6,
-    6,
     7,
     8,
-    9,
-    9,
     9,
     10,
     11,
     12,
-    12,
-    12,
-    12,
-    12,
     13,
     14,
     15,
-    0
+    16,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21
    ]
   },
   "talk_hand": {
@@ -990,7 +987,7 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 310,
+   "von": 1280,
    "bilder": 16,
    "ms": 90,
    "schleife": false,
@@ -1022,7 +1019,7 @@
    ]
   },
   "lichtroehre_heben": {
-   "von": 326,
+   "von": 1275,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -1055,11 +1052,14 @@
    ]
   },
   "katapult": {
-   "von": 1189,
-   "bilder": 15,
-   "ms": 110,
+   "von": 1263,
+   "bilder": 12,
+   "ms": 85,
    "schleife": false,
    "folge": [
+    0,
+    1,
+    2,
     3,
     4,
     5,
@@ -1068,10 +1068,7 @@
     8,
     9,
     10,
-    11,
-    12,
-    13,
-    14
+    11
    ]
   },
   "hinknien_dose": {
@@ -1306,13 +1303,13 @@
    "schleife": true
   },
   "aufrappeln": {
-   "von": 129,
+   "von": 1382,
    "bilder": 13,
    "ms": 90,
    "schleife": false
   },
   "sneaker": {
-   "von": 446,
+   "von": 1395,
    "bilder": 21,
    "ms": 110,
    "schleife": false,
@@ -1582,20 +1579,20 @@
    "schritt_px": 32
   },
   "treppe_ab_walk": {
-   "von": 591,
+   "von": 1370,
    "bilder": 12,
    "ms": 95,
    "schleife": true,
    "schritt_px": 80
   },
   "stand_aufrecht": {
-   "von": 66,
+   "von": 1296,
    "bilder": 1,
    "ms": 400,
    "schleife": true
   },
   "talk_aufrecht": {
-   "von": 142,
+   "von": 1297,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -1976,26 +1973,38 @@
    ]
   },
   "teig_weg": {
-   "von": 740,
-   "bilder": 10,
+   "von": 1416,
+   "bilder": 21,
    "ms": 100,
    "schleife": false,
    "folge": [
     0,
     0,
+    0,
     1,
     1,
+    2,
     2,
     3,
     4,
     5,
     6,
     7,
-    7,
-    7,
     8,
-    8,
-    9
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20
    ]
   },
   "aufrappeln_steh": {
@@ -2089,7 +2098,7 @@
    ]
   },
   "stand_barfuss": {
-   "von": 1204,
+   "von": 1340,
    "bilder": 8,
    "ms": 160,
    "schleife": true,
@@ -2111,7 +2120,7 @@
    ]
   },
   "talk_barfuss": {
-   "von": 1212,
+   "von": 1348,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -2167,7 +2176,7 @@
    ]
   },
   "sand_huepfen": {
-   "von": 1152,
+   "von": 1354,
    "bilder": 16,
    "ms": 80,
    "schleife": true,
@@ -2188,7 +2197,7 @@
    ]
   },
   "zeigen_kurz": {
-   "von": 88,
+   "von": 1303,
    "bilder": 6,
    "ms": 80,
    "schleife": false,
@@ -2264,7 +2273,7 @@
    ]
   },
   "zeigen_sprechen": {
-   "von": 88,
+   "von": 1309,
    "bilder": 6,
    "ms": 80,
    "schleife": false,
@@ -2497,59 +2506,58 @@
    ]
   },
   "dose_geben": {
-   "von": 1084,
-   "bilder": 11,
+   "von": 1315,
+   "bilder": 9,
    "ms": 100,
    "folge": [
     0,
+    1,
+    2,
     3,
     4,
-    5,
-    5,
     5,
     6,
     7,
     8,
-    9,
-    10,
-    10,
-    10
+    8,
+    8
    ],
    "schleife": false
   },
   "dose_los": {
-   "von": 1084,
-   "bilder": 11,
+   "von": 1324,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
-    2,
-    2,
+    3,
+    3,
     2,
     1,
     0
    ]
   },
   "dose_nehmen": {
-   "von": 1084,
-   "bilder": 11,
+   "von": 1328,
+   "bilder": 12,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
-    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    11,
     10,
-    10,
+    9,
     9,
     8,
     7,
-    6,
-    5,
-    5,
-    4,
-    3,
     0
    ]
   },

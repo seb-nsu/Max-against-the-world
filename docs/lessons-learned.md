@@ -1505,3 +1505,24 @@ Sebastian: „machmal glaube ich, dass sich das gesicht zu arg ändert“ und �
 - **Prüffilme in 1280×720 aufnehmen, nicht in 640×360.** Im Spiel stehen Figuren oft auf 85 Prozent. In 640×360 fallen dann ganze Pixelzeilen weg, und zwar je nach Atembild andere: Mund und Augenweiß verschwanden und kamen wieder. Im Spielfenster (doppelte Größe) passiert das nicht. Ein Teil des Eindrucks „das Gesicht ändert sich“ kam aus diesen Filmen.
 - **Auch Minispiele zählen Bilder aus den Figurenblättern** (`POSE` in `minispiel_einzelbild.gd`). Nach neuen Zellen alle `figur_bild(` und `bild_zeit(` durchsehen.
 - **Zweimal derselbe Funktionsname legt die ganze Weltdatei lahm,** und `--import` meldet es nicht. Nach jeder Änderung an `welt_N.gd` zuerst `tests/regeln_laden.gd`.
+
+## 70. Fünfte Runde: 100 Urteile und der Prüfablauf über alles Geänderte (1. Januar 2027)
+
+Sebastian: „prüfst du die animationen mit dem prompt, den ich dir mal gesendet habe“ und „mache diese prüfung auch bei den restlichen offenen animationen“. Von 1.078 Bewegungen waren 727 seit der letzten vollen Prüfung (30. Dezember, `99886f8b`) Bild für Bild gleich geblieben. Die übrigen 351 wurden Seite für Seite angesehen. Verbrauch: 131 von 400 freigegebenen PixelLab-Generierungen, die Funde aus dem Prüfablauf kosteten nichts.
+
+**Prüfen**
+- **Jede geänderte Bewegung erst durch den Prüfablauf (`docs/entwicklerwerkzeuge.md`), dann zeigen.** Der Ablauf fand noch in rund 50 schon „fertigen“ Bewegungen Fehler: abgeschnittene Schuhe, falsche Schwerter, lose Punkte, Gegenstände, die nur in einem Bild anders aussehen.
+- **Nur prüfen, was sich geändert hat.** Ein Bildvergleich der Zellen gegen den letzten voll geprüften Commit sagt das in Sekunden. Der nächste Vergleich geht gegen den Commit dieser Runde.
+- **Wiederkehrende Fehler per Skript suchen:** durchsichtige Zeilen mitten in der Figur (Atmen, Skalieren), beim Freistellen verschwundene graue und violette Flächen, kleine Inseln neben der Figur.
+
+**Zeichnen**
+- **Kein Kleinstflecken-Filter über ganze Blätter.** Er löscht Pupillen, Finger und Nieten. Nur gezielt je Zelle, mit Farbklasse und Ausschnitt.
+- **Ein GIF nicht Pixel für Pixel auf die Palette legen.** Das rauscht. Besser in drei Schritten: Linien aus dem Helligkeitsunterschied zur Umgebung holen, Flächen aus dem geglätteten Bild einfärben, zuletzt den Umriss neu ziehen (Smaugi `ei_vorschieben`).
+- **Ist der Körper in allen Bildern gleich dem Stand, nur das übrige Bild neu zeichnen.** Wilmas Seil ist jetzt eine gezeichnete Kurve mit festem Rand, alles hinter ihrem Körper bleibt verdeckt.
+- **Gegenstände aus dem Stand in jedes Bild einsetzen** (Zeldinas Schwert, Stab, Papyrus, Fernbedienung). Jede Neuzeichnung sieht sonst etwas anders aus.
+- **PixelLab mit erstem und letztem Bild aus dem Spielblatt** hält die Figur am besten. Danach Palette angleichen und jedes Bild auf eine dritte Hand prüfen.
+
+**Szenen**
+- **Hat eine Figur etwas aufgenommen, trägt sie es sichtbar weiter,** bis es abgelegt ist. Die Orakel-Oma kehrt die Scherben auf und ging bisher mit leerer Schaufel zurück.
+- **Platz für Gegenstände am Boden einplanen.** Das Ei rollte zuerst hinter Pixel. Den Endpunkt immer mit allen Figuren im Raum ansehen.
+- **Effekte an das Satzende hängen, nicht an eine feste Zeit** (Blitz im Thronsaal, Werbepause und die Stinkbombe).

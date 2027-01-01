@@ -27,11 +27,11 @@
    ]
   },
   "walk": {
-   "von": 8,
+   "von": 77,
    "bilder": 16,
    "ms": 44,
    "schleife": true,
-   "schritt_px": 96
+   "schritt_px": 128
   },
   "talk": {
    "von": 24,
@@ -62,18 +62,19 @@
    ]
   },
   "gehen_vorn": {
-   "von": 30,
-   "bilder": 12,
-   "ms": 75,
+   "von": 54,
+   "bilder": 11,
+   "ms": 72,
    "schleife": true,
    "schritt_px": 58
   },
   "gehen_hinten": {
-   "von": 42,
+   "von": 65,
    "bilder": 12,
    "ms": 75,
    "schleife": true,
    "schritt_px": 58
   }
- }
+ },
+ "spalten": 54
 }

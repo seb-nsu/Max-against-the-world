@@ -25,7 +25,7 @@
    "schritt_px": 132
   },
   "talk": {
-   "von": 20,
+   "von": 93,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -59,7 +59,7 @@
    "schleife": true
   },
   "stab_fangen": {
-   "von": 30,
+   "von": 99,
    "bilder": 18,
    "ms": 70,
    "schleife": false,

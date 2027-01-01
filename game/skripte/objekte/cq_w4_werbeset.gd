@@ -157,7 +157,6 @@ static func _zur_schale(blase: String) -> void:
 				await w.geste("aufrappeln")
 				if is_instance_valid(w) and not CQFigur.gesten_aus():
 					await gehen(w, PODEST.x)
-					_schale_faellt()
 
 
 static func _schale_weg() -> void:
@@ -176,19 +175,9 @@ static func _rutschen(w: CQFigur) -> void:
 	await _warten(w.bild_zeit("ausrutschen", 8) - w.bild_zeit("ausrutschen", 1))
 	if teil != _teil or not is_instance_valid(w) or CQFigur.gesten_aus():
 		return
-	var schale := _ding(SCHALE_BILD, gross)
-	_bogen(
-		schale,
-		_punkt(w, SCHALE_FLIEGT),
-		_punkt(w, SCHALE_FLIEGT) + Vector2(60, -330),
-		40.0,
-		0.9,
-		1.5
-	)
+	_schale_zurueck(_punkt(w, SCHALE_FLIEGT), gross)
 	await _warten(w.bild_zeit("ausrutschen", 12) - w.bild_zeit("ausrutschen", 8))
 	if teil != _teil or not is_instance_valid(w) or CQFigur.gesten_aus():
-		if is_instance_valid(schale):
-			schale.queue_free()
 		return
 	var gleiten := func(x: float):
 		w.position.x = x
@@ -205,9 +194,6 @@ static func _rutschen(w: CQFigur) -> void:
 		. set_trans(Tween.TRANS_QUAD)
 		. set_ease(Tween.EASE_OUT)
 	)
-	await _warten(1.0)
-	if is_instance_valid(schale):
-		schale.queue_free()
 
 
 static func _krach() -> void:
@@ -217,20 +203,25 @@ static func _krach() -> void:
 	CQEffekte.wackeln(1.6, 0.25)
 
 
-## Was hochfliegt, kommt wieder herunter: Die Schale landet in Max' Hand, er hat sie danach ja auch noch.
-static func _schale_faellt() -> void:
+## Dieselbe Schale fliegt in einem Bogen über Werbepause zurück zu Max, der sie fängt (1.1.2027: Vorher verschwand sie
+## oben aus dem Bild und fiel Sekunden später wieder herein, das sah nach einer zweiten Schale aus).
+static func _schale_zurueck(von: Vector2, gross: float) -> void:
 	var mx := C.Max as CQFigur
-	if CQFigur.gesten_aus() or mx == null or not is_instance_valid(R.current):
+	if CQFigur.gesten_aus() or mx == null:
 		return
 	_schale_weg()
+	var schale := _ding(SCHALE_BILD, gross)
+	_schale = schale
+	var flug := 1.15
+	var greifen := mx.bild_zeit("benutzen", 3)
+	_bogen(schale, von, _punkt(mx, MAX_HAND), 130.0, flug, -2.0)
+	await _warten(flug - greifen)
+	if CQFigur.gesten_aus() or not is_instance_valid(schale):
+		return
 	mx.geste("benutzen", false)
-	var hand := _punkt(mx, MAX_HAND)
-	_schale = _ding(SCHALE_BILD, mx.scale.abs().x)
-	await _bogen(
-		_schale, Vector2(hand.x + 20.0, -30.0), hand, 0.0, mx.bild_zeit("benutzen", 3), 1.0
-	)
-	await _warten(mx.bild_zeit("benutzen", 6) - mx.bild_zeit("benutzen", 3))
-	_schale_weg()
+	await _warten(mx.bild_zeit("benutzen", 6))
+	if is_instance_valid(schale):
+		_schale_weg()
 
 
 ## Danach: warten, bis alles ausgespielt ist, und in jedem Fall wieder oben stehen.
@@ -289,22 +280,6 @@ static func _zur_bombe(blase: String) -> void:
 		"W4_WERB_NAR_0200_3":  # „Eine Taste fällt aus seiner Tasche und rutscht unter die Comic-Panels am Boden.“
 			if not _flieht:
 				_flucht(w)
-			while _taste == null and _flieht and not CQFigur.gesten_aus():
-				await Spiel.get_tree().process_frame
-			if is_instance_valid(_taste):
-				var t := _taste.create_tween().set_parallel()
-				(
-					t
-					. tween_property(_taste, "position", TASTE_ZIEL, 1.1)
-					. set_trans(Tween.TRANS_QUAD)
-					. set_ease(Tween.EASE_OUT)
-				)
-				(
-					t
-					. tween_property(_taste, "rotation", TAU * 2.0, 1.1)
-					. set_trans(Tween.TRANS_QUAD)
-					. set_ease(Tween.EASE_OUT)
-				)
 
 
 ## Rennt los, mit einem Satz über die Kante des Podests; unterwegs fällt ihm die Taste aus der Tasche.
@@ -343,21 +318,20 @@ static func _taste_faellt(w: CQFigur) -> void:
 	_taste.reparent(R.current.get_node("Props"))
 	var hose := Vector2(w.position.x, BODEN_Y - 78.0)
 	_taste.position = hose
+	# Fallen und Wegrutschen in einem Zug (1.1.2027: Vorher blieb sie liegen und rollte erst beim nächsten Satz weiter)
 	var t := _taste.create_tween()
 	t.tween_property(_taste, "position", TASTE_BODEN, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(
 		Tween.EASE_IN
 	)
-	(
-		t
-		. tween_property(_taste, "position:y", TASTE_BODEN.y - 14.0, 0.12)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_OUT)
+	t.tween_property(_taste, "position", TASTE_ZIEL, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
 	)
 	(
 		t
-		. tween_property(_taste, "position:y", TASTE_BODEN.y, 0.12)
+		. parallel()
+		. tween_property(_taste, "rotation", TAU * 2.0, 1.1)
 		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_IN)
+		. set_ease(Tween.EASE_OUT)
 	)
 
 

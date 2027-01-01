@@ -176,7 +176,7 @@
    ]
   },
   "ohrfeige": {
-   "von": 583,
+   "von": 694,
    "bilder": 23,
    "ms": 87,
    "schleife": false,
@@ -511,51 +511,51 @@
    "schritt_px": 48
   },
   "morse": {
-   "von": 307,
-   "bilder": 17,
+   "von": 782,
+   "bilder": 51,
    "ms": 120,
    "schleife": false,
    "folge": [
+    2,
+    2,
+    4,
+    7,
+    9,
+    12,
+    16,
+    18,
+    22,
+    26,
+    29,
+    32,
+    35,
+    37,
+    40,
+    42,
+    45,
+    48,
     0,
     0,
     1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    0,
-    0,
-    0,
-    0,
     1,
-    2,
-    3,
-    4,
     5,
-    6,
-    7,
     8,
-    9,
     10,
-    11,
-    12,
     13,
-    14,
     15,
-    16,
-    0,
-    0
+    18,
+    21,
+    26,
+    29,
+    31,
+    34,
+    37,
+    40,
+    42,
+    45,
+    48,
+    2,
+    2
    ]
   },
   "schieben": {
@@ -661,7 +661,7 @@
    ]
   },
   "drehbuch_stibitzen": {
-   "von": 197,
+   "von": 730,
    "bilder": 28,
    "ms": 140,
    "schleife": false,
@@ -845,7 +845,7 @@
    ]
   },
   "niesen": {
-   "von": 410,
+   "von": 674,
    "bilder": 20,
    "ms": 75,
    "schleife": false,
@@ -1086,7 +1086,7 @@
    ]
   },
   "drehbuch_lesen": {
-   "von": 513,
+   "von": 779,
    "bilder": 3,
    "folge": [
     0,
@@ -1114,7 +1114,7 @@
    "schleife": true
   },
   "drehbuch_angeln": {
-   "von": 640,
+   "von": 717,
    "bilder": 13,
    "ms": 95,
    "schleife": false,
@@ -1144,13 +1144,13 @@
    ]
   },
   "drehbuch_tragen": {
-   "von": 653,
+   "von": 767,
    "bilder": 12,
    "ms": 42,
    "schleife": true
   },
   "drehbuch_hinlegen": {
-   "von": 665,
+   "von": 758,
    "bilder": 9,
    "ms": 110,
    "schleife": false

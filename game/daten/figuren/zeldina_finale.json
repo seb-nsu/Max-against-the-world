@@ -71,7 +71,7 @@
    ]
   },
   "decke_ansehen": {
-   "von": 50,
+   "von": 76,
    "bilder": 4,
    "ms": 130,
    "schleife": false,
@@ -88,7 +88,7 @@
    ]
   },
   "kuchenteller": {
-   "von": 54,
+   "von": 70,
    "bilder": 6,
    "ms": 120,
    "schleife": false,

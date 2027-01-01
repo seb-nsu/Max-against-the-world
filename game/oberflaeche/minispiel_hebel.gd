@@ -294,7 +294,7 @@ func _zeichnen() -> void:
 		var hoehe := sin(PI * _flug) * (24.0 + 70.0 * _flug_ziel)
 		max_pos = Vector2(ziel_x, lerpf(start.y, boden, _flug) - hoehe)
 		schatten(b, Vector2(ziel_x, boden), 46.0, 0.2 + 0.2 * _flug)
-		var bilder := 17
+		var bilder := 12
 		figur_bild(
 			b, max_pos, "max", "katapult", mini(int(_flug * bilder), bilder - 1), 200.0 * MASS
 		)

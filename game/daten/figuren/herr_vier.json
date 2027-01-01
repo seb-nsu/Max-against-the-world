@@ -1,6 +1,6 @@
 {
  "bild": [
-  103,
+  127,
   205
  ],
  "animationen": {
@@ -243,7 +243,7 @@
    ]
   },
   "schale_hinstellen": {
-   "von": 52,
+   "von": 65,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -376,5 +376,6 @@
     1
    ]
   }
- }
+ },
+ "spalten": 65
 }

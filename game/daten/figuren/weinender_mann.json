@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 2,
+   "von": 18,
    "bilder": 3,
    "ms": 110,
    "schleife": true,
@@ -73,5 +73,6 @@
     4
    ]
   }
- }
+ },
+ "spalten": 18
 }

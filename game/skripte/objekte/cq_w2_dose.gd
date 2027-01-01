@@ -6,7 +6,7 @@ extends Object
 
 ## Mitte der Dose vom Fußpunkt aus im Maß der Blätter (faehrmann/dose_beissen Bild 0, max/dose_geben letztes Bild)
 const DOSE_FAEHRMANN := Vector2(41, -119)
-const DOSE_MAX := Vector2(48, -106)
+const DOSE_MAX := Vector2(64, -107)
 
 static var _ruhe := ""  # Ruhe-Bewegung des Fährmanns, solange er die Dose in der Hand hält
 
@@ -55,7 +55,7 @@ static func _nehmen() -> void:
 		return
 	if mx and not CQFigur.gesten_aus():
 		mx.geste("dose_nehmen", false)
-		await Spiel.get_tree().create_timer(mx.bild_zeit("dose_nehmen", 10)).timeout
+		await Spiel.get_tree().create_timer(mx.bild_zeit("dose_nehmen", 4)).timeout
 	if is_instance_valid(f) and f.is_inside_tree():
 		f.idle_animation = _ruhe
 		if not f.is_talking and not f.is_moving:

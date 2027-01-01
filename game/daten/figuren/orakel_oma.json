@@ -467,6 +467,40 @@
    "folge": [
     0
    ]
+  },
+  "gehen_voll": {
+   "von": 157,
+   "bilder": 11,
+   "ms": 95,
+   "schleife": true,
+   "schritt_px": 88
+  },
+  "feger_weg_voll": {
+   "von": 168,
+   "bilder": 9,
+   "ms": 110,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8
+   ],
+   "schleife": false
+  },
+  "steht_feger_voll": {
+   "von": 168,
+   "bilder": 5,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    0
+   ]
   }
  }
 }

@@ -147,11 +147,11 @@ static func zurueckgehen() -> void:
 		return
 	_bereit = false
 	if not CQFigur.gesten_aus():
-		await o.geste("feger_hoch", true, "steht_feger")
-		await o.laufen_zu(AM_OFEN, TEMPO, "gehen")
+		await o.geste("feger_hoch", true, "steht_feger_voll")
+		await o.laufen_zu(AM_OFEN, TEMPO, "gehen_voll")
 		o.schauen_zu(o.position.x + 50.0)
-		o.geste("feger_weg", false, "steht_leer")
-		await _zeit(o.bild_zeit("feger_weg", 2))
+		o.geste("feger_weg_voll", false, "steht_leer")
+		await _zeit(o.bild_zeit("feger_weg_voll", 6))
 		for b in _bilder:
 			if is_instance_valid(b) and b.name == "KehrblechWeg":
 				b.queue_free()

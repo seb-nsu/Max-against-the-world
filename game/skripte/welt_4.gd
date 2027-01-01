@@ -2463,9 +2463,10 @@ func benutzen_drehbuch(obj, _x) -> bool:
 ## („Moment.“, gesten_welt_4.gd). Runde 1.1.2027: vorher fiel es von selbst herunter, und Pixel saß bis zum Vorlesen
 ## mit dem Heft im Maul vor ihm.
 const HEFT_BILD := "res://grafik/props/drehbuch_heft.png"
+const HEFT_LIEGT := "res://grafik/props/drehbuch_heft_liegt.png"  # flach auf dem Boden
 const HEFT_IN_DER_HAND := 64  # Blattbild, ab dem der Erzähler es beim Aufheben (drehbuch_zurueck) selbst hält
 const HEFT_ANGELN_X := -58.0  # Platz links vom Erzähler, von dem aus die Pfote ans Heft reicht
-const HEFT_WEG_X := 112.0  # so weit trägt er es weg
+const HEFT_WEG_X := 142.0  # so weit trägt er es weg
 
 var _heft_unterwegs := false
 
@@ -2536,13 +2537,13 @@ func _heft_rutscht(p: CQFigur, e: CQFigur) -> Sprite2D:
 	t.tween_property(heft, "position:y", ziel.y, 0.38).set_ease(Tween.EASE_IN).set_trans(
 		Tween.TRANS_QUAD
 	)
-	t.tween_property(heft, "scale", heft.scale * Vector2(1.0, 0.4), 0.12).set_delay(0.26)
+	t.tween_callback(func() -> void: heft.texture = load(HEFT_LIEGT)).set_delay(0.3)
 	return heft
 
 
 func _heft_vor_die_pfoten(p: CQFigur) -> void:
 	_heft_liegt = _heft_neu(p)
-	_heft_liegt.scale *= Vector2(1.0, 0.4)
+	_heft_liegt.texture = load(HEFT_LIEGT)
 	_heft_liegt.position = _heft_platz(p)
 
 
@@ -2582,9 +2583,9 @@ func _heft_hinlegen() -> void:
 	if CQFigur.gesten_aus() or e == null or not e.is_inside_tree():
 		return
 	var heft := Sprite2D.new()
-	heft.texture = load(HEFT_BILD)
+	heft.texture = load(HEFT_LIEGT)
 	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	heft.scale = e.scale.abs() * Vector2(0.9, 0.4)
+	heft.scale = e.scale.abs()
 	var bild := e.get_node("Sprite2D") as Sprite2D
 	heft.position = (
 		(e.position + Vector2(-29.0 if bild.flip_h else 29.0, -3.0) * e.scale.abs()).round()

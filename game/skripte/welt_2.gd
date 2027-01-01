@@ -1369,7 +1369,7 @@ func benutzen_inventar_brennspiegel(_obj, _x) -> bool:
 		and not Zustand.ist("W2_DUELL_WUNDER")
 		and _raum_id() == "thronsaal_ramses"
 	):
-		await _szene(["W2_DUEL_MAX_0250", "W2_DUEL_NAR_0260"])
+		await _szene(["W2_DUEL_MAX_0250", CQW2Blitz.bereit, "W2_DUEL_NAR_0260"])
 		if _hat("kaugummi"):
 			await _sag("W2_DUEL_PIX_0265")
 		await _wunder()

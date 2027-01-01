@@ -39,7 +39,7 @@
    ]
   },
   "seil_werfen": {
-   "von": 28,
+   "von": 108,
    "bilder": 33,
    "ms": 80,
    "schleife": false,
@@ -153,7 +153,7 @@
    "schleife": true
   },
   "seil_schwingen": {
-   "von": 28,
+   "von": 75,
    "bilder": 33,
    "ms": 90,
    "schleife": false,

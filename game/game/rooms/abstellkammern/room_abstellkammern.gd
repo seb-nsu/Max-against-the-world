@@ -109,6 +109,7 @@ func ei_bekommen() -> void:
 		. szene(
 			[
 				Spiel.z("SMA", "W1_SMAU_SMA_0610"),
+				CQW1Ei.holen,
 				Spiel.z("SMA", "W1_SMAU_SMA_0620"),
 				_r12_setzen,
 				Spiel.z("MAX", "W1_SMAU_MAX_0630"),
@@ -123,6 +124,7 @@ func ei_bekommen() -> void:
 func _r12_setzen() -> void:
 	if Zustand.geloest("R12"):
 		return
+	CQW1Ei.weg()
 	await Spiel.geben("Drachenei")
 	Zustand.loese("R12")
 

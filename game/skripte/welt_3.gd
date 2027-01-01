@@ -1260,7 +1260,7 @@ func _schale_kommt() -> void:
 	schale.scale = vier.scale.abs()
 	schale.modulate = R.current.aktuelles_licht()
 	schale.position = Vector2(roundf(vier.position.x + 38.0 * schale.scale.x), 300.0)  # vor dem Tresen (299)
-	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 7.5)
+	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 9.0)
 	schale.visible = false
 	props.add_child(schale)
 	var losgelassen := vier.sheet_bild("schale_hinstellen", 7)
@@ -2937,6 +2937,8 @@ func benutzen_portalgeraet_in_der_halterung(_obj, _x) -> bool:
 	if _hat("portalgeraet") or Zustand.ist("W3_PORTAL_GENOMMEN"):
 		return false
 	Zustand.setze("W3_PORTAL_GENOMMEN")
+	if R.current != null and R.current.has_method("geraet_nehmen"):
+		await R.current.geraet_nehmen()
 	await _sag("W3_KAM1_MAX_0080")
 	await _geben("portalgeraet")
 	return true
