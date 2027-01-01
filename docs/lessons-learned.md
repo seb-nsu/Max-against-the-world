@@ -1526,3 +1526,5 @@ Sebastian: „prüfst du die animationen mit dem prompt, den ich dir mal gesende
 - **Hat eine Figur etwas aufgenommen, trägt sie es sichtbar weiter,** bis es abgelegt ist. Die Orakel-Oma kehrt die Scherben auf und ging bisher mit leerer Schaufel zurück.
 - **Platz für Gegenstände am Boden einplanen.** Das Ei rollte zuerst hinter Pixel. Den Endpunkt immer mit allen Figuren im Raum ansehen.
 - **Effekte an das Satzende hängen, nicht an eine feste Zeit** (Blitz im Thronsaal, Werbepause und die Stinkbombe).
+- **In breiten Räumen prüfen, ob die Kamera die Geste überhaupt zeigt.** Der Fächerwedler verneigte sich seit Runde 9 außerhalb des Bildes. Das fiel erst im Szenenfilm auf, nicht im Einzelbild. Erst die Kamera hinfahren, dann die Geste starten (`CQW2Hofstaat`).
+- **Nach einem neuen Skript mit `class_name` das Projekt einmal einlesen** (`godot --headless --path game --import`), sonst scheitern Klick- und Spieltests mit „Identifier not declared“.

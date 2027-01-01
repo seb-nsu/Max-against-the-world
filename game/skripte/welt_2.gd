@@ -1391,11 +1391,11 @@ func _duell_pruefen() -> void:
 	):
 		return
 	await _sobek_kommt_an()
-	_hofstaat_verneigt_sich()  # neben dem Satz
+	CQW2Hofstaat.verneigt_sich()  # neben dem Satz
 	await _szene(
 		[
 			Spiel.z_erste("NAR", "W2_DUEL_NAR_0280"),
-			_hofkater_zaehlt,
+			CQW2Hofstaat.kater_zaehlt,
 			Spiel.z_rest("NAR", "W2_DUEL_NAR_0280"),
 			"W2_DUEL_HOF_0290"
 		]
@@ -1416,28 +1416,6 @@ func _sobek_kommt_an() -> void:
 	var sobek := C.get_character("Sobek") as CQFigur
 	while is_instance_valid(sobek) and sobek.laeuft_gerade() and not CQFigur.gesten_aus():
 		await R.get_tree().process_frame
-
-
-## W2_DUEL_NAR_0280: Sobek verbeugt sich laut Gestentabelle, Schreiber und Fächerwedler senken den Kopf (Runde 9, B36)
-func _hofstaat_verneigt_sich() -> void:
-	if CQFigur.gesten_aus():
-		return
-	for k: String in ["Schreiber", "Faecherwedler"]:
-		if is_instance_valid(R.current) and R.current.has_character(k):
-			var f := C.get_character(k) as CQFigur
-			if f and f.hat_animation("verneigen"):
-				f.geste("verneigen", false)
-
-
-## „Der Hofkater zählt nach. Dreimal.“: Die Kamera ist schon bei ihm, der Schwanz zuckt (30.12.2026: vorher stand
-## der Satz über dem leeren linken Saal).
-func _hofkater_zaehlt() -> void:
-	if CQFigur.gesten_aus() or not R.current.has_character("Hofkater"):
-		return
-	var kater := C.get_character("Hofkater") as CQFigur
-	if kater:
-		await Spiel.kamera_zu(kater.global_position.x, 290.0)
-		kater.geste("schwanz_zucken", false)
 
 
 ## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Den

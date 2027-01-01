@@ -37,7 +37,7 @@ const ZEILE := {
 	"W2_THRO_FAW_0160": ["FAW", "bauch", "mit"],  # „Für Feigen würden wir besser wedeln“
 	"W2_HIER_SCH_0260": ["SCH", "schreiben", "am_ende", 2.2],  # R2a, „Ich trag's rein“
 	"W2_NIL_NAR_0110": ["SOB", "kopf_heben", "mit"],  # R6-FA-10: hebt den Kopf, sieht Pixel, senkt ihn
-	"W2_DUEL_NAR_0280": ["SOB", "verbeugen", "mit"],  # Schreiber, Wedler: _hofstaat_verneigt_sich
+	"W2_DUEL_NAR_0280": ["SOB", "verbeugen", "mit"],  # Schreiber, Wedler: CQW2Hofstaat
 	"W2_DUEL_SOB_0200": ["SOB", "hut_zurechtruecken", "mit"],  # glückliches Schnauben (an Land)
 	# Palastküche
 	"W2_KUCH_NEB_0280": ["NEB", "probieren", "vor"],  # nimmt, kaut, kaut, kaut
