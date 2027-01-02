@@ -1,13 +1,14 @@
 {
  "bild": [
   244,
-  206
+  214
  ],
+ "spalten": 65,
  "animationen": {
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 330,
+   "ms": 760,
    "schleife": true,
    "folge": [
     1,
@@ -17,14 +18,14 @@
    ]
   },
   "talk": {
-   "von": 4,
-   "bilder": 4,
-   "ms": 141,
+   "von": 112,
+   "bilder": 6,
+   "ms": 130,
    "schleife": true
   },
   "schnauben": {
-   "von": 8,
-   "bilder": 2,
+   "von": 4,
+   "bilder": 4,
    "ms": 130,
    "schleife": false,
    "folge": [
@@ -34,25 +35,36 @@
     1,
     1,
     1,
-    1,
+    2,
+    2,
+    3,
+    3,
     0,
     0
    ]
   },
   "augen_rollen": {
-   "von": 10,
-   "bilder": 2,
-   "ms": 140,
+   "von": 118,
+   "bilder": 7,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
-    1,
-    1,
-    1,
-    0,
-    0
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6
    ]
   },
   "krone_aufstehen": {
@@ -97,7 +109,7 @@
   "bruellen": {
    "von": 24,
    "bilder": 6,
-   "ms": 60,
+   "ms": 75,
    "schleife": false,
    "folge": [
     0,
@@ -134,7 +146,7 @@
   "krone_drehen": {
    "von": 30,
    "bilder": 8,
-   "ms": 60,
+   "ms": 90,
    "schleife": false,
    "folge": [
     0,
@@ -160,24 +172,6 @@
    "bilder": 16,
    "ms": 80,
    "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-   ],
    "schritt_px": 64
   },
   "krone_wenden": {
@@ -299,7 +293,7 @@
   },
   "krone_aufsetzen": {
    "von": 91,
-   "bilder": 18,
+   "bilder": 21,
    "ms": 60,
    "schleife": false,
    "folge": [
@@ -315,7 +309,6 @@
     4,
     5,
     5,
-    5,
     6,
     6,
     7,
@@ -325,27 +318,81 @@
     8,
     9,
     9,
-    10,
-    10,
-    10,
-    10,
     10,
     10,
     11,
+    11,
+    12,
     12,
     13,
+    13,
+    13,
+    14,
     14,
     15,
+    15,
+    16,
     16,
     17,
     17,
+    18,
+    18,
+    19,
+    20,
+    20,
+    20,
+    20
+   ]
+  },
+  "bruellen_auf": {
+   "von": 12,
+   "bilder": 18,
+   "ms": 75,
+   "schleife": false,
+   "folge": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    13,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    15,
+    15,
+    16,
+    16,
+    15,
+    15,
+    16,
+    16,
+    15,
+    15,
+    16,
+    16,
+    15,
+    15,
     17,
     17,
-    17,
-    17
+    14,
+    13,
+    12,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
    ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (loewe) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 18
+ "quelle": "tools/grafik_w4/gesten_w4.py (loewe) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

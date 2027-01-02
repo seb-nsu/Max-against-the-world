@@ -40,7 +40,6 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=845511733]
 
 [node name="Boden" parent="WalkableAreas" unique_id=1935020182 instance=ExtResource("2_2syh0")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(230, 286, 1050, 286, 1272, 300, 1272, 356, 8, 356, 8, 320)])
 
 [node name="Props" type="Node2D" parent="." unique_id=1309132278]
 
@@ -144,11 +143,11 @@ walk_to_point = Vector2(0, 235)
 interaction_polygon = PackedVector2Array(-140, -45, 140, -45, 140, 45, -140, 45)
 
 [node name="AutoplayCountdown" parent="Hotspots" unique_id=434339176 instance=ExtResource("19_uelnk")]
-position = Vector2(1210, 35)
+position = Vector2(880, 24)
 description = "UI_OBJ_AUTOPLAY_COUNTDOWN"
-baseline = 15
-walk_to_point = Vector2(-60, 295)
-interaction_polygon = PackedVector2Array(-30, -15, 30, -15, 30, 15, -30, 15)
+baseline = 18
+walk_to_point = Vector2(0, 296)
+interaction_polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1044151901]
 
@@ -187,4 +186,4 @@ position = Vector2(920, 330)
 position = Vector2(980, 330)
 
 [node name="CharacterDrWerbepause *" parent="Characters" unique_id=2081413659 instance=ExtResource("30_dhsb1")]
-position = Vector2(760, 310)
+position = Vector2(693, 271)

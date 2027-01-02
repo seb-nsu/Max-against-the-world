@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 2,
-   "ms": 320,
+   "ms": 740,
    "schleife": true,
    "folge": [
     0,
@@ -73,7 +73,7 @@
    ]
   },
   "akte": {
-   "von": 14,
+   "von": 16,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -86,11 +86,21 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     0,
     0,
     0
    ]
   }
  },
- "spalten": 14
+ "spalten": 16
 }

@@ -45,10 +45,12 @@ const OPA_OMA := Vector2(350, 318)
 const ZELDINA_GESPRAECH := Vector2(322, 322)  # rechts neben Oma: zwischen den vieren ist kein Platz für Max
 const LADENTUER := Vector2(323, 262)  # Schwelle der offenen Tür (w0_bg_supermarkt_v01)
 const MAX_FERNSEHER := Vector2(536, 312)  # rechts neben dem Zapp-O-Mat, auf dem Weg zur Tür
-const MAX_MUTTER := Vector2(496, 324)  # hinter ihm kommt die Mutter herein
+const MAX_MUTTER := Vector2(537, 326)  # hinter ihm kommt die Mutter herein
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
 const PIXEL_SCHRANK := Vector2(34, 108)
+const PIXEL_VOR_SOFA := Vector2(206, 316)
+const PIXEL_SOFA := Vector2(150, 246)
 const PIXEL_TEPPICH := Vector2(150, 338)
 const HEIMKEHR := [
 	"FI_DACH_NAR_0010",
@@ -72,6 +74,7 @@ const HEIMKEHR_NACH := [
 	"FI_DACH_OPA_0140",
 	"FI_DACH_MAX_0150",
 	"FI_DACH_PIX_0160",
+	"@maschine",
 	"FI_DACH_NAR_0190",
 	"FI_DACH_OPA_0200",
 	"FI_DACH_NAR_0210",
@@ -501,8 +504,10 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 		if plan[sn] and (not raum.has_character(sn) or (betreten and rid == "wohnzimmer")):
 			pos = plaetze.get(sn, raum.layout_platz(sn))
 		Spiel.figur_hier(sn, plan[sn], pos)
-	if rid == "dachboden" and plan["Modell0815"]:
-		_roboter_haelt_tuer(false)
+	if rid == "dachboden":
+		_dachboden_plaetze(raum)
+		if plan["Modell0815"]:
+			_roboter_haelt_tuer(false)
 	if rid == "wohnzimmer" and plan["Modell0815"]:
 		_roboter_spuelt()
 	# Zeldina trägt im Finale Kleid und Zauberstab, nicht den Umzugskarton aus Welt 1 (PF-F14, Blatt zeldina_finale)
@@ -511,6 +516,33 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 		zel.walk_to_point = zel.to_local(ZELDINA_GESPRAECH)
 	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
 		zel.grafik_laden("zeldina_finale")
+
+
+## Zeldina steht nach dem Riegel dort und nicht mehr vor der Maschine, Opa nicht in ihr. Solange niemand die Ofentür
+## hält, zielt Max von links vorn: Dort sieht man, wie ihn der Teig trifft (30.12.2026).
+func _dachboden_plaetze(raum: CQRaum) -> void:
+	var zel = C.get_character("Zeldina")
+	if zel is CQFigur and zel.is_inside_tree() and not zel.is_moving:
+		if _g("F1a") and zel.position.distance_to(DACH_PLAETZE.Zeldina) < 6.0:
+			Spiel.hinstellen(zel, ZELDINA_RIEGEL)
+		var opa = C.get_character("Opa")
+		if (
+			opa is CQFigur
+			and opa.is_inside_tree()
+			and not opa.is_moving
+			and not Zustand.ist("FI_OMA_KLOPFT")
+			and absf(opa.position.x - zel.position.x) < 50.0
+		):
+			Spiel.hinstellen(opa, OPA_KANALWAHL)
+		# Nach dem Laden steht Max an der Luke, dort verdeckt ihn Opa
+		var luke: Vector2 = raum.get_marker_position("Start")
+		if opa is CQFigur and opa.is_inside_tree() and C.player.position.distance_to(luke) < 6.0:
+			if absf(opa.position.x - luke.x) < 45.0:
+				Spiel.hinstellen(C.player, MAX_AM_OFEN)
+				C.player.schauen_zu(opa.position.x)
+	var ziel := raum.get_node_or_null("Hotspots/Empfaenger") as PopochiuClickable
+	if ziel:
+		ziel.walk_to_point = ziel.to_local(MAX_AM_OFEN)
 
 
 #endregion
@@ -523,7 +555,10 @@ func nach_uebergang_dachboden(_raum, _x) -> bool:
 	Zustand.setze("FI_HEIMKEHR")
 	if _hat("omas_kekse"):
 		Zustand.setze("FI_R02_GELOEST")  # Kekse für Welt 4 eingepackt: der Bonus-Gag ist schon sicher
-	await _szene(HEIMKEHR)
+	var schritte := []
+	for z in HEIMKEHR:
+		schritte.append_array(_opa_ei_szene() if z == "FI_DACH_NAR_0080" else [z])
+	await _szene(schritte)
 	if _hat("goldene_fernbedienung"):
 		Zustand.setze("FI_UEBERGABE_OFFEN")  # Opa hält die Hand auf, der Spieler gibt sie ihm
 		Spielstand.autospeichern()
@@ -567,12 +602,28 @@ func _heimkehr_nach() -> void:
 	Zustand.setze("FI_UEBERGABE_OFFEN", false)
 	var schritte := []
 	for z in HEIMKEHR_NACH:
-		schritte.append({"@fernbedienung": _fernbedienung_abgeben, "@riegel": _riegel_zu}.get(z, z))
+		schritte.append(
+			(
+				{
+					"@fernbedienung": _fernbedienung_abgeben,
+					"@maschine": _opa_zur_maschine,
+					"@riegel": _riegel_zu
+				}
+				. get(z, z)
+			)
+		)
 	await _szene(schritte)
 	await _fernbedienung_abgeben()  # falls übersprungen
 	_riegel_zu()
 	await _opa_ruft()
 	Spielstand.autospeichern()
+
+
+## Opa zielt auf den Empfänger der Maschine, nicht auf Max (Runde 9, B48)
+func _opa_zur_maschine() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree():
+		opa.schauen_zu((FASSUNG_LINKS.x + FASSUNG_RECHTS.x) / 2.0)
 
 
 ## „Ein eiserner Riegel fährt über die Bodenluke“ (FI_DACH_NAR_0240): Bis dahin verdeckt ihn das Deckbild
@@ -585,6 +636,172 @@ func _riegel_zu() -> void:
 func _fernbedienung_abgeben() -> void:
 	await _abgeben("goldene_fernbedienung")
 	Zustand.setze_wert("FI_FERNBEDIENUNG", "grau_ohne_zelle")
+
+
+## „Opa nimmt das Ei aus dem Karton und legt es feierlich in die linke Fassung. Dann den Mehlsack in die
+## rechte.“ (FI_DACH_NAR_0080): Er holt das Ei vor dem Satz und trägt es während des Satzes zur Maschine
+## (Fund B11, 27.12.2026). Vorher hob er es rechts vor der Maschine vom leeren Boden auf.
+const OPA_AM_KARTON := Vector2(168, 308)
+const OPA_AN_MASCHINE := Vector2(380, 292)
+const OPA_DANEBEN := Vector2(434, 300)
+const SACK_AM_BODEN := Vector2(389, 300)  # hier greift er in „mehlsack_heben“ hin
+## Vorderwand des Kartons im Raumbild: Sie liegt beim Griff vor Hand und Ei, so kommt das Ei aus dem Karton
+const KARTON_VORN := [
+	Vector2(56, 303),
+	Vector2(66, 300),
+	Vector2(80, 303),
+	Vector2(112, 306),
+	Vector2(126, 298),
+	Vector2(143, 291),
+	Vector2(157, 299),
+	Vector2(145, 311),
+	Vector2(145, 360),
+	Vector2(56, 360)
+]
+const FASSUNG_LINKS := Vector2(347, 162)
+const FASSUNG_RECHTS := Vector2(386, 163)
+var _opa_platz := Vector2.INF
+var _fassungen := []
+var _opa_sack: Sprite2D
+var _opa_karton: Polygon2D
+var _sack_fertig := true
+
+
+func _opa_ei_szene() -> Array:
+	return [_opa_holt_ei, "FI_DACH_NAR_0080", _opa_ei_fertig]
+
+
+func _opa_holt_ei() -> void:
+	var opa = C.get_character("Opa")
+	if not opa is CQFigur or not opa.is_inside_tree() or not opa.hat_animation("ei_gehen"):
+		return
+	_opa_platz = opa.position
+	if CQFigur.gesten_aus():
+		return
+	_sack_bereitstellen(opa)
+	_karton_davor()
+	await opa.laufen_zu(OPA_AM_KARTON, 85.0)
+	opa.schauen_zu(OPA_AM_KARTON.x - 100.0)
+	await opa.geste("ei_einsetzen", true, CQFigur.GESTE_HALTEN)
+	_opa_traegt_ei(opa)  # läuft während des Satzes weiter
+	Spiel.zeile_gesagt.connect(_mehlsack_dazu)
+
+
+## Der Mehlsack steht neben der Maschine bereit; er erscheint, während Opa gerade davor vorbeigeht.
+func _sack_bereitstellen(opa: CQFigur) -> void:
+	while (
+		is_instance_valid(opa) and opa.is_inside_tree() and opa.position.x > SACK_AM_BODEN.x + 6.0
+	):
+		await Spiel.get_tree().process_frame
+		if CQFigur.gesten_aus() or _opa_platz == Vector2.INF:
+			return
+	if not is_instance_valid(R.current) or not is_instance_valid(opa):
+		return
+	_opa_sack = Sprite2D.new()
+	_opa_sack.texture = load("res://grafik/props/f_mehlsack_boden.png")
+	_opa_sack.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_opa_sack.scale = Vector2.ONE * absf(opa.scale.x)
+	_opa_sack.offset = Vector2(0, -20)
+	_opa_sack.modulate = R.current.FINALE_TOENUNG  # wie Opas Blatt, das den Sack danach zeigt
+	_opa_sack.position = SACK_AM_BODEN + Vector2(0, -1)
+	(R.current.get_node_or_null("Props") as Node).add_child(_opa_sack)
+
+
+func _karton_davor() -> void:
+	var grund = R.current.get_prop("Background")
+	if not is_instance_valid(grund) or grund.texture == null:
+		return
+	_opa_karton = Polygon2D.new()
+	_opa_karton.texture = grund.texture
+	_opa_karton.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_opa_karton.modulate = grund.modulate
+	var ecken := PackedVector2Array(KARTON_VORN)
+	_opa_karton.polygon = Transform2D(0.0, Vector2(0, -OPA_AM_KARTON.y - 4.0)) * ecken
+	_opa_karton.uv = ecken
+	_opa_karton.position = Vector2(0, OPA_AM_KARTON.y + 4.0)
+	(R.current.get_node("Props") as Node).add_child(_opa_karton)
+
+
+func _opa_traegt_ei(opa: CQFigur) -> void:
+	opa.geste_ende()
+	await opa.laufen_zu(OPA_AN_MASCHINE, 85.0, "ei_gehen")
+	if CQFigur.gesten_aus() or not is_instance_valid(opa) or not opa.is_inside_tree():
+		return
+	opa.schauen_zu(FASSUNG_LINKS.x - 40.0)
+	opa.geste("ei_heben", false)
+	# Mit dem ersten leeren Bild (Schritt 7 von 13) liegt das Ei in der Fassung
+	await Spiel.get_tree().create_timer(7 * 0.17).timeout
+	if is_instance_valid(opa) and opa.is_inside_tree() and _opa_platz != Vector2.INF:
+		_in_fassung("res://grafik/props/f_drachenei_klein.png", FASSUNG_LINKS)
+
+
+func _mehlsack_dazu(blase: String) -> void:
+	if blase != "FI_DACH_NAR_0080_2":
+		return
+	Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
+	# Er tritt zur Seite, damit beide Fassungen zu sehen sind, hebt den Sack vom Boden und schiebt ihn hinein. Vorher
+	# erschien nur ein brauner Sack auf der braunen Maschine (Sebastian, 28.12.2026).
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and not CQFigur.gesten_aus():
+		_sack_fertig = false
+		opa.geste_ende()
+		await opa.laufen_zu(OPA_DANEBEN, 90.0, "walk", true)
+		if _opa_platz != Vector2.INF and not CQFigur.gesten_aus():
+			opa.schauen_zu(FASSUNG_RECHTS.x - 40.0)
+			opa.geste("mehlsack_heben", false)
+			_sack_weg()  # ab dem ersten Bild zeigt sein Blatt den Sack
+			await Spiel.get_tree().create_timer(opa.bild_zeit("mehlsack_heben", 17)).timeout
+	_sack_weg()
+	if _opa_platz != Vector2.INF:
+		_in_fassung("res://grafik/props/f_mehlsack_klein.png", FASSUNG_RECHTS)
+		if not CQFigur.gesten_aus():
+			await Spiel.get_tree().create_timer(0.7).timeout
+	_sack_fertig = true
+
+
+func _sack_weg() -> void:
+	if is_instance_valid(_opa_sack):
+		_opa_sack.queue_free()
+
+
+func _in_fassung(pfad: String, wo: Vector2) -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = load(pfad)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = wo + Vector2(0, -10)
+	R.current.add_child(sp)
+	_fassungen.append(sp)
+	var t := sp.create_tween()
+	t.tween_property(sp, "position", wo, 0.25).set_ease(Tween.EASE_IN)
+
+
+## „Die Maschine schluckt beides mit einem Klack“: Ei und Sack rutschen in die Fassungen, Opa geht zurück.
+func _opa_ei_fertig() -> void:
+	if Spiel.zeile_gesagt.is_connected(_mehlsack_dazu):
+		Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
+	while not _sack_fertig and not CQFigur.gesten_aus():
+		await Spiel.get_tree().process_frame
+	_sack_fertig = true
+	_sack_weg()
+	if is_instance_valid(_opa_karton):
+		_opa_karton.queue_free()
+	var opa = C.get_character("Opa")
+	var platz := _opa_platz
+	_opa_platz = Vector2.INF
+	for sp in _fassungen:
+		if is_instance_valid(sp):
+			var t: Tween = sp.create_tween()
+			t.tween_property(sp, "scale", Vector2(0.6, 0.0), 0.18)
+			t.tween_callback(sp.queue_free)
+	_fassungen.clear()
+	if platz == Vector2.INF or not opa is CQFigur or not opa.is_inside_tree():
+		return
+	opa.geste_ende()
+	await opa.laufen_zu(platz, 85.0)
+	opa.hinstellen(platz)
+	opa.schauen_zu(C.Max.position.x)
 
 
 func _opa_ruft() -> void:
@@ -744,7 +961,10 @@ func _aufstellen(c: PopochiuCharacter, platz: Vector2) -> void:
 	if Spiel.testmodus or E.cutscene_skipped:
 		Spiel.hinstellen(c, platz)
 	else:
-		await c.laufen_zu(platz, 110.0)
+		# höchstens so schnell, wie die Beine tragen (Opa rutschte mit 110 px/s)
+		var natuerlich: float = c.gang_tempo_natuerlich()
+		var tempo := 110.0 if natuerlich <= 0.0 else minf(110.0, natuerlich * CQFigur.BEINE_MAX)
+		await c.laufen_zu(platz, tempo)
 
 
 func _kommt(schalter: String) -> void:
@@ -889,10 +1109,12 @@ const ROBOTER_OFENTUER := Vector2(298, 296)  # links vom Ofen, die Hand an der r
 
 func _roboter_haelt_tuer(laufen: bool) -> void:
 	var r = C.get_character("Modell0815")
-	if not (r is CQFigur) or not r.is_inside_tree() or not r.hat_animation("ofentuer_halten"):
+	if not (r is CQFigur) or not r.is_inside_tree():
 		return
 	var halten := _g("F1b") and not _g("F1d")
-	r.idle_animation = "ofentuer_halten" if halten else "idle"
+	# 08/15 trägt im Finale das Blatt des Hausmeisters (character_modell_0815.gd) und hat dort die Pose
+	var pose := "ofentuer_halten" if r.hat_animation("ofentuer_halten") else "idle"
+	r.idle_animation = pose if halten else "idle"
 	if not halten:
 		r._play_idle()
 		return
@@ -902,6 +1124,9 @@ func _roboter_haelt_tuer(laufen: bool) -> void:
 		r.position = ROBOTER_OFENTUER
 		r.update_scale()
 	r.schauen_zu(ROBOTER_OFENTUER.x + 100.0)
+	var ziel := R.current.get_node_or_null("Hotspots/Empfaenger") as PopochiuClickable
+	if ziel:  # am Platz links vor dem Ofen steht jetzt 08/15
+		ziel.walk_to_point = ziel.to_local(Vector2(400, 270))
 	if laufen and r.hat_animation("ofentuer_start"):
 		await r.geste("ofentuer_start")  # Prüfung 24.12.: Mopp anlehnen, Hände heben, statt sofort Hände oben
 	r._play_idle()
@@ -1046,12 +1271,102 @@ func ansehen_inventar_energiezelle(_obj, _x) -> bool:
 	return true
 
 
-## PF-B10: der Teig schießt aus der Ofentür, die nichts mehr hält, und trifft Max ins Gesicht (FI_RAET_NAR_0350)
+## Max zielt mit der Zündkapsel (gesten_finale.gd, FI_RAET_NAR_0260), solange der Spieler wählt.
+func _zuendkapsel_zielen() -> void:
+	if C.Max is CQFigur:
+		C.Max.geste_ueber_szene = true
+
+
+## Er drückt (oder lässt es) und steckt sie wieder ein.
+func _zuendkapsel_weg(druecken: bool) -> void:
+	var m := C.Max as CQFigur
+	if m == null:
+		return
+	m.geste_ueber_szene = false
+	if CQFigur.gesten_aus() or not m.geste_laeuft:
+		m.geste_ende()
+		return
+	if druecken:
+		await m.geste("fernbedienung_druecken", true, CQFigur.GESTE_HALTEN, 12, 13)
+	m.geste("fernbedienung_druecken", false, "", 14)
+
+
+## PF-B10: Max drückt, die Ofentür fliegt auf, der Teig fliegt aus dem Ofen und trifft ihn ins Gesicht; die Tür
+## fällt erst mit der zweiten Blase zu (FI_RAET_NAR_0350). Vorher platzte der Teig ohne Weg vor seinem Gesicht,
+## und die Tür blieb zu (30.12.2026).
+const OFEN_MITTE := Vector2(366, 232)
+const MAX_AM_OFEN := Vector2(296, 312)  # links vor dem Ofen: frei zu sehen, die Tür schlägt nach rechts auf
+var _teig_fliegt := false
+var _ofentuer: Sprite2D
+
+
 func _teig_schwall() -> void:
-	if is_instance_valid(C.Max):
-		Spiel.effekt_einmal(
-			"effekt_teig", 6, C.Max.global_position + Vector2(0, -150) * C.Max.scale.y, 10.0
+	_teig_flug()  # läuft neben dem Satz her
+
+
+func _teig_flug() -> void:
+	var m := C.Max as CQFigur
+	if m == null or not m.is_inside_tree() or CQFigur.gesten_aus():
+		if m:
+			m.geste_ueber_szene = false
+		return
+	_teig_fliegt = true
+	m.geste_ueber_szene = false
+	m.geste("fernbedienung_druecken", false, CQFigur.GESTE_HALTEN, 12, 13)
+	await _warten(0.5)
+	_ofentuer = _ofen_bild("finale_ofentuer_offen", OFEN_MITTE)
+	await _warten(0.12)
+	var teig := _ofen_bild("effekt_teig", OFEN_MITTE)
+	if teig and is_instance_valid(m):
+		var gesicht := (
+			m.position + Vector2(signf(OFEN_MITTE.x - m.position.x) * 12.0, -156) * m.scale.abs()
 		)
+		teig.hframes = 6
+		teig.z_index = 50
+		teig.flip_h = gesicht.x < OFEN_MITTE.x
+		var t := teig.create_tween()
+		t.tween_method(
+			func(k: float):
+				teig.frame = 0 if k < 0.3 else 1
+				teig.scale = Vector2.ONE * lerpf(0.5, 0.8, k)
+				teig.position = Vector2(
+					lerpf(OFEN_MITTE.x, gesicht.x, k),
+					CQFigur.bogen_y(OFEN_MITTE.y, gesicht.y, 14.0, k)
+				),
+			0.0,
+			1.0,
+			0.3
+		)
+		await t.finished
+		teig.queue_free()
+	if is_instance_valid(m) and not CQFigur.gesten_aus():
+		m.geste("teig_gesicht", false, CQFigur.GESTE_HALTEN, 1)
+	_teig_fliegt = false
+
+
+func _ofentuer_zu() -> void:
+	while _teig_fliegt and not CQFigur.gesten_aus():
+		await E.get_tree().process_frame
+	if is_instance_valid(_ofentuer):
+		_ofentuer.queue_free()
+
+
+func _ofen_bild(bild: String, mitte: Vector2) -> Sprite2D:
+	var props: Node = R.current.get_node_or_null("Props") if is_instance_valid(R.current) else null
+	if props == null:
+		return null
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/ambiente/%s.png" % bild)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = mitte
+	props.add_child(sp)
+	var grund := props.get_node_or_null("Background")
+	props.move_child(sp, grund.get_index() + 1 if grund else 0)
+	return sp
+
+
+func _warten(sekunden: float) -> void:
+	await E.get_tree().create_timer(sekunden).timeout
 
 
 ## Schritt D: Zündkapsel auf den Empfänger, die rote Taste heißt Stopp.
@@ -1067,11 +1382,13 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 			if Zustand.wert("FI_FERNBEDIENUNG", "") != "zuendkapsel":
 				await _sag("FI_RAET_MAX_0450")
 				return true
-			await _szene(["FI_RAET_OPA_0250", "FI_RAET_NAR_0260"])
+			await _szene(["FI_RAET_OPA_0250", _zuendkapsel_zielen, "FI_RAET_NAR_0260"])
 			var wahl := await Spiel.auswahl(TASTEN)
 			if wahl < 0:  # Rechtsklick: keine Taste gedrückt, nie die rote (R6-FI-17)
+				_zuendkapsel_weg(false)
 				return true
 			if wahl < TASTE_FEHL.size():
+				await _zuendkapsel_weg(true)
 				if wahl == 1:  # Programm: im Ofenfenster erscheint kurz ein Nachrichtensprecher aus Teig (PF-B17)
 					Spiel.effekt_einmal("finale_ofenfenster", 3, OFENFENSTER, 2.5)
 				await _szene(TASTE_FEHL[wahl])
@@ -1081,13 +1398,16 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 				await _szene(
 					[
 						_teig_schwall,
-						"FI_RAET_NAR_0350",
+						Spiel.z_erste("NAR", "FI_RAET_NAR_0350"),
+						_ofentuer_zu,
+						Spiel.z_rest("NAR", "FI_RAET_NAR_0350"),
 						"FI_RAET_MAX_0360",
 						"FI_RAET_PIX_0370",
 						"FI_RAET_OPA_0380"
 					]
 				)
 				return true
+			await _zuendkapsel_weg(true)
 			await _sag("FI_RAET_MAX_0280")
 			Zustand.loese("F1d")
 			_roboter_haelt_tuer(false)
@@ -1183,7 +1503,7 @@ func _oma_kommt() -> void:
 		await _abgeben("omas_kekse")
 	Zustand.setze("FI_OMA_KLOPFT", false)
 	# Gespeichert wird nach der Ankunftsszene im Wohnzimmer (CQRaum), nicht hier oben (R6-FI-16)
-	Spiel.herkunft_raum = ""
+	Spiel.herkunft_raum = "Dachboden"  # rechts am Tisch (VonDachboden), sonst stand Max vor Zeldina
 	await R.goto_room(Bauplan.raum_script_name("wohnzimmer"))
 
 
@@ -1220,6 +1540,7 @@ func _kuchen_offen() -> bool:
 func _kuchen_szene() -> void:
 	await _szene(
 		[
+			_oma_schneidet,
 			Spiel.z_rest("NAR", "FI_WOHN_NAR_0010"),
 			_kuchen_anschneiden,
 			"FI_WOHN_OMA_0020",
@@ -1232,9 +1553,48 @@ func _kuchen_szene() -> void:
 	Zustand.setze("FI_KUCHEN_AN")  # falls übersprungen
 
 
+## Oma dreht sich zum Couchtisch und schneidet zum Satz „Oma schneidet an“ (Fund B9: vorher schnitt sie mit dem
+## Rücken zum Kuchen vor Max in die Luft, und schon bei der Ankunft).
+const OMA_AM_KUCHEN := -7.0  # kleiner Schritt zurück: Das Messer liegt über dem Kuchen statt dahinter
+const MESSER_GENOMMEN := 0.1  # Sekunden nach Beginn von kuchen_schneiden: Es liegt vorher und nachher auf dem Tisch
+const DRITTER_SCHNITT := 2.5
+const MESSER_ABGELEGT := 3.0
+
+
+func _oma_schneidet() -> void:
+	var oma = C.get_character("Oma")
+	if CQFigur.gesten_aus() or not oma is CQFigur or not oma.is_inside_tree():
+		return
+	await oma.laufen_zu(oma.position + Vector2(OMA_AM_KUCHEN, 0), 60.0, "walk", true)
+	oma.schauen_zu(oma.position.x + 100.0)
+	oma.geste("kuchen_schneiden", false)
+	_kuchen_ist_angeschnitten()
+	_messer_liegt_nicht()
+
+
+## Angeschnitten ist er, wenn sie das Messer nach dem dritten Schnitt hebt, nicht erst nach dem ganzen Satz
+func _kuchen_ist_angeschnitten() -> void:
+	await Spiel.get_tree().create_timer(DRITTER_SCHNITT).timeout
+	Zustand.setze("FI_KUCHEN_AN")
+
+
+func _messer_liegt_nicht() -> void:
+	await Spiel.get_tree().create_timer(MESSER_GENOMMEN).timeout
+	Zustand.setze("FI_MESSER_HAND")
+	await Spiel.get_tree().create_timer(MESSER_ABGELEGT - MESSER_GENOMMEN).timeout
+	Zustand.setze("FI_MESSER_HAND", false)
+
+
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
 func _kuchen_anschneiden() -> void:
 	Zustand.setze("FI_KUCHEN_AN")
+	var oma = C.get_character("Oma")
+	if CQFigur.gesten_aus() or not oma is CQFigur or not oma.is_inside_tree():
+		return
+	while oma.geste_laeuft and not E.cutscene_skipped:
+		await Spiel.get_tree().process_frame
+	await oma.laufen_zu(WOHN_PLAETZE.Oma, 90.0, "walk", true)
+	oma.schauen_zu(C.Max.position.x)
 
 
 func benutzen_oma(_obj, _x) -> bool:
@@ -1288,23 +1648,30 @@ func _mutter_kommt() -> void:
 	var herein := _raum_id() == "wohnzimmer"
 	if herein:
 		await _aufstellen(C.Max, MAX_MUTTER)
-		_pixel_auf_schrank()
+		await _pixel_auf_schrank()
 		Spiel.figur_hier("Mutter", true, MUTTER_TUER)  # kommt durch die Tür rechts herein (FI_WOHN_NAR_0220)
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
 	if herein:
 		var m = C.get_character("Mutter")
 		if m is CQFigur and m.is_inside_tree():
-			await m.laufen_zu(MUTTER_PLATZ, 85.0)
+			_mutter_tritt_ein(m)  # läuft neben „Max' Mutter kommt herein“ her, statt stumm davor (30.12.2026)
 	# Ohne Modell 08/15 sieht die Mutter ungespültes Geschirr statt des Roboters (Codex-Tiefenreview 05.12.)
 	var z := [
 		"FI_WOHN_NAR_0220" if Zustand.ist("W3_FREUND_0815") else "FI_WOHN_NAR_0225",
 		"FI_WOHN_MUT_0230",
 		"FI_WOHN_MUT_0240",
+		_mutter_zum_tisch,
 		"FI_WOHN_NAR_0250",
+		_mutter_haelt_liste,
 		"FI_WOHN_MUT_0260",
 		"FI_WOHN_MUT_0270",
-		"FI_WOHN_NAR_0280",
+		_mutter_legt_liste_weg,
+		_opa_geht_zu_max,
+		Spiel.z_erste("NAR", "FI_WOHN_NAR_0280"),
+		_opa_ist_da,
+		Spiel.z_rest("NAR", "FI_WOHN_NAR_0280"),
+		_opa_redet_mit_zettel,
 		"FI_WOHN_OPA_0290",
 		_max_aufrecht,
 		"FI_WOHN_NAR_0300",
@@ -1313,6 +1680,7 @@ func _mutter_kommt() -> void:
 		"FI_WOHN_NAR_0320",
 		"FI_WOHN_PIX_0330",
 		"FI_WOHN_OPA_0340",
+		_opa_steckt_zettel_ein,
 		"FI_WOHN_MAX_0350",
 		"FI_WOHN_OMA_0360",
 		"FI_WOHN_ZEL_0370",
@@ -1323,8 +1691,110 @@ func _mutter_kommt() -> void:
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
 	_pixel_faellt()  # falls die Szene übersprungen wurde
+	_mutter_legt_liste_weg()
+	_opa_steckt_zettel_ein()
+	var mutter = C.get_character("Mutter")
+	if mutter is CQFigur:
+		mutter.blick_fest = ""
 	await _abspann_szene()
 	_mutter_laeuft = false
+
+
+## Sie redet mit Oma und Opa, nicht mit Max hinter ihr; und Max sieht ihr nach, statt zur Tür (Runde 9)
+func _mutter_tritt_ein(m: CQFigur) -> void:
+	await m.laufen_zu(MUTTER_PLATZ, 85.0)
+	m.blick_fest = "links"
+	if not m.geste_laeuft:
+		m.schauen_zu(MUTTER_PLATZ.x - 100.0)
+	if C.Max is CQFigur:
+		C.Max.schauen_zu(MUTTER_PLATZ.x)
+
+
+## Der Zettel liegt auf dem Couchtisch: Die Mutter geht hin (Runde 9, B54)
+const MUTTER_TISCH := Vector2(394, 304)
+
+
+func _mutter_zum_tisch() -> void:
+	var m = C.get_character("Mutter")
+	if m is CQFigur and m.is_inside_tree() and _raum_id() == "wohnzimmer":
+		await m.laufen_zu(MUTTER_TISCH, 60.0)
+		m.schauen_zu(MUTTER_TISCH.x - 100.0)
+
+
+## Sie behält die Einkaufsliste in der Hand, auch zwischen den Sätzen, und liest mit bewegtem Mund daraus vor. Erst
+## nach „Wo ist die Milch?“ legt sie sie zurück (30.12.2026).
+func _mutter_haelt_liste() -> void:
+	var m = C.get_character("Mutter")
+	if m is CQFigur and m.is_inside_tree() and m.hat_animation("liste_reden"):
+		m.idle_animation = "liste_halten"
+		m.talk_animation = "liste_reden"
+
+
+func _mutter_legt_liste_weg() -> void:
+	var m = C.get_character("Mutter")
+	if not m is CQFigur or m.talk_animation != "liste_reden":
+		return
+	m.talk_animation = "talk"
+	m.idle_animation = "idle"
+	if m.is_inside_tree():
+		m.geste("liste_weglegen", false)
+
+
+## Opa geht mit dem Passwort zu Max, während Pixel vom Schrank aus peilt; vorher griff er quer vor Zeldina durch
+## den halben Raum (30.12.2026). Er geht vor den anderen vorbei und bleibt zwischen Tisch und Fernseher stehen.
+const OPA_BEI_MAX := Vector2(435, 342)
+const OPA_NACH_ZETTEL := Vector2(338, 340)
+
+
+func _opa_geht_zu_max() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and _raum_id() == "wohnzimmer":
+		_opa_laufen(opa, OPA_BEI_MAX)
+
+
+## Wer schnell weiterklickt, sieht den Zettel trotzdem erst, wenn Opa steht
+func _opa_ist_da() -> void:
+	var opa = C.get_character("Opa")
+	while (
+		opa is CQFigur
+		and opa.is_inside_tree()
+		and not E.cutscene_skipped
+		and opa.idle_animation != "zettel_halten"
+		and opa.position.distance_to(OPA_BEI_MAX) > 2.0
+		and _raum_id() == "wohnzimmer"
+	):
+		await Spiel.get_tree().process_frame
+
+
+func _opa_laufen(opa: CQFigur, ziel: Vector2) -> void:
+	await opa.laufen_zu(ziel, 78.0)
+	opa.schauen_zu(ziel.x + 100.0)
+
+
+## Opa hält Max den Zettel hin (zettel_zeigen, dann zettel_halten als Ruhe) und redet auch so, bis er ihn nach
+## „Du hast es ja gar nicht genommen“ wieder einsteckt (Runde 9, B49).
+func _opa_redet_mit_zettel() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and opa.hat_animation("zettel_reden"):
+		opa.idle_animation = "zettel_halten"
+		opa.talk_animation = "zettel_reden"
+
+
+func _opa_steckt_zettel_ein() -> void:
+	var opa = C.get_character("Opa")
+	if not opa is CQFigur or opa.talk_animation != "zettel_reden":
+		return
+	opa.talk_animation = "talk"
+	opa.idle_animation = "idle"
+	if opa.is_inside_tree():
+		_opa_tritt_zurueck(opa)
+
+
+## Der Bildschirm muss für Toadi frei sein
+func _opa_tritt_zurueck(opa: CQFigur) -> void:
+	await opa.geste("zettel_weg")
+	if is_instance_valid(opa) and opa.is_inside_tree() and _raum_id() == "wohnzimmer":
+		await _opa_laufen(opa, OPA_NACH_ZETTEL)
 
 
 ## „Einen Kater auf dem Schrank“ (FI_WOHN_NAR_0220): Pixel liegt oben, Pfote und Schwanz hängen herunter.
@@ -1333,6 +1803,11 @@ func _pixel_auf_schrank() -> void:
 	if not (p is CQFigur and p.is_inside_tree() and p.hat_animation("auf_schrank")):
 		return
 	p.geste_ende()
+	# Er springt übers Sofa hinauf, statt im nächsten Bild oben zu sitzen (Runde 9, B53)
+	if not CQFigur.gesten_aus() and p.visible and p.position.distance_to(PIXEL_SCHRANK) > 60.0:
+		await p.laufen_zu(PIXEL_VOR_SOFA, 150.0)
+		await p.springen_zu(PIXEL_SOFA, 30.0, 0.5)
+		await p.springen_zu(PIXEL_SCHRANK, 36.0, 0.55)
 	Spiel.hinstellen(p, PIXEL_SCHRANK)
 	p.schauen_zu(PIXEL_SCHRANK.x + 100.0)
 	p.geste("auf_schrank", false, CQFigur.GESTE_HALTEN)
@@ -1451,6 +1926,7 @@ func _max_zur_tuer() -> void:
 
 func nach_uebergang_supermarkt(_raum, _x) -> bool:
 	_max_aufrecht()  # gilt bei jedem Betreten, auch nach dem Laden
+	_ladentuer_zu()
 	if Zustand.ist("FI_SUPERMARKT"):
 		return false
 	Zustand.setze("FI_SUPERMARKT")
@@ -1513,12 +1989,61 @@ func _max_geht_hinein() -> void:
 	var m := C.Max as CQFigur
 	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(m) or not m.is_inside_tree():
 		return
-	await m.laufen_zu(LADENTUER, 45.0)
+	await _ladentuer_auf()
 	if not is_instance_valid(m) or not m.is_inside_tree():
 		return
-	var tw := m.create_tween()
-	tw.tween_property(m, "modulate:a", 0.0, 1.0)
-	await m.laufen_zu(LADENTUER - Vector2(0, 14), 14.0)
+	# In einem Zug bis hinter die Schwelle: Nach jedem Weg dreht sich die Figur sonst kurz zur Seite (Fund B56)
+	m.laufen_zu(LADENTUER - Vector2(0, 26), 45.0)
+	while is_instance_valid(m) and m.is_inside_tree() and m.position.y > LADENTUER.y - 6.0:
+		await Spiel.get_tree().process_frame
+		if E.cutscene_skipped:
+			return
+	if is_instance_valid(m):
+		var tw := m.create_tween()
+		tw.tween_property(m, "modulate:a", 0.0, 0.4)
+
+
+## Zwei Flügel vor dem offenen Eingang des Raumbilds; sie gleiten zum Satz „Die Tür gleitet auf“ zur Seite (Fund B69).
+const TUER_ECKE := Vector2(279, 131)
+const TUER_MASS := Vector2(42, 126)
+var _tuerfluegel := []
+
+
+func _ladentuer_zu() -> void:
+	if not is_instance_valid(R.current) or not _tuerfluegel.filter(is_instance_valid).is_empty():
+		return
+	_tuerfluegel.clear()
+	var props := R.current.get_node("Props")
+	for i in 2:
+		var sp := Sprite2D.new()
+		sp.texture = preload("res://grafik/props/w0_supermarkt_tuer.png")
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.centered = false
+		sp.region_enabled = true
+		props.add_child(sp)
+		props.move_child(sp, props.get_node("Background").get_index() + 1)
+		_tuerfluegel.append(sp)
+	_ladentuer_stellen(0.0)
+
+
+func _ladentuer_stellen(auf: float) -> void:
+	var weg := roundf(TUER_MASS.x * auf)
+	for i in _tuerfluegel.size():
+		var sp: Sprite2D = _tuerfluegel[i]
+		if not is_instance_valid(sp):
+			continue
+		sp.region_rect = Rect2(weg if i == 0 else TUER_MASS.x, 0, TUER_MASS.x - weg, TUER_MASS.y)
+		# Nach y sortiert: gleich hinter dem Hintergrund, vor allen Figuren im Raum
+		sp.position = Vector2(TUER_ECKE.x + (0.0 if i == 0 else TUER_MASS.x + weg), 190.0)
+		sp.offset = Vector2(0, TUER_ECKE.y - 190.0)
+
+
+func _ladentuer_auf() -> void:
+	if _tuerfluegel.filter(is_instance_valid).is_empty():
+		return
+	var t := R.current.create_tween()
+	t.tween_method(_ladentuer_stellen, 0.0, 1.0, 0.9)
+	await t.finished
 
 
 ## Ein Foto über das vorige blenden. Die Unterschrift ist Text aus texte.csv und steht im weißen Rand (R6-FI-10).

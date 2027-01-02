@@ -1,13 +1,14 @@
 {
  "bild": [
-  124,
-  82
+  204,
+  142
  ],
+ "spalten": 50,
  "animationen": {
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {
@@ -17,54 +18,40 @@
    "schleife": true
   },
   "abziehen": {
-   "von": 35,
-   "bilder": 16,
+   "von": 50,
+   "bilder": 9,
    "ms": 100,
    "schleife": false,
    "folge": [
-    13,
-    14,
-    15,
     0,
     1,
+    8,
     2,
     3,
     4,
     5,
     6,
     7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    12,
-    12,
-    12,
-    12,
-    12,
-    12,
-    12,
-    12,
-    11,
-    10,
-    9,
-    8,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
     7,
     6,
     5,
     4,
     3,
     2,
+    8,
     1,
-    0,
-    15,
-    14,
-    13
+    0
    ]
   },
   "putzen": {
-   "von": 12,
+   "von": 8,
    "bilder": 7,
    "ms": 120,
    "schleife": true,
@@ -94,40 +81,41 @@
    ]
   },
   "talk": {
-   "von": 19,
-   "bilder": 4,
+   "von": 15,
+   "bilder": 7,
    "ms": 150,
    "schleife": true,
    "folge": [
     0,
+    4,
     0,
+    4,
+    1,
+    5,
+    1,
+    5,
     1,
     1,
-    1,
-    1,
-    0,
-    0,
-    1,
-    1,
+    5,
     1,
     2,
     3,
+    6,
     3,
-    3,
-    3,
+    6,
     3,
     3
    ]
   },
   "weggehen": {
-   "von": 23,
+   "von": 22,
    "bilder": 8,
    "ms": 100,
    "schleife": true,
    "schritt_px": 44
   },
   "schwanz_zucken": {
-   "von": 31,
+   "von": 30,
    "bilder": 4,
    "ms": 120,
    "schleife": true,
@@ -145,7 +133,41 @@
     2,
     1
    ]
+  },
+  "aufstehen": {
+   "von": 42,
+   "bilder": 8,
+   "ms": 90,
+   "schleife": false
+  },
+  "faellt": {
+   "von": 59,
+   "bilder": 16,
+   "ms": 90,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    15,
+    15,
+    0
+   ]
   }
- },
- "spalten": 35
+ }
 }

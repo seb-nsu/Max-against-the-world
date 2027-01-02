@@ -7,17 +7,11 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 368,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3
-   ]
+   "ms": 820,
+   "schleife": true
   },
   "talk": {
-   "von": 15,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,18 +39,11 @@
    ]
   },
   "seitschritt": {
-   "von": 21,
-   "bilder": 33,
+   "von": 18,
+   "bilder": 35,
    "ms": 90,
    "schleife": false,
    "folge": [
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
     10,
     11,
     12,
@@ -79,11 +66,36 @@
     29,
     30,
     31,
-    32
+    33,
+    33,
+    34,
+    34,
+    33,
+    33,
+    32,
+    34,
+    34,
+    31,
+    29,
+    27,
+    25,
+    23,
+    21,
+    19,
+    17,
+    15,
+    13,
+    11,
+    9,
+    7,
+    5,
+    3,
+    0,
+    0
    ]
   },
   "ruhe_gemalt": {
-   "von": 11,
+   "von": 8,
    "bilder": 4,
    "ms": 368,
    "schleife": true
@@ -95,6 +107,5 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (sicherheitsmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 21
+ "quelle": "tools/grafik_w4/gesten_w4.py (sicherheitsmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

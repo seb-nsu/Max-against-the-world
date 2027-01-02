@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 2,
-   "ms": 320,
+   "ms": 740,
    "schleife": true,
    "folge": [
     0,
@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 38,
+   "von": 27,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -64,7 +64,7 @@
    ]
   },
   "brille_ab": {
-   "von": 44,
+   "von": 104,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -94,39 +94,51 @@
    ]
   },
   "fliege": {
-   "von": 13,
-   "bilder": 3,
+   "von": 8,
+   "bilder": 9,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
-    0,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    7,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
     2,
     1,
-    1,
-    0,
     0,
     0
    ]
   },
   "walk": {
-   "von": 50,
+   "von": 39,
    "bilder": 17,
    "ms": 100,
    "schleife": true,
    "schritt_px": 119
   },
   "hausschuh": {
-   "von": 67,
+   "von": 110,
    "bilder": 22,
-   "ms": 75,
+   "ms": 100,
    "schleife": false,
    "folge": [
     0,
@@ -155,9 +167,45 @@
    ]
   },
   "kopierer": {
-   "von": 89,
-   "bilder": 21,
-   "ms": 75,
+   "von": 78,
+   "bilder": 12,
+   "ms": 90,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    7,
+    6,
+    5,
+    8,
+    8,
+    8,
+    5,
+    6,
+    7,
+    6,
+    5,
+    8,
+    8,
+    9,
+    10,
+    11,
+    0,
+    0
+   ]
+  },
+  "rede_geste": {
+   "von": 90,
+   "bilder": 14,
+   "ms": 120,
    "schleife": false,
    "folge": [
     0,
@@ -169,48 +217,31 @@
     6,
     7,
     8,
+    5,
+    5,
     9,
+    7,
+    8,
+    5,
     10,
+    7,
+    9,
     11,
+    6,
+    10,
     12,
+    8,
+    6,
+    10,
+    3,
     13,
-    12,
-    11,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    0
-   ]
-  },
-  "rede_geste": {
-   "von": 30,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
     1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
     0,
     0
    ]
   },
   "stumm": {
-   "von": 33,
+   "von": 132,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -220,6 +251,9 @@
     0,
     1,
     1,
+    2,
+    2,
+    2,
     2,
     2,
     2,
@@ -233,7 +267,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 36,
+   "von": 25,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -245,5 +279,5 @@
    "schleife": true
   }
  },
- "spalten": 44
+ "spalten": 90
 }

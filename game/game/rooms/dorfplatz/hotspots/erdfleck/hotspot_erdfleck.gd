@@ -55,6 +55,10 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 func _r8_setzen() -> void:
 	Zustand.setze_wert("W1_EIMER", "leer")
 	Zustand.loese("R8")
+	# Unsichtbar, bis sie wächst (_ranke_waechst): _zustand_anwenden zeigt sie sonst schon fertig.
+	var ranke := room.get_node_or_null("Props/Vordergrund_bohnenranke") as Sprite2D
+	if ranke and not ranke.visible and not Spiel.testmodus and not E.cutscene_skipped:
+		ranke.modulate.a = 0.0
 	room._zustand_anwenden()  # Ausgang Bohnenranke erscheint
 	# R5-AN-59: Max tritt zwei Schritte vom Rankenfuß zurück; die Ranke wächst, während der Erzähler
 	# davon spricht (nicht abwarten).

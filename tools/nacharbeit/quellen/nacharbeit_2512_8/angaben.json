@@ -1,0 +1,296 @@
+{
+ "alwin": {
+  "walk": {"zellen": 12}
+ },
+ "archimedes_handtuch": {
+  "heureka_posen": {"zellen": 11, "folge": [10, 0, 1, 2, 3, 4, 5, 4, 5, 4, 6, 7, 8, 9, 10]}
+ },
+ "beamter_1": {
+  "aufschrecken": {"zellen": 10},
+  "einnicken": {"zellen": 3, "folge": [0, 0, 0, 0, 2, 2, 2]},
+  "kurz_wach": {"zellen": 10}
+ },
+ "beamter_2": {
+  "brille_putzen": {"zellen": 16, "folge": [0, 0, 0, 2, 3, 4, 5, 14, 13, 12, 11, 10, 9, 8, 6, 7, 7, 1, 1, 15, 15, 1, 1, 15, 15, 1, 1, 15, 15, 1, 1, 7, 7, 6, 6, 8, 9, 10, 11, 12, 13, 14, 5, 4, 3, 2, 0, 0]}
+ },
+ "cicero": {
+  "armreif": {"zellen": 9},
+  "idle": {"zellen": 4},
+  "raeuspern": {"zellen": 7},
+  "rede": {"zellen": 5},
+  "rede_hintergrund": {"zellen": 67},
+  "redegesten": {"zellen": 3},
+  "reden_pose": {"zellen": 8},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "talk_alt": {"zellen": 4},
+  "toga_zupfen": {"zellen": 15},
+  "walk": {"zellen": 12}
+ },
+ "deckert": {
+  "stempeln": {"zellen": 17, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15, 14, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0], "ms": 90}
+ },
+ "dr_werbepause": {
+  "amboss": {"zellen": 3, "folge": [2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 0, 0], "ms": 120},
+  "aufkleber_polieren": {"zellen": 24, "folge": [0, 0, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 16, 17, 18, 19, 20, 21, 22, 23, 16, 17, 18, 19, 20, 21, 22, 23, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 2, 0, 0]},
+  "aufrappeln": {"zellen": 12},
+  "gestank_flucht": {"zellen": 16}
+ },
+ "empfangsdame": {
+  "kaugummi": {"zellen": 24}
+ },
+ "erzaehler": {
+  "idle": {"zellen": 4},
+  "stand_ohne_heft": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "talk_ohne_heft": {"zellen": 6}
+ },
+ "fabrikarbeiter": {
+  "hebel": {"zellen": 33}
+ },
+ "faehrmann": {
+  "muenze": {"zellen": 20},
+  "staken": {"zellen": 24},
+  "walk": {"zellen": 12, "ms": 95}
+ },
+ "fbi_agent": {
+  "lesen": {"zellen": 9},
+  "taste_geben": {"zellen": 9}
+ },
+ "flamingos": {
+  "idle": {"zellen": 4},
+  "talk": {"zellen": 6}
+ },
+ "fledermann": {
+  "idle": {"zellen": 4},
+  "reden_pose": {"zellen": 4},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6}
+ },
+ "gerd_glueck": {
+  "laecheln_einfrieren": {"zellen": 4},
+  "rad_drehen": {"zellen": 16, "folge": [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 14, 15, 8, 9, 10, 10, 11, 12, 13, 0]}
+ },
+ "goblin_1": {
+  "idle": {"zellen": 4},
+  "pickel": {"zellen": 12},
+  "reden_pose": {"zellen": 8},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "talk_alt": {"zellen": 4},
+  "walk": {"zellen": 8}
+ },
+ "gollo": {
+  "ring_werfen": {"zellen": 11},
+  "ringschachtel": {"zellen": 24, "folge": [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 23]},
+  "walk": {"zellen": 9}
+ },
+ "grimmzahn": {
+  "idle": {"zellen": 4},
+  "protest": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "walk": {"zellen": 12}
+ },
+ "hausmeister": {
+  "lesen": {"zellen": 28, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 0]},
+  "ofentuer_halten": {"zellen": 14},
+  "ofentuer_start": {"zellen": 9},
+  "verbeugen": {"zellen": 16},
+  "warten": {"zellen": 6, "folge": [0, 0, 0, 3, 4, 5, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 5, 4, 3, 0, 0, 0]},
+  "wischen": {"zellen": 23, "folge": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 1]}
+ },
+ "herr_vier": {
+  "kochen_strahlend": {"zellen": 4, "folge": [0, 0, 0, 1, 1, 2, 2, 3, 3, 2, 2, 3, 3, 2, 2, 3, 3, 2, 2, 3, 3, 1, 1, 0, 0]},
+  "kochen_weinend": {"zellen": 7}
+ },
+ "hofkater": {
+  "talk": {"zellen": 7, "folge": [0, 4, 0, 4, 1, 5, 1, 5, 1, 1, 5, 1, 2, 3, 6, 3, 6, 3, 3]},
+  "weggehen": {"zellen": 8}
+ },
+ "huhn": {
+  "plustern": {"zellen": 6},
+  "talk": {"zellen": 6}
+ },
+ "humbert": {
+  "gehen_leer": {"zellen": 8},
+  "keller": {"zellen": 6},
+  "talk": {"zellen": 6},
+  "tuer_griff": {"zellen": 3},
+  "walk": {"zellen": 12}
+ },
+ "hyaene": {
+  "aufstehen": {"zellen": 7, "folge": [0, 1, 2, 2, 4, 5, 6]},
+  "lachen_liegt": {"zellen": 8, "folge": [1, 2, 3, 4, 5, 6, 7]},
+  "walk": {"zellen": 15}
+ },
+ "kalle": {
+  "entsetzt": {"zellen": 21, "folge": [0, 0, 19, 19, 20, 20, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 14, 4, 3, 3, 2, 1, 1, 20, 20, 19, 19, 0]},
+  "jubel": {"zellen": 13},
+  "tabelle": {"zellen": 18}
+ },
+ "kommissar": {
+  "notieren": {"zellen": 12, "folge": [0, 0, 1, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 10, 11, 10, 11, 10, 11, 10, 11, 11, 3, 2, 1, 0, 0]}
+ },
+ "maklerin": {
+  "notieren": {"zellen": 24, "folge": [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 19, 21, 22, 23]},
+  "walk": {"zellen": 12}
+ },
+ "max": {
+  "aufrappeln": {"zellen": 9},
+  "aufrappeln_steh": {"zellen": 6, "ms": 120, "schleife": false},
+  "benutzen": {"zellen": 7},
+  "bohne": {"zellen": 25, "folge": [0, 1, 2, 2, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 8, 9, 8, 9, 9, 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 17, 18, 24, 18, 24, 18, 24, 18, 24, 19, 19, 19, 19, 20, 21, 22, 23, 23, 23, 23, 23]},
+  "diskus": {"zellen": 17},
+  "fernbedienung_druecken": {"zellen": 15, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 13, 12, 12, 12, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]},
+  "gedankentrick": {"zellen": 16},
+  "gehen_hinten": {"zellen": 10},
+  "gehen_vorn": {"zellen": 12},
+  "hinknien_dose": {"zellen": 16, "folge": [0, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 11, 12, 13, 14, 15, 0, 0]},
+  "hinknien_tasse": {"zellen": 17, "folge": [0, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 11, 12, 12, 5, 4, 3, 2, 1, 0, 0]},
+  "kochloeffel": {"zellen": 11},
+  "landung": {"zellen": 1},
+  "lichtroehre_schwingen": {"zellen": 16, "folge": [0, 1, 1, 1, 1, 5, 6, 6, 7, 8, 8, 9, 10, 11, 11, 11, 11, 11, 12, 13, 13, 13, 0]},
+  "melken": {"zellen": 11},
+  "mit_drachenei": {"zellen": 3},
+  "portalgeraet": {"zellen": 23, "folge": [0, 1, 2, 3, 20, 21, 22, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 5, 22, 21, 20, 17, 18, 19, 0]},
+  "sparschwein": {"zellen": 9},
+  "sparschwein_faellt": {"zellen": 10},
+  "speer": {"zellen": 14},
+  "talk_hand": {"zellen": 6},
+  "vom_boden_aufstehen": {"zellen": 11},
+  "wackeln": {"zellen": 13, "folge": [0, 0, 1, 2, 3, 3, 2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 8, 12, 0, 0]}
+ },
+ "max_kaesemann": {
+  "erstarren": {"zellen": 16},
+  "fernbedienung_druecken": {"zellen": 15, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 13, 12, 12, 12, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]},
+  "gehen_hinten": {"zellen": 10},
+  "gehen_vorn": {"zellen": 12},
+  "kopf_kratzen": {"zellen": 16},
+  "lichtroehre_schwingen": {"zellen": 18}
+ },
+ "max_pilz": {
+  "gehen_hinten": {"zellen": 10},
+  "gehen_vorn": {"zellen": 12}
+ },
+ "minka": {
+  "walk": {"zellen": 8}
+ },
+ "modell_0815": {
+  "lesen": {"zellen": 28, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 0]},
+  "wischen": {"zellen": 23, "folge": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 1]}
+ },
+ "moderwort_kochloeffel": {
+  "talk": {"zellen": 6}
+ },
+ "morphaeus": {
+  "walk": {"zellen": 12}
+ },
+ "mutter": {
+  "durchatmen": {"zellen": 2},
+  "idle": {"zellen": 4},
+  "liste_lesen": {"zellen": 5},
+  "reden_pose": {"zellen": 4},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "walk": {"zellen": 10},
+  "zettel_hinhalten": {"zellen": 2}
+ },
+ "mutti": {
+  "beleidigt": {"zellen": 2}
+ },
+ "oma": {
+  "gabel": {"zellen": 7},
+  "haende_huefte": {"zellen": 4},
+  "keks_beissen": {"zellen": 25, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 0]},
+  "walk": {"zellen": 15},
+  "zeigefinger": {"zellen": 12}
+ },
+ "opa": {
+  "batterie_einlegen": {"zellen": 13, "folge": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 0]},
+  "ei_einsetzen": {"zellen": 13, "folge": [0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 12, 12]},
+  "ei_gehen": {"zellen": 8, "ms": 95, "schleife": true},
+  "ei_heben": {"zellen": 6, "ms": 170, "folge": [0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5], "schleife": false},
+  "fernbedienung_zielen": {"zellen": 13},
+  "mehl_lachen": {"zellen": 6},
+  "talk": {"zellen": 6}
+ },
+ "piepsi": {
+  "idle": {"zellen": 8}
+ },
+ "pixel": {
+  "aufwachen": {"zellen": 19, "folge": [0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 13, 14, 15, 16, 17, 18, 7, 7, 8, 8, 9, 10, 11, 12, 12]},
+  "drehbuch_stibitzen": {"zellen": 28},
+  "gezogen": {"zellen": 14},
+  "haare": {"zellen": 17, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 15, 15, 16, 16]},
+  "hinlegen": {"zellen": 19, "folge": [0, 0, 1, 2, 3, 4, 4, 5, 5, 18, 17, 16, 15, 14, 13, 6, 6, 6, 7, 7, 8, 8, 8, 8, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12]},
+  "hoodie_ziehen": {"zellen": 14},
+  "niesen": {"zellen": 20}
+ },
+ "ramses": {
+  "zepter_tauschen": {"zellen": 5, "folge": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0]}
+ },
+ "schmied": {
+  "reden_pose": {"zellen": 8, "folge": [0, 1, 2, 3, 3, 3, 5, 6, 7]},
+  "schweiss_abwischen": {"zellen": 8},
+  "walk": {"zellen": 8}
+ },
+ "schmiede_ziege": {
+  "talk": {"zellen": 6}
+ },
+ "sicherheitsmann": {
+  "seitschritt": {"zellen": 33, "folge": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 31, 29, 27, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 0, 0]}
+ },
+ "smaugi": {
+  "kram_hergeben": {"zellen": 7}
+ },
+ "stabmacher": {
+  "mustern": {"zellen": 11, "folge": [0, 0, 7, 8, 9, 10, 2, 2, 2, 10, 9, 8, 7, 0, 0, 3, 4, 5, 6, 1, 1, 6, 5, 4, 3, 0]},
+  "talk": {"zellen": 6},
+  "walk": {"zellen": 12}
+ },
+ "toadi": {
+  "walk": {"zellen": 16}
+ },
+ "tourist": {
+  "walk": {"zellen": 11, "ms": 55}
+ },
+ "touristin": {
+  "walk": {"zellen": 11, "ms": 55}
+ },
+ "troedel_experte": {
+  "schaetzen": {"zellen": 13}
+ },
+ "waldemar": {
+  "fussbad": {"zellen": 22, "folge": [0, 20, 21, 1, 1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 12, 13, 14, 15, 16, 17, 18, 19, 12, 13, 14, 15, 16, 17, 18, 19, 6, 5, 4, 3, 2, 1, 21, 20, 0]},
+  "walk": {"zellen": 16}
+ },
+ "wonder_wilma": {
+  "joggen": {"zellen": 10}
+ },
+ "xxl_ziege": {
+  "gehen": {"zellen": 12},
+  "talk": {"zellen": 6},
+  "walk": {"zellen": 12}
+ },
+ "zappmann": {
+  "sitzen_reden": {"zellen": 6}
+ },
+ "zeldina": {
+  "kiste_schwert": {"zellen": 18, "folge": [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 9, 12, 13, 14, 15, 16, 17, 10, 10, 10, 11, 11, 11, 11, 17, 16, 15, 14, 13, 12, 9, 8, 7, 6, 5, 4, 4, 3, 2, 1, 0]}
+ },
+ "zeldina_finale": {
+  "abstauben": {"zellen": 5},
+  "decke_ansehen": {"zellen": 2},
+  "kuchenteller": {"zellen": 3},
+  "walk": {"zellen": 16},
+  "zauberstab_einsetzen": {"zellen": 4}
+ },
+ "zeremonienmeister": {
+  "ankuendigen": {"zellen": 30},
+  "federkrone": {"zellen": 17}
+ },
+ "zombie": {
+  "aufstehen": {"zellen": 30, "folge": [0, 0, 0, 0, 1, 2, 3, 3, 5, 6, 7, 8, 9, 10, 11, 13, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 29]},
+  "ins_grab": {"zellen": 29, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 28, 28, 28]}
+ }
+}

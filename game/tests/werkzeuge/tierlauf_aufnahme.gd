@@ -52,8 +52,10 @@ func _lauf() -> void:
 	await create_timer(1.0).timeout
 	laeuft = false
 	await create_timer(0.2).timeout
-	_aufnehmen("hyaene", 5.0)
-	await W._hyaene_abgang()
+	_aufnehmen("hyaene", 14.0)
+	CQW4Leine.kommen()
+	await create_timer(4.0).timeout
+	await CQW4Leine.abfuehren()
 	await create_timer(0.5).timeout
 	laeuft = false
 	await create_timer(0.2).timeout

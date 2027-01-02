@@ -7,60 +7,90 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 350,
+   "ms": 800,
+   "schleife": true
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 6,
+   "ms": 110,
    "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "reden_finger": {
+   "von": 10,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
    "folge": [
     0,
     1,
     2,
-    3
-   ]
-  },
-  "talk": {
-   "von": 4,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "reden_finger": {
-   "von": 8,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
+    7,
+    6,
+    5,
+    4,
+    5,
+    6,
+    6,
+    5,
+    4,
+    5,
+    6,
+    5,
+    4,
+    5,
+    5,
+    3,
+    2,
     1,
-    1,
-    1,
-    1,
-    1,
-    0,
     0
    ]
   },
   "laken_werfen": {
-   "von": 10,
-   "bilder": 4,
+   "von": 18,
+   "bilder": 3,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
+    1,
+    1,
+    1,
+    1,
     2,
     2,
     2,
-    3,
-    3,
-    1,
-    1,
-    1,
-    1,
+    2,
+    2,
+    2,
+    2,
     0,
     0
    ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (fledermann_kopfueber) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 12
+ "quelle": "tools/grafik_w4/gesten_w4.py (fledermann_kopfueber) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

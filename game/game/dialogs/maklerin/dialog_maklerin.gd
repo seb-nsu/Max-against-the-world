@@ -60,11 +60,50 @@ func waehlen(id: String) -> bool:
 	return not await _nach_option(id)
 
 
+## „klappt das Klemmbrett zu, springt mit Schirm von der Wolke“ (Skript, W1_LUFT_MAK_0500): Sie geht nach vorn an
+## den Wolkenrand, spannt den Schirm auf und schwebt aus dem Bild. Vorher hüpfte sie auf der Stelle und verblasste.
+const WOLKENRAND := Vector2(1074, 344)
+
+
 func _sprung() -> void:
-	var mak := C.get_character("Maklerin")
-	if is_instance_valid(mak) and mak.is_inside_tree() and mak.has_method("springen_zu"):
-		await mak.springen_zu(mak.position + Vector2(70, 40), 30.0, 0.5)
-		await mak.ausblenden_und_weg(0.3)
+	var mak := C.get_character("Maklerin") as CQFigur
+	if CQFigur.gesten_aus() or mak == null or not mak.is_inside_tree():
+		return
+	await mak.laufen_zu(WOLKENRAND, 95.0)
+	if not mak.grafik_laden("maklerin_schirm"):
+		return
+	mak.schauen_zu(mak.position.x + 100.0)
+	await mak.geste("aufspannen", true, CQFigur.GESTE_HALTEN)
+	mak.play_animation("schweben")
+	mak.in_der_luft = true
+	var ab := mak.position
+	var flug := func(p: Vector2) -> void:
+		mak.position = p
+		mak.sync_buffered_position()
+	var t := mak.create_tween()
+	t.tween_method(flug, ab, ab + Vector2(14, -30), 0.4).set_trans(Tween.TRANS_SINE).set_ease(
+		Tween.EASE_OUT
+	)
+	# schaukelnd hinab, bis auch der Schirm unter dem Bildrand ist
+	t.tween_method(
+		func(k: float) -> void:
+			flug.call(
+				(
+					ab
+					+ Vector2(
+						14.0 + 18.0 * k + 8.0 * sin(k * 9.0), -30.0 + 320.0 * k * (0.55 + 0.45 * k)
+					)
+				)
+			),
+		0.0,
+		1.0,
+		2.6
+	)
+	await t.finished
+	mak.in_der_luft = false
+	mak.geste_ende()
+	Spiel.figur_hier("Maklerin", false)
+	mak.grafik_laden("")
 
 
 ## AP-10 (R5-AN-10): Toadi kommt vom Rankenende links ins Bild gerannt, keucht und bleibt links neben
@@ -84,7 +123,7 @@ func _toadi_kommt() -> void:
 		if Spiel.figur_im_weg(p, [t]) == null:
 			ziel = p
 			break
-	await t.laufen_zu(ziel, 150.0)
+	await t.laufen_zu(ziel, 120.0)
 	t.schauen_zu(mx.x)
 	if t.hat_animation("keuchen"):
 		await t.geste("keuchen")

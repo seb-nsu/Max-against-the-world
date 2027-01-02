@@ -162,13 +162,13 @@ position = Vector2(540, 314)
 [node name="Characters" type="Node2D" parent="." unique_id=1443171703]
 
 [node name="CharacterSitcomVater *" parent="Characters" unique_id=498754438 instance=ExtResource("25_22oqv")]
-position = Vector2(700, 300)
+position = Vector2(700, 306)
 
 [node name="CharacterSitcomMutter *" parent="Characters" unique_id=424208824 instance=ExtResource("26_nu2xa")]
 position = Vector2(860, 300)
 
 [node name="CharacterSitcomSohn *" parent="Characters" unique_id=68141443 instance=ExtResource("27_nfuav")]
-position = Vector2(1000, 304)
+position = Vector2(1005, 314)
 
 [node name="CharacterKommissar *" parent="Characters" unique_id=1799452822 instance=ExtResource("28_xwmjn")]
 position = Vector2(330, 306)

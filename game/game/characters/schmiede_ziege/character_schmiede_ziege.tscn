@@ -5,7 +5,7 @@
 
 [node name="CharacterSchmiedeZiege" type="Area2D" unique_id=1898849327]
 script = ExtResource("1_oo3ut")
-walk_speed = 180.0
+walk_speed = 90.0
 dialog_pos = Vector2(0, -97)
 script_name = "SchmiedeZiege"
 description = "UI_OBJ_SCHMIEDE_ZIEGE"

@@ -263,15 +263,19 @@
      "id": "herr_vier",
      "script_name": "HerrVier",
      "pos": [
-      208,
-      284
+      234,
+      268
+     ],
+     "gehe": [
+      318,
+      326
      ]
     },
     {
      "id": "weinender_mann",
      "script_name": "WeinenderMann",
      "pos": [
-      262,
+      106,
       302
      ]
     },
@@ -279,24 +283,36 @@
      "id": "strassenmusiker_w3",
      "script_name": "StrassenmusikerW3",
      "pos": [
-      760,
+      704,
       292
+     ],
+     "gehe": [
+      638,
+      298
      ]
     },
     {
      "id": "frau_regenschirm",
      "script_name": "FrauRegenschirm",
      "pos": [
-      880,
+      888,
       338
+     ],
+     "gehe": [
+      982,
+      342
      ]
     },
     {
      "id": "deckert",
      "script_name": "Deckert",
      "pos": [
-      822,
-      290
+      828,
+      300
+     ],
+     "gehe": [
+      758,
+      293
      ]
     },
     {
@@ -361,8 +377,8 @@
       201
      ],
      "gehe": [
-      500,
-      306
+      486,
+      294
      ],
      "ansehen": [
       {
@@ -418,6 +434,7 @@
        "figur": "PIX"
       }
      ],
+     "blick": "rechts",
      "benutzen": [
       {
        "zeile": "W3_STR_MAX_0040",
@@ -1031,6 +1048,10 @@
      "pos": [
       640,
       150
+     ],
+     "gehe": [
+      724,
+      304
      ]
     }
    ],
@@ -1340,7 +1361,8 @@
       14,
       14
      ],
-     "farbe": "#ffe680"
+     "farbe": "#ffe680",
+     "baseline": 213
     },
     {
      "art": "flackern",
@@ -1352,7 +1374,8 @@
       24,
       18
      ],
-     "farbe": "#7fff9f"
+     "farbe": "#7fff9f",
+     "baseline": 213
     },
     {
      "art": "bild",
@@ -1387,6 +1410,10 @@
      "pos": [
       962,
       336
+     ],
+     "gehe": [
+      1048,
+      338
      ]
     },
     {
@@ -1395,6 +1422,10 @@
      "pos": [
       900,
       312
+     ],
+     "gehe": [
+      830,
+      316
      ]
     },
     {
@@ -2238,7 +2269,8 @@
       6,
       8
      ],
-     "farbe": "#ff6080"
+     "farbe": "#ff6080",
+     "baseline": 213
     },
     {
      "art": "flackern",
@@ -2250,7 +2282,8 @@
       6,
       8
      ],
-     "farbe": "#ff6080"
+     "farbe": "#ff6080",
+     "baseline": 213
     },
     {
      "art": "bild",
@@ -2439,6 +2472,10 @@
      "pos": [
       236,
       314
+     ],
+     "gehe": [
+      356,
+      320
      ]
     },
     {
@@ -3938,7 +3975,8 @@
       24,
       18
      ],
-     "farbe": "#ffb347"
+     "farbe": "#ffb347",
+     "z": 0
     },
     {
      "art": "bild",
@@ -4016,8 +4054,8 @@
     }
    ],
    "hintergrund_nach": {
-    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png",
-    "W3_SPARSCHWEIN_ZERBROCHEN": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png"
+    "W3_SPARSCHWEIN_ZERBROCHEN": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v03.png",
+    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_haufen_v02.png"
    },
    "figuren": [
     {
@@ -4487,14 +4525,14 @@
      "script_name": "Scherben",
      "name_key": "UI_OBJ_SCHERBEN",
      "rect": [
-      428,
-      280,
-      56,
-      34
+      398,
+      330,
+      50,
+      28
      ],
      "gehe": [
-      456,
-      330
+      462,
+      334
      ],
      "ansehen": [
       {
@@ -4673,6 +4711,10 @@
      "pos": [
       600,
       282
+     ],
+     "gehe": [
+      548,
+      300
      ]
     },
     {
@@ -4681,6 +4723,10 @@
      "pos": [
       646,
       232
+     ],
+     "gehe": [
+      706,
+      302
      ]
     }
    ],
@@ -5778,6 +5824,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5791,6 +5838,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5804,6 +5852,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     },
     {
@@ -5817,6 +5866,7 @@
       4
      ],
      "farbe": "#ff3048",
+     "baseline": 290,
      "sonst": "R9c|W3_LASER_MATT"
     }
    ],

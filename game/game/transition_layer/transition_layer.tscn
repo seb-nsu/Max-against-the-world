@@ -409,6 +409,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [-0.001, 1.001]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Curtain:material:shader_parameter/smoothing_window")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
 
 [sub_resource type="Gradient" id="Gradient_4318t"]
 

@@ -114,7 +114,7 @@
     }
    ],
    "hintergrund_nach": {
-    "R1": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
+    "R1|W4_BALKEN_SORTIERT": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
    },
    "figuren": [
     {
@@ -604,23 +604,6 @@
     {
      "art": "ausschnitt",
      "rect": [
-      100,
-      124,
-      145,
-      145
-     ],
-     "mitte": [
-      172,
-      196
-     ],
-     "radius": 59,
-     "bewegung": "drehen",
-     "tempo": 0.6,
-     "spricht": "GER"
-    },
-    {
-     "art": "ausschnitt",
-     "rect": [
       430,
       258,
       127,
@@ -661,6 +644,10 @@
      "pos": [
       585,
       300
+     ],
+     "gehe": [
+      500,
+      303
      ]
     }
    ],
@@ -1095,7 +1082,7 @@
      "script_name": "SitcomVater",
      "pos": [
       700,
-      300
+      306
      ]
     },
     {
@@ -1110,8 +1097,8 @@
      "id": "sitcom_sohn",
      "script_name": "SitcomSohn",
      "pos": [
-      1000,
-      304
+      1005,
+      314
      ]
     },
     {
@@ -1742,6 +1729,10 @@
      "pos": [
       1200,
       334
+     ],
+     "gehe": [
+      1124,
+      338
      ]
     },
     {
@@ -1839,13 +1830,13 @@
      "script_name": "Mikrofonangel",
      "name_key": "UI_OBJ_MIKROFONANGEL",
      "rect": [
-      525,
+      610,
       0,
-      115,
-      80
+      125,
+      82
      ],
      "gehe": [
-      580,
+      660,
       320
      ],
      "ansehen": [
@@ -2319,8 +2310,8 @@
      330
     ],
     "von_spukhaus_keller": [
-     320,
-     276
+     226,
+     282
     ],
     "von_gluecksrad": [
      320,
@@ -2353,8 +2344,8 @@
     "zombie_haufen": {
      "bild": "res://grafik/ambiente/w4_zombie_haufen.png",
      "pos": [
-      528,
-      303
+      350,
+      268
      ],
      "nach": "W4_ZOMBIES_LIEGEN"
     }
@@ -2368,7 +2359,8 @@
       322,
       273
      ],
-     "fps": 3
+     "fps": 3,
+     "baseline": 228
     },
     {
      "art": "bild",
@@ -2445,8 +2437,12 @@
      "id": "zombie",
      "script_name": "Zombie",
      "pos": [
-      480,
-      300
+      406,
+      264
+     ],
+     "gehe": [
+      464,
+      292
      ]
     }
    ],
@@ -2456,14 +2452,14 @@
      "script_name": "Zombies",
      "name_key": "UI_OBJ_ZOMBIES",
      "rect": [
-      440,
-      195,
-      180,
-      95
+      381,
+      150,
+      110,
+      118
      ],
      "gehe": [
-      500,
-      310
+      285,
+      292
      ],
      "ansehen": [
       {
@@ -2490,7 +2486,7 @@
      "rect": [
       213,
       232,
-      222,
+      168,
       38
      ],
      "gehe": [
@@ -2719,8 +2715,8 @@
       100
      ],
      "gehe": [
-      320,
-      276
+      245,
+      280
      ],
      "erreichbar_ab": "R5",
      "ansehen": [
@@ -2871,6 +2867,10 @@
      "pos": [
       470,
       262
+     ],
+     "gehe": [
+      398,
+      284
      ]
     }
    ],
@@ -3809,6 +3809,10 @@
      "pos": [
       470,
       320
+     ],
+     "gehe": [
+      578,
+      322
      ]
     }
    ],
@@ -4038,14 +4042,14 @@
      "script_name": "Bettlaken",
      "name_key": "UI_OBJ_BETTLAKEN",
      "rect": [
-      400,
-      328,
-      24,
-      16
+      384,
+      325,
+      52,
+      20
      ],
      "gehe": [
-      390,
-      340
+      368,
+      344
      ],
      "textur": "res://grafik/props/bettlaken.png",
      "gegenstand": "bettlaken",
@@ -4156,22 +4160,22 @@
     {
      "art": "bild",
      "bild": "res://grafik/ambiente/w4_kaese_blubbert.png",
-     "bilder": 4,
+     "bilder": 8,
      "pos": [
-      115,
-      169
+      140,
+      160
      ],
-     "fps": 4
+     "fps": 5
     },
     {
      "art": "bild",
      "bild": "res://grafik/ambiente/w4_kaese_blubbert.png",
-     "bilder": 4,
+     "bilder": 8,
      "pos": [
-      187,
-      169
+      203,
+      160
      ],
-     "fps": 3
+     "fps": 4
     },
     {
      "art": "bild",
@@ -4219,6 +4223,10 @@
      "pos": [
       575,
       272
+     ],
+     "gehe": [
+      500,
+      276
      ]
     }
    ],
@@ -4701,8 +4709,12 @@
      "id": "dr_werbepause",
      "script_name": "DrWerbepause",
      "pos": [
-      760,
-      310
+      693,
+      271
+     ],
+     "gehe": [
+      586,
+      332
      ]
     }
    ],
@@ -5279,6 +5291,10 @@
      "pos": [
       826,
       306
+     ],
+     "gehe": [
+      722,
+      312
      ]
     }
    ],
@@ -6129,8 +6145,8 @@
      "bild": "res://grafik/ambiente/w4_band_klatscht.png",
      "bilder": 2,
      "pos": [
-      482,
-      140
+      502,
+      180
      ],
      "fps": 4,
      "sonst": "W4_APPLAUS_AUS"
@@ -6164,6 +6180,10 @@
      "pos": [
       252,
       284
+     ],
+     "gehe": [
+      312,
+      304
      ]
     }
    ],

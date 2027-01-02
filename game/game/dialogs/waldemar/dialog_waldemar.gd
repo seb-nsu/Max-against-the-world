@@ -36,10 +36,13 @@ func _waldemar_geht() -> void:
 	var w: CQFigur = C.get_character("Waldemar")
 	await Spiel.szene(
 		[
+			w.aus_dem_bad,
 			# R5-AN-79: erst bis zum Brückenende, dann den Weg hinunter zum Waldweg, nicht durch die Luft
-			func(): await w.laufen_zu(Vector2(430, 170), 90.0),
-			func(): await w.laufen_zu(Vector2(530, 203), 90.0),
-			func(): await w.laufen_zu(Vector2(615, 228), 90.0),
+			func(): await w.laufen_zu(Vector2(405, 178), 90.0),
+			# und vor der XXL-Ziege vorbei bis aus dem Bild (30.12.2026: vorher verschwand er hinter ihr)
+			func(): await w.laufen_zu(Vector2(470, 197), 90.0),
+			func(): await w.laufen_zu(Vector2(530, 223), 90.0),
+			func(): await w.laufen_zu(Vector2(720, 238), 90.0),
 			func(): Spiel.figur_hier("Waldemar", false),
 		]
 	)

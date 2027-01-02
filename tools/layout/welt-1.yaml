@@ -109,7 +109,7 @@ taverne:
   farbe: "#6e4a32"
   licht: "#f0d8bc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [477, 182], r: [30, 24]}
+    - {art: flackern, pos: [477, 182], r: [30, 24], baseline: 213}
     - {art: bild, bild: res://grafik/ambiente/kaminfeuer.png, bilder: 7, pos: [482, 212], fps: 8}   # W1-B61
     - {art: bild, bild: res://grafik/ambiente/fondue.png, bilder: 6, pos: [214, 142], fps: 6}   # W1-B62
     - {art: bild, bild: res://grafik/ambiente/w1_kerze_halter.png, bilder: 1, pos: [147, 192], fps: 1, baseline: 246}   # W1-G09 Kerze auf dem Tresen (tools/nacharbeit/kerze_ring.py)
@@ -130,6 +130,9 @@ taverne:
     gollo: [282, 264]
     minka: [192, 292]              # auf dem Boden vor dem Tresen, unter dem Topf: bewacht ihn (Sebastian, 14. November 2026: auf dem Tresen zu voll)
     huhn: [363, 180]             # sitzt im Korb des Hintergrunds; eigener Korb im Sprite abgeschnitten
+  gespraech:
+    humbert: [176, 336]          # tiefer vor dem Tresen: sein Kopf verdeckte Humberts Hände und den Krug
+    gollo: [212, 306]            # links vor ihm: Gollo schaut fest nach links zum Tresen
   blick:
     humbert: rechts
     gollo: links
@@ -167,8 +170,8 @@ schmiede:
   farbe: "#5d4a42"
   licht: "#f0d0b8"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [146, 160], r: [38, 30]}
-    - {art: flackern, pos: [167, 144], r: [14, 16]}
+    - {art: flackern, pos: [146, 160], r: [38, 30], baseline: 187}
+    - {art: flackern, pos: [167, 144], r: [14, 16], baseline: 187}
     - {art: bild, bild: res://grafik/ambiente/esse.png, bilder: 8, pos: [150, 186], fps: 8}   # W1-B63
   hintergrund: res://grafik/hintergruende/w1_bg_schmiede_v01.png
   tiefe: 0.8
@@ -179,6 +182,8 @@ schmiede:
   figuren:
     schmied: [330, 252]            # hinter dem Amboss (Hämmern); 24.12.: 10 px tiefer, sonst schwebten Zange und Hufeisen über dem Amboss
     schmiede_ziege: [470, 300]
+  gespraech:
+    schmied: [174, 292]          # links vor dem Amboss: Der Schmied schaut beim Hämmern nach links, von rechts redete er mit dem Rücken zu Max
   blick:
     schmied: links
   vordergrund:
@@ -230,7 +235,7 @@ zauberstabladen:
 klassenzimmer:
   farbe: "#5a6988"
   effekte:                     # lebendiger Hintergrund (P16, Review 14. November 2026)
-    - {art: flackern, pos: [195, 222], r: [20, 7]}
+    - {art: flackern, pos: [195, 222], r: [20, 7], baseline: 231}
     - {art: bild, bild: res://grafik/ambiente/kessel.png, bilder: 7, pos: [196, 182], fps: 7, deckung: 0.7}   # W1-B65
     - {art: bild, bild: res://grafik/ambiente/kessel_feuer.png, bilder: 7, pos: [195, 230], fps: 9}   # W1-B65, Feuer unter dem Kessel
   # Echter Hintergrund (13. November 2026, Sebastians Gemini-Fassung: Kessel unter dem Fenster, Bänke vor
@@ -248,6 +253,8 @@ klassenzimmer:
   figuren:
     alwin: [248, 245]
     toadi: [470, 262]   # nicht vor der Tür (Review 17.11., W1-08)
+  gespraech:
+    alwin: [142, 246]            # links vom Kessel, nicht davor: das Kochbuch braucht Platz
   blick:
     alwin: links
   vordergrund:
@@ -294,21 +301,26 @@ trollbruecke:
   # deshalb starke Tiefe wie am Dorfplatz.
   hintergrund: res://grafik/hintergruende/w1_bg_trollbruecke_v01.png
   tiefe: 0.58
-  laufbereich: [[0, 178], [120, 178], [152, 168], [430, 168], [470, 183], [530, 203], [639, 212],
-                [639, 359], [450, 359], [432, 330], [410, 300], [400, 268], [470, 238], [525, 218],
-                [445, 188], [160, 188], [125, 200], [150, 230], [230, 280], [212, 320], [180, 359],
-                [0, 359]]
+  # 31.12.2026 am Bild nachgemessen: Das Deck liegt zwischen den Brüstungen bei y 171 bis 179, links und rechts
+  # gehen Rampen hinunter. Vorher durfte man bis y 168 (hintere Brüstung) und 188 (vordere Mauer).
+  laufbereich: [[0, 186], [118, 187], [150, 186], [213, 173], [400, 173], [470, 191], [530, 206], [639, 212],
+                [639, 359], [450, 359], [432, 330], [410, 300], [400, 268], [470, 244], [532, 230],
+                [435, 187], [397, 180], [197, 180], [118, 203], [150, 230], [230, 280], [212, 320],
+                [180, 359], [0, 359]]
   marker:
     start: [60, 192]
     von_dorfplatz: [60, 192]
     von_zauberwald: [615, 228]
-    von_wasserschloss: [488, 196]
+    von_wasserschloss: [488, 203]
     ziegen: [110, 196]            # Dorfende der Brücke: hier warten die Ziegen
-    xxl: [592, 207]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.)
+    xxl: [546, 214]               # XXL-Ziege auf dem Weg rechts der Brücke, Blick zur Brücke (31.12.2026): Schild, Brücke und Fußbad bleiben frei (GD-W1-10, Sebastian 3.12.), sie ist ganz im Bild und alle Hufe stehen auf dem Weg
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
+  text_unter: {waldemar: 245}   # Text auf der Brückenmauer unter ihm: über dem Kopf ist kein Platz, sonst liegt er auf Gesicht oder Buch
+  gespraech:
+    waldemar: [300, 177]         # Platz für Regelbuch und Fußbad zwischen beiden (Zuber von x 329 bis 385, 30.12.2026)
   figuren:
-    waldemar: [395, 168]   # Füße auf der Lauffläche, nicht auf der Brüstung (Review 17.11., W1-23)
+    waldemar: [395, 177]   # Füße, Zuber und Hocker auf dem Deck zwischen den Brüstungen (31.12.2026; 168 war die hintere Brüstung)
   alias:
     lore: bruecke
   hotspots:
@@ -320,8 +332,8 @@ trollbruecke:
     wildblumen: {rect: [0, 300, 90, 60], gehe: [100, 320], name: Wildblumen}
   ausgaenge:
     dorfplatz: {rect: [0, 165, 50, 45], gehe: [12, 192], id: ausgang_dorfplatz}
-    zauberwald: {rect: [590, 170, 50, 80], gehe: [620, 228], id: waldweg, name: Waldweg, gesperrt: W1_BRUE_MAX_0190}
-    wasserschloss: {rect: [410, 105, 100, 60], gehe: [490, 196], id: weg_zum_wasserschloss, name: Weg zum Wasserschloss, gesperrt: W1_BRUE_MAX_0190}
+    zauberwald: {rect: [566, 186, 74, 62], gehe: [620, 228], id: waldweg, name: Waldweg, gesperrt: W1_BRUE_MAX_0190}
+    wasserschloss: {rect: [410, 105, 100, 60], gehe: [490, 203], id: weg_zum_wasserschloss, name: Weg zum Wasserschloss, gesperrt: W1_BRUE_MAX_0190}
 
 wasserschloss:
   farbe: "#4f7a9a"
@@ -345,6 +357,8 @@ wasserschloss:
   figuren:
     schwan: [520, 265]
     toadi: [440, 322]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    schwan: [586, 292]
   alias:
     kartons: umzugskartons
   hotspots:
@@ -438,13 +452,20 @@ bergwerk:
     von_zauberwald: [60, 250]
   figuren:
     grimmzahn: [960, 290]
-    goblin_1: [880, 285]
+    goblin_1: [815, 285]        # 30.12.2026: weiter links, sonst stand Max zwischen ihm und Grimmzahns Streikschild,
+                                # und beim Arbeitslied ging die Spitzhacke durch Max' Füße (reicht 53 px nach vorn)
     goblin_2: [1040, 292]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    grimmzahn: [893, 292]
+    goblin_1: [893, 292]          # vor ihm, außer Reichweite der Spitzhacke
+    goblin_2: [1116, 294]
+  blick:
+    goblin_1: rechts              # sonst drehte er sich zu Max und schlug nach links auf Pixel
   # Drei stumme Streik-Goblins an der Streikposten-Linie (Größe wie Figuren dort, Skala 0.72), Kaffeemaschine auf der Kiste
   vordergrund:
-    streik_goblin_1: {bild: res://grafik/props/streik_goblin_1.png, pos: [700, 258]}   # P15: auf Spielgröße (0,72) vorgerechnet, Umriss in Raumfarbe
-    streik_goblin_3: {bild: res://grafik/props/streik_goblin_3.png, pos: [765, 258]}
-    streik_goblin_2: {bild: res://grafik/props/streik_goblin_2.png, pos: [822, 258]}
+    streik_goblin_1: {bild: res://grafik/props/streik_goblin_1.png, pos: [661, 258]}   # P15: auf Spielgröße (0,72) vorgerechnet, Umriss in Raumfarbe
+    streik_goblin_3: {bild: res://grafik/props/streik_goblin_3.png, pos: [719, 258]}
+    streik_goblin_2: {bild: res://grafik/props/streik_goblin_2.png, pos: [774, 258]}
     kaffeemaschine: {bild: res://grafik/props/kaffeemaschine.png, pos: [900, 192]}
   alias:
     lore: loren
@@ -452,8 +473,8 @@ bergwerk:
     goblin_arbeiter_2: goblin_2
   hotspots:
     loren: {rect: [205, 172, 185, 65], gehe: [300, 262], name: Loren}
-    streikschilder: {rect: [678, 105, 190, 90], gehe: [770, 262], name: Streikschilder}
-    streikposten: {rect: [660, 195, 190, 77], gehe: [640, 280], name: Streikposten}   # Linie und die drei Streik-Goblins
+    streikschilder: {rect: [678, 105, 190, 90], gehe: [728, 262], name: Streikschilder}
+    streikposten: {rect: [640, 195, 152, 77], gehe: [622, 280], name: Streikposten}   # Linie und die drei Streik-Goblins
     kaffeemaschine: {rect: [870, 170, 62, 65], gehe: [900, 262], name: Kaffeemaschine}
     fackeln: {rect: [395, 90, 470, 22], gehe: [630, 262], name: Fackeln}
   props:

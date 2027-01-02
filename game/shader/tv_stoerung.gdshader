@@ -27,7 +27,7 @@ void fragment() {
 		farbe = mix(farbe, vec3(rausch), an * 0.8 * (1.0 - weich));
 		float balken = 1.0 - smoothstep(0.0, 0.06, abs(fract(uv.y - fortschritt * 1.5) - 0.5));
 		farbe += vec3(0.25) * balken * an;
-		farbe = mix(farbe, vec3(0.0), weich * an * 0.6);
+		farbe = mix(farbe, vec3(0.0), weich * an);  // ohne Flackern: kurz schwarz, darunter wechselt der Raum
 	} else if (art == 1) {
 		// Pause: unten ein zitterndes Störband, das Bild steht leicht verschoben
 		float band = step(0.82, uv.y) * step(uv.y, 0.9);

@@ -62,7 +62,7 @@ Stand 5. Dezember 2026. Jede Liste steht nur einmal im Repo; Workflows und PC ru
 | Godot-Tests: Welt 2–4, Finale, Hilfe-Pfote, Ansehen, Menüs, Minispiele, Ton, Schalter, Speichern | `tools/godot_tests.py welten` | dto. | Job `godot-tests (welten)` | ~6 min |
 | Prolog ohne Testmodus (echte Sprechblasen, Wege) | `tools/godot_tests.py echt` | bei Änderungen am Ablauf | Job `godot-tests (echt)` | ~9 min |
 | Screenshot-Vergleich aller Räume | `game/tests/bildschirm_vergleich.gd` | nur Linux (`xvfb-run`) | Pflicht-Check `bildschirm` | ~4 min |
-| Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt; Abschnitte: prolog, welt-1 bis welt-4, finale) |
+| Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben, `--leerlauf` listet stumme Strecken in Szenen (länger als 2,5 s, mit Raum und Zeilen) | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt; Abschnitte: prolog, welt-1 bis welt-4, finale) |
 | Animationen prüfen (Naht, Box-Sprünge, Fußrutschen gegen `schritt_px`, Halbtransparenz, Farben) | `tools/animation_pruefen.py --figur pixel --animation walk` (Kopie aus der Spiele-Basis, 29.12.) | bei neuen oder geänderten Animationen | nein (meldet bei vielen alten Gängen Befunde) | Sekunden |
 | Fremde Sprite-Prüfungen (sprite-check, spriteproof) und Prüfbogen mit rot markierten Änderungen | `tools/sprite_pruefung.py --figur waldemar --animation musical --bogen out/` | bei neuen oder geänderten Animationen, Bogen ansehen; Node.js ab 20 für spriteproof | nein (nur Hinweise) | Sekunden je Figur, alle Figuren ~1 min |
 | Mutationsprobe: schlagen die Tests bei kaputtem Code an? | `tools/mutanten.py` | nach neuen Regeln oder Tests | nein | ~1 min |
@@ -100,7 +100,8 @@ Touristin, der ohne Übergabe die Hand wechselt, und den herabhängenden Arm des
 
 ### Prüfablauf für jede neue oder geänderte Bewegung
 
-1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens dreifach vergrößert ansehen.
+1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens vierfach vergrößert ansehen, auch auf dunklem Grund.
+   Bei Max, Käsemann und Pilz-Max vorher `tools/umriss_pruefen.py` laufen lassen: Es zählt Pixel ohne Umriss an Pulli, Hose, Haar und Haut.
 2. Den vorderen (nahen) und den hinteren (fernen) Arm getrennt durch alle Bilder verfolgen, von der Schulter bis zur Hand. Je Bild notieren:
    sichtbar, verdeckt (wovon?) oder fehlt. Hing ein Arm eben noch da und ist nicht verdeckt, ist das ein Fehler.
 3. Je Gegenstand notieren, welche Hand ihn hält: vordere, hintere, beide, keine. Ein Wechsel ist nur mit einem sichtbaren Bild der

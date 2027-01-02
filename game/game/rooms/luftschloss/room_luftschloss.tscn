@@ -24,7 +24,7 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=593840019]
 
 [node name="Boden" parent="WalkableAreas" unique_id=2009631470 instance=ExtResource("2_16xyd")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(150, 262, 205, 228, 340, 224, 345, 262, 445, 262, 450, 220, 640, 216, 1230, 214, 1200, 246, 1080, 286, 960, 326, 860, 344, 600, 344, 330, 334, 180, 300)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(150, 262, 205, 228, 340, 224, 345, 272, 445, 272, 450, 220, 640, 216, 1230, 214, 1200, 246, 1080, 286, 960, 326, 860, 344, 600, 344, 330, 334, 180, 300)])
 
 [node name="Props" type="Node2D" parent="." unique_id=936847272]
 

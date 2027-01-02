@@ -35,6 +35,7 @@ SCHRITTE = [
     ("grafik_fundstellen.py", False),   # Review 20.11., AP-05: Welt-3-Grafik ohne Aufruf
     ("vertonung.py", False),            # Stimmen-Zuordnung, Sprechanweisungen, veraltete Aufnahmen
     ("kaesemann_pruefen.py", False),    # 04.12.: Käsemaske sitzt auf Max' Gesicht
+    ("umriss_pruefen.py", False),       # 1.1.2027: Pulli, Hose, Haar und Haut von Max überall mit Umriss
     ("raumfarben.py", True),            # Codex-Tiefenreview 05.12. (E6): Zustandsbilder in den Farben des Grundbilds
     ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
     ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest

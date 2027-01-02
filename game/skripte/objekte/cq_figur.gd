@@ -51,6 +51,7 @@ func say(dialog: String, params: Variant = null) -> void:
 		and is_instance_valid(C.player)
 		and C.player.get_parent() == get_parent()
 		and blick_fest.is_empty()
+		and not laeuft_gerade()
 	):
 		schauen_zu(C.player.global_position.x)
 	_mund_schluessel = dialog
@@ -126,6 +127,7 @@ func mund_ohne_text() -> void:
 		and is_instance_valid(C.player)
 		and C.player.get_parent() == get_parent()
 		and blick_fest.is_empty()
+		and not laeuft_gerade()
 	):
 		schauen_zu(C.player.global_position.x)
 	if geste_laeuft and _geste_unterbrechbar:
@@ -515,12 +517,33 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		schauen_zu(ziel.x)
 	var t := create_tween()
 	_lauf_tween = t
-	t.tween_property(self, "position", ziel, maxf(0.2, position.distance_to(ziel) / tempo))
+	_lauf_px = tempo
+	# Die gemerkte Position mitführen: Popochiu nimmt sie bei jedem Bildwechsel für die Größe, sonst
+	# springt die Figur beim Laufen in die Tiefe auf die Anfangsgröße zurück (Funde A6 und A7, 27.12.2026).
+	var schritt := func(pos: Vector2) -> void:
+		position = pos
+		sync_buffered_position()
+	t.tween_method(schritt, position, ziel, maxf(0.2, position.distance_to(ziel) / tempo))
 	await t.finished
 	if _lauf_tween == t:
 		_lauf_tween = null
 		sync_buffered_position()
-		_play_idle()
+		_zur_ruhe()
+
+
+## Ein laufendes laufen_zu() auf mindestens dieses Tempo (px/s) bringen, die Beine gehen im Takt mit.
+func gang_beschleunigen(tempo: float) -> void:
+	if not laeuft_gerade() or _lauf_px >= tempo or _lauf_px <= 0.0:
+		return
+	_lauf_tween.set_speed_scale(tempo / _lauf_px)
+	_gang_tempo((get_node("AnimationPlayer") as AnimationPlayer).speed_scale * tempo / _lauf_px)
+	_lauf_px = tempo
+
+
+## Unterwegs mit laufen_zu()? Dann behält die Figur beim Reden Gang und Blickrichtung. Vorher glitt Leonidas bei
+## „MARATHON!“ mit den Händen in den Hüften rückwärts aus dem Stadion (30.12.2026).
+func laeuft_gerade() -> bool:
+	return is_instance_valid(_lauf_tween) and _lauf_tween.is_running()
 
 
 ## Stellt die Figur sofort an pos (AP-04, R5-W2-37 bis 41). Popochiu merkt sich die Position zusätzlich
@@ -536,6 +559,15 @@ func hinstellen(pos: Vector2) -> void:
 		stop_walking()
 	position = pos
 	sync_buffered_position()
+
+
+## Beendet laufen_zu() dort, wo die Figur gerade ist. Wer darauf wartet, läuft weiter und beginnt manchmal gleich
+## den nächsten Abschnitt, darum bis zu vier Mal.
+func weg_beenden() -> void:
+	for _i in 4:
+		if not laeuft_gerade():
+			return
+		hinstellen(position)
 
 
 ## Blendet die Figur aus (Abgang durch eine Tür) und nimmt sie aus dem Raum.
@@ -698,6 +730,7 @@ func grafik_laden(variante := "") -> bool:
 	_echte_grafik = true
 	_klickflaeche_setzen()
 	_bild_lagen.clear()
+	_koepfe.clear()
 	_lage_bild = null
 	geste_laeuft = false
 	geste_gehalten = false
@@ -791,10 +824,17 @@ func _gegenstand_benutzt(item: PopochiuInventoryItem) -> void:
 func _on_click() -> void:
 	if C.player == self:
 		return
+	# Figuren ohne Gespräch haben eigene Benutzen-Zeilen (Weinender Mann, Straßenmusiker, Piepsi; Runde 9, B60)
+	var gespraech := not Bauplan.dialog(script_name).is_empty()
+	if (
+		not gespraech
+		and await Spiel.benutzen(bauplan().get("benutzen", []), "Figur/" + script_name)
+	):
+		return
 	if bauplan().get("tier", false):
 		await Spiel.wechsel_regel("max_tier")
 		return
-	if not Bauplan.dialog(script_name).is_empty():
+	if gespraech:
 		await reden()
 		return
 	await Spiel.ersatz()
@@ -884,10 +924,13 @@ const GESTE_HALTEN := "<halten>"
 var geste_laeuft := false
 ## Auf dem letzten Bild gehalten (GESTE_HALTEN); Spiel.szene() löst das am Ende der Szene
 var geste_gehalten := false
+## Ausnahme davon: gehalten bis zur Blende nach der Szene (Morphäus mit Pixel im Arm)
+var geste_ueber_szene := false
 var _geste_nr := 0
 var _geste_unterbrechbar := false
 var _rede_ersatz := ""
 var _lauf_tween: Tween
+var _lauf_px := 0.0
 
 
 ## Gesten aus: Testmodus (Bildvergleich, Durchspieltests) oder übersprungene Szene.
@@ -952,7 +995,31 @@ func warte_folge(folge: Array) -> void:
 
 ## Statt talk spielt beim nächsten Satz dieser Figur diese Bewegung (Opa „panik“).
 func rede_geste(anim: String) -> void:
+	# barfuß in Olympia: Die Handbewegungen sind mit Schuhen gezeichnet (Runde 9, B37)
+	if String(idle_animation) == "stand_barfuss" or sitzt_im_bad():
+		anim = ""
 	_rede_ersatz = anim
+
+
+## Waldemar im Fußbad (bad_fliege, bad_ruhe): keine Gesten, die im Stehen gezeichnet sind
+func sitzt_im_bad() -> bool:
+	return String(idle_animation).begins_with("bad_")
+
+
+## Neue Ruhe-Bewegung; gibt es dazu ein eigenes Reden („bad_ruhe_reden“), gilt es mit
+func _neue_ruhe(anim: String) -> void:
+	var vorher := String(idle_animation) + "_reden"
+	idle_animation = anim
+	if hat_animation(anim + "_reden"):
+		talk_animation = anim + "_reden"
+	elif String(talk_animation) == vorher:
+		talk_animation = "talk"
+
+
+## Legt weg, was die Figur seit einer Zeile in der Hand hält (Klemmbrett, Vertrag). Ohne Gesten nur die Ruhe.
+func ablegen(anim: String) -> void:
+	if String(idle_animation) != "idle":
+		await geste(anim, true, "idle")
 
 
 ## Beendet eine gehaltene Geste (GESTE_HALTEN) oder bricht eine laufende ab.
@@ -972,7 +1039,7 @@ func _geste_spielen(
 	var neue_ruhe := not danach.is_empty() and danach != GESTE_HALTEN and hat_animation(danach)
 	if gesten_aus() or not is_inside_tree() or not _echte_grafik or not hat_animation(anim):
 		if neue_ruhe:
-			idle_animation = danach
+			_neue_ruhe(danach)
 			if not geste_laeuft and not is_talking and not is_moving:
 				_play_idle()
 		return
@@ -1031,7 +1098,7 @@ func _geste_abwarten(nr: int, dauer: float, danach: String, ap: AnimationPlayer)
 		return
 	geste_laeuft = false
 	if not danach.is_empty() and hat_animation(danach):
-		idle_animation = danach
+		_neue_ruhe(danach)
 	_zur_ruhe()
 
 
@@ -1049,6 +1116,8 @@ var _einleitung_bild := -1
 
 
 func _play_idle() -> void:
+	if laeuft_gerade():
+		return
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
@@ -1121,6 +1190,8 @@ func _ruhe_versetzen(vorher: String) -> void:
 
 
 func _play_talk() -> void:
+	if laeuft_gerade():
+		return
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
@@ -1269,6 +1340,20 @@ func bild_zeit(anim: String, nr: int) -> float:
 	)
 
 
+## Wartet, bis die laufende Geste ihr Bild nr wirklich zeigt (oder endet). Für Übergaben genauer als ein
+## Timer mit bild_zeit: Sonst halten kurz beide den Gegenstand in der Hand (Runde 4, 1.1.2027).
+func auf_bild(anim: String, nr: int) -> void:
+	if not geste_laeuft or not hat_animation(anim):
+		return
+	var a := (get_node("AnimationPlayer") as AnimationPlayer).get_animation(anim)
+	var erstes := 1 << 30
+	for k in a.track_get_key_count(0):
+		erstes = mini(erstes, int(a.track_get_key_value(0, k)))
+	var sp := get_node("Sprite2D") as Sprite2D
+	while geste_laeuft and sp.frame != erstes + nr:
+		await sp.frame_changed
+
+
 ## Waagrechter Versatz im Bild (nach Blickrichtung), um den die Figur in Sheet-Bild b gegenüber
 ## Sheet-Bild a liegt: so lassen sich zwei Bewegungen aneinanderfügen, deren Posen im Sheet
 ## verschieden ausgerichtet sind (Max liegt nach dem Fall anders als beim Aufstehen).
@@ -1308,6 +1393,45 @@ func _bild_lage(bild_nr: int) -> Vector2:
 			lage = Vector2(rect.position.x + rect.size.x / 2.0 - w / 2.0, h - rect.end.y)
 	_bild_lagen[bild_nr] = lage
 	return lage
+
+
+## Kopf im gerade gezeigten Bild (die obersten 40 gemalten Zeilen, bei kleinen Figuren die halbe Höhe) als
+## Rechteck auf dem Bildschirm; leer, wenn die Figur nichts zeigt. Das Textfeld weicht damit Gesichtern aus.
+var _koepfe := {}
+## Figuren, deren oberste Zeilen nicht ihr Kopf sind (Ausschnitt in der Zelle, Blick nach rechts)
+const KOPF_FEST := {"philosoph": Rect2i(88, 4, 46, 60)}  # in der Tonne
+
+
+func kopf_auf_dem_schirm() -> Rect2:
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp == null or sp.texture == null or not _echte_grafik or not is_visible_in_tree():
+		return Rect2()
+	if not _koepfe.has(sp.frame):
+		_bild_lage(sp.frame)  # holt das Blatt
+		var kopf: Rect2i = KOPF_FEST.get(_grafik_id, Rect2i())
+		if _lage_bild and not kopf.has_area():
+			var w := _lage_bild.get_width() / sp.hframes
+			var h := _lage_bild.get_height() / sp.vframes
+			var ecke := Vector2i((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h)
+			var bild := _lage_bild.get_region(Rect2i(ecke, Vector2i(w, h)))
+			var umriss := bild.get_used_rect()
+			if umriss.size.y > 0:
+				var hoch := mini(40, ceili(umriss.size.y * 0.5))
+				var oben := Rect2i(umriss.position, Vector2i(umriss.size.x, hoch))
+				kopf = bild.get_region(oben).get_used_rect()
+				kopf.position += umriss.position
+		_koepfe[sp.frame] = kopf
+	var k: Rect2i = _koepfe[sp.frame]
+	if k.size.x <= 0:
+		return Rect2()
+	var feld := sp.get_rect()
+	var links := float(k.position.x)
+	if sp.flip_h:
+		links = feld.size.x - k.end.x
+	return (
+		sp.get_global_transform_with_canvas()
+		* Rect2(feld.position + Vector2(links, k.position.y), Vector2(k.size))
+	)
 
 
 ## Sprung mit den Bildern der Bewegung „springen“ (Pixel): Ducken und Aufrichten am Platz, in der

@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {
@@ -17,18 +17,27 @@
    "schleife": true
   },
   "walk": {
-   "von": 38,
+   "von": 27,
    "bilder": 12,
    "ms": 39,
    "schleife": true,
    "schritt_px": 84
   },
   "mustern": {
-   "von": 50,
+   "von": 39,
    "bilder": 11,
    "ms": 140,
    "schleife": true,
    "folge": [
+    0,
+    0,
+    7,
+    8,
+    9,
+    10,
+    2,
+    2,
+    2,
     10,
     9,
     8,
@@ -45,19 +54,11 @@
     5,
     4,
     3,
-    0,
-    0,
-    7,
-    8,
-    9,
-    10,
-    2,
-    2,
-    2
+    0
    ]
   },
   "talk": {
-   "von": 32,
+   "von": 21,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -85,17 +86,16 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 28,
+   "von": 17,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 19,
+   "von": 8,
    "bilder": 9,
    "ms": 140,
    "schleife": true
   }
- },
- "spalten": 38
+ }
 }

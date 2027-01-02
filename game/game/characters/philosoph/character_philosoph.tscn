@@ -6,7 +6,7 @@
 [node name="CharacterPhilosoph" type="Area2D" unique_id=1903863663]
 script = ExtResource("1_euhy0")
 walk_speed = 120.0
-dialog_pos = Vector2(0, -139)
+dialog_pos = Vector2(0, -179)
 script_name = "Philosoph"
 description = "UI_OBJ_PHILOSOPH"
 cursor = 8

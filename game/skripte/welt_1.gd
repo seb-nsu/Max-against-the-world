@@ -123,7 +123,7 @@ const ABNEHMER_PLAETZE := [Vector2(245, 342), Vector2(520, 300), Vector2(600, 33
 
 
 ## R5-AN-77 (c), R5-AN-75 (d): Begleiter gehen nach einer Szene zu ihrem Platz bei Max, statt beim
-## nächsten _zustand_anwenden() dorthin zu springen. Wartet höchstens 4 Sekunden.
+## nächsten _zustand_anwenden() dorthin zu springen. Wartet höchstens 5 Sekunden.
 static func begleiter_hinlaufen(raum: PopochiuRoom) -> void:
 	if Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
 		return
@@ -138,12 +138,14 @@ static func begleiter_hinlaufen(raum: PopochiuRoom) -> void:
 			var c := C.get_character(sn) as CQFigur
 			var ziel := _platz(raum, i, sn)
 			if is_instance_valid(c) and c.position.distance_to(ziel) > 4.0:
-				c.laufen_zu(ziel, 90.0)
+				# Kurze Beine (Grimmzahn, kleine Ziege) höchstens gut im Takt, nicht im Zeitraffer
+				var natuerlich := c.gang_tempo_natuerlich()
+				c.laufen_zu(ziel, 90.0 if natuerlich <= 0.0 else minf(90.0, natuerlich * 1.2))
 				laufen.append(c)
 		if da:
 			i += 1
 	var zeit := 0.0
-	while zeit < 4.0 and laufen.any(func(c): return is_instance_valid(c) and c.is_moving):
+	while zeit < 5.0 and laufen.any(func(c): return is_instance_valid(c) and c.is_moving):
 		await raum.get_tree().process_frame
 		zeit += raum.get_process_delta_time()
 
@@ -165,6 +167,18 @@ static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 ## Lösungsstufen, wenn alle vier Teile im Notizbuch stehen; vorher sagt Pixel, welcher Teil fehlt
 ## und wo er steckt (Review Fund 14).
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
+	# Pixel steht als kleine Ziege auf der Brücke und bleibt dort, bis Waldemar badet (vorher lief er Max gleich
+	# wieder nach und stand neben der Brücke, 31.12.2026)
+	if art == "partner_bleibt" and is_instance_valid(R.current):
+		return (
+			true
+			if (
+				R.current.script_name == "Trollbruecke"
+				and int(Zustand.wert("W1_R4A_REIHE", 0)) > 0
+				and not Zustand.geloest("R4c")
+			)
+			else null
+		)
 	if art == "hinweis_vorher" and obj == "R11a":
 		return passwort_fehlt()
 	if art == "hinweis_wegweiser":

@@ -63,12 +63,15 @@ nil_delta:
     hermes: [485, 305]             # nahe am Ankunftsplatz von Max, damit man ihn hereinjoggen sieht
   figuren:
     faehrmann: [290, 302]   # rechts neben Tafel und Sanduhr, die Sanduhr bleibt anklickbar (GD-W2-04); rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
-    sobek: [312, 240]
+    sobek: [380, 240]
     steinmetz: [790, 268]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    sobek: [458, 286]
+    steinmetz: [872, 272]
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [75, 222], skala: 0.85, schatten: false}   # Krokodil-Fähre im Wasser hinter dem Steg (Seile abgeschnitten, sonst über der Tafel)
     bauplan: {bild: res://grafik/props/bauplan_pyramide.png, pos: [980, 247], schatten: false}
-    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 264}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
+    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 270}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
   alias:
     papyrus_aus_dem_schilf: papyrusblatt
     weizenfeld: weizenfeld_mit_handabdruck
@@ -97,7 +100,7 @@ thronsaal_ramses:
     # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text, der blaue
     # bleibt rechts. Fächelt Ramses zu (Prüffund 1014, 12.12.): faecheln des blauen Wedlers, Kopftuch gelb
     # (tools/nacharbeit/prueffunde_animation.py nr_1014), Fußpunkt wie zuvor
-    - {art: bild, bild: res://grafik/ambiente/faecherwedler_gelb_faecheln.png, bilder: 8, fps: 9, pos: [842, 284], skala: 0.87, figur: true}
+    - {art: bild, bild: res://grafik/ambiente/faecherwedler_gelb_faecheln.png, bilder: 8, fps: 9, pos: [817, 284], skala: 0.87, figur: true}
   hintergrund: res://grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png
   tiefe: 0.85
   laufbereich: [[8, 292], [1272, 292], [1272, 356], [8, 356]]
@@ -114,6 +117,9 @@ thronsaal_ramses:
     faecherwedler: [1112, 300]     # rechts hinter dem Thron, nicht vor dem Goldteller
   blick:
     faecherwedler: links           # fächelt Ramses zu, auch wenn Max rechts steht
+  gespraech:
+    ramses: [864, 310]
+    faecherwedler: [1172, 318]     # hinter ihm: links träfe ihn der Fächer (Runde 9, A5) oder er verdeckte Ramses
   vordergrund:
     sarkophag: {bild: res://grafik/props/sarkophag.png, pos: [127, 282], skala: 1.25}
     mumienkatze: {bild: res://grafik/props/mumienkatze.png, pos: [232, 176], schatten: false}   # in der Wandnische
@@ -277,6 +283,13 @@ agora:
     touristin: links
     brian: rechts
     strassenmusiker: rechts
+    philosoph: rechts              # die Öffnung der Tonne; sonst dreht sich beim Reden das ganze Fass (Runde 9, A4)
+  gespraech:
+    cicero: [690, 300]
+    tiro: [788, 310]
+    tourist: [908, 304]
+    touristin: [908, 304]
+    philosoph: [668, 312]          # vor der Öffnung
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
     muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [227, 306], schatten: false}   # Hut des Straßenmusikers
@@ -313,7 +326,7 @@ startbuero:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wartende.png, bilder: 8, pos: [52, 281], fps: 3}   # W2-B31
     - {art: partikel, bereich: [190, 10, 150, 180], tempo: [1, 2], leben: [3, 6], dichte: 5, farbe: "#fffbe8"}   # Staub in den Sonnenstrahlen (5.12.)
-  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v02.png
+  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v03.png
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
   marker:
@@ -324,11 +337,14 @@ startbuero:
     beamter_1: 0.68
     beamter_2: 0.68
   figuren:
-    beamter_1: [255, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
+    beamter_1: [266, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
     beamter_2: [392, 214]          # hinter dem rechten Schalter
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    beamter_1: [330, 224]
+    beamter_2: [330, 224]
   vordergrund:
-    schalter_links: {bild: res://grafik/props/schalter_links_vorn.png, rect: [200, 156, 108, 62], baseline: 216}
-    schalter_rechts: {bild: res://grafik/props/schalter_rechts_vorn.png, rect: [340, 156, 102, 63], baseline: 216}
+    schalter_links: {bild: res://grafik/props/schalter_links_tisch.png, rect: [200, 100, 108, 118], baseline: 216}
+    schalter_rechts: {bild: res://grafik/props/schalter_rechts_tisch.png, rect: [340, 126, 102, 92], baseline: 216}
   alias:
     beamter: beamter_2
     "2": beamter_2
@@ -369,6 +385,8 @@ stadion:
   figuren:
     leonidas: [960, 300]
     schildkroete: [1010, 322]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    schildkroete: [1088, 326]
   vordergrund:
     aegypter_2: {bild: res://grafik/props/aegypter_2.png, pos: [615, 238], nach: R13}   # Menge bei der Parade
     aegypter_3: {bild: res://grafik/props/aegypter_3.png, pos: [1030, 252], blick: links, nach: R13}
@@ -445,6 +463,8 @@ werkstatt:
     von_hafen_syrakus: [515, 348]
   figur_skala:                 # Hieron war rund 206 px hoch, Max daneben rund 160 (R5-W2-23); jetzt etwa 170
     hieron: 0.8
+  gespraech:                    # 30.12.2026: außer Reichweite am Boden (Mopp, Zirkel)
+    archimedes: [404, 322]
   figuren:
     archimedes: [300, 300]
     hieron: [110, 345]   # vorn links an der Wanne, nicht im Durchgang zur Tür (Review 17.11., W2-41)             # rechts, damit der Wurfhebel unter dem Fenster frei bleibt
@@ -487,8 +507,8 @@ grabhuegel:
   marker:
     start: [50, 300]
     von_hafen_syrakus: [50, 300]
-    archimedes: [520, 290]
-    cicero: [400, 290]
+    archimedes: [530, 290]
+    cicero: [420, 290]
   alias:
     leerer_sockel: sockel
     zikaden_oder_zuruf_grabhuegel: zikaden

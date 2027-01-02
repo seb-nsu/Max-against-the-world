@@ -31,7 +31,6 @@ const SYMBOLE := {
 ## Wackeln, das an einer Skriptzeile hängt: Zeilen-ID → [Stärke, Dauer in Sekunden]. Es beginnt
 ## mit der Zeile. tools/audio_liste.py prüft die IDs gegen das Skript.
 const WACKELN := {
-	"W4_KAPI_NAR_0050": [2.0, 0.4],  # der Amboss trifft Pixel
 	"W4_WERB_NAR_0230": [2.0, 0.4],  # der Amboss schlägt neben Werbepause ein
 	"W4_FABR_NAR_0190": [1.5, 0.3],  # Max kracht auf den Deckel
 	"W4_ARCH_MAX_0060": [1.0, 0.6],  # die Wände der Müllpresse rücken vor
@@ -46,16 +45,14 @@ const WACKELN := {
 const BILDER := {
 	"W3_KAM3_MUT_0130": ["w3_lautsprecher_schmollt", 4, Vector2(344, 166), 2.0],  # W3-B36 Lautsprecher schmollt
 	"W3_KERN_NAR_0210": ["w3_dampfseufzer", 4, ["MUT", 48, -137], 4.0],  # W3-B47 Dampfseufzer beim Herunterfahren
-	"W1_BRUE_WAL_0960": ["w1_fussbad", 4, ["WAL", -26, -40], 2.5],  # W1-B91 Blasen im Fußbad
+	"W1_BRUE_WAL_1000": ["w1_fussbad", 4, ["WAL", -43, -36], 2.5],  # W1-B91 Blasen im Fußbad
 	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],  # W4-B19: Lachkonserve über dem Prop
 	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],  # W4-B20: die Keksdose zerspringt
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],  # W4-B28: die Ketten fallen
-	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],  # W4-B29: Amboss auf Pixel
-	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],  # W4-B29: neben Werbepause
+	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 58, -48], 10.0, 11.0],  # W4-B29: fällt daneben, bleibt liegen
 	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: Sternchen nach dem Amboss
 	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: wackelt, Sternchen
 	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],  # W4-B35: grüne Schwaden
-	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],  # W4-B32: SPLASH im Bottich
 	"W4_FABR_MAX_0280": ["w4_kaese_platsch", 6, Vector2(268, 125), 10.0],  # W4-B33: Käse-Platsch, Max steigt heraus
 	"W4_STUD_NAR_0280": ["w4_stumm", 4, Vector2(320, 80), 5.0],  # W4-B44: Stille
 	"W4_STUD_NAR_0330": ["w4_quote", 6, Vector2(532, 238), 2.5],  # W4-B39: die Quote fällt
@@ -96,7 +93,7 @@ static func zeilen_bild(zeile: String) -> void:
 		if not is_instance_valid(c) or not c.is_inside_tree():
 			return
 		ort = c.position + Vector2(ort[1], ort[2])
-	Spiel.effekt_einmal(e[0], e[1], ort, e[3])
+	Spiel.effekt_einmal(e[0], e[1], ort, e[3], e[4] if e.size() > 4 else 0.0)
 
 
 ## Wackeln zu einer Skriptzeile (Spiel.sagen ruft das zu Beginn jeder Zeile).

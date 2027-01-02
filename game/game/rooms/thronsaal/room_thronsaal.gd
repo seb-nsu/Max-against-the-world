@@ -114,8 +114,8 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 ## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
 ## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
 const STAB := "res://grafik/props/w1_zauberstab.png"
-const STAB_IN_DER_HAND := Vector2(58, -197)  # Mitte des Stabs in der ersten Faust, vom Fußpunkt aus (Blattpixel)
-const STAB_DREHUNG := 0.89  # Neigung des Stabs in dieser Faust gegenüber dem Stab-Bild (Bogenmaß)
+const STAB_IN_DER_HAND := Vector2(59, -176)  # Mitte des Stabs in der ersten Faust, vom Fußpunkt aus (Blattpixel)
+const STAB_DREHUNG := 1.46  # Neigung des Stabs in dieser Faust gegenüber dem Stab-Bild (Bogenmaß)
 const STAB_FLUG := 0.77  # elf Schritte à 70 ms: der Stab landet, wenn sich die Hand schließt
 
 
@@ -287,7 +287,7 @@ func _toadi_stuermt_herein() -> void:
 	if not has_character("Toadi"):
 		return
 	var t := C.get_character("Toadi") as CQFigur
-	await t.laufen_zu(TOADI_HIER, 150.0)
+	await t.laufen_zu(TOADI_HIER, 130.0)
 	t.schauen_zu(TOADI_HIER.x + 100.0)
 	if t.hat_animation("keuchen"):
 		await t.geste("keuchen")

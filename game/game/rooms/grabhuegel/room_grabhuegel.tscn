@@ -88,9 +88,9 @@ position = Vector2(50, 300)
 position = Vector2(50, 300)
 
 [node name="Archimedes" parent="Markers" unique_id=1801309172 instance=ExtResource("13_pymi7")]
-position = Vector2(520, 290)
+position = Vector2(530, 290)
 
 [node name="Cicero" parent="Markers" unique_id=573686420 instance=ExtResource("14_47u1n")]
-position = Vector2(400, 290)
+position = Vector2(420, 290)
 
 [node name="Characters" type="Node2D" parent="." unique_id=716172238]

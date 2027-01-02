@@ -119,7 +119,7 @@ func _landung() -> void:
 	if _max_gesten():
 		await _max_pose("")
 		C.Max.geste("fallen", false, CQFigur.GESTE_HALTEN)
-		fall = maxf(0.3, C.Max.bild_zeit("fallen", 3))  # Bild 3: Aufprall
+		fall = maxf(0.3, C.Max.bild_zeit("fallen", 4))  # Bild 4: Aufprall
 	var t := create_tween()
 	t.tween_property(C.Max, "position", _ziel_max, fall).set_trans(Tween.TRANS_QUAD).set_ease(
 		Tween.EASE_IN
@@ -169,7 +169,8 @@ func _toadi_rennt_herbei() -> void:
 	if C.Max.has_method("schauen_zu"):
 		C.Max.schauen_zu(C.Max.global_position.x - 50.0)
 	C.Toadi.schauen_zu(_toadi_ziel.x)
-	# Toadi rennt wirklich (Review Fund 8b): Gehzyklus doppelt so schnell, auch während er ruft
+	# Toadi rennt wirklich (Review Fund 8b): Gehzyklus gut doppelt so schnell, auch während er
+	# ruft; 2,4 s für den Weg, sonst rutschen die kurzen Beine (Tempo-Prüfung 28.12.2026)
 	var ap := C.Toadi.get_node("AnimationPlayer") as AnimationPlayer
 	var t := create_tween()
 	t.tween_method(
@@ -177,10 +178,10 @@ func _toadi_rennt_herbei() -> void:
 			Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
 			if ap.current_animation != "walk" and ap.has_animation("walk"):
 				ap.play("walk")
-			ap.speed_scale = 2.0,
+			ap.speed_scale = 2.4,
 		0.0,
 		1.0,
-		1.3
+		2.4
 	)
 	t.finished.connect(
 		func():
@@ -292,30 +293,33 @@ func _max_lage(grad: float) -> void:
 ## Rätsel 3, zweite Ziege (0910–1010): Bestellzettel ans Dorfbrett, Rotkäppchen liefert.
 func xxl_liefern() -> void:
 	await Spiel.abgeben("Bestellzettel")
+	var schluss := []
+	if Zustand.ist("W1_ZIEGE_FOLGT"):
+		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke. Er sagt es, während die Ziege abzieht
+		var zeile := "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012"
+		schluss = [Spiel.z("MAX", zeile), _ziege_aus_dem_bild]
 	await (
 		Spiel
 		. szene(
-			[
-				Spiel.z("MAX", "W1_DORF_MAX_0910"),
-				_lieferung_los,  # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
-				Spiel.z("NAR", "W1_DORF_NAR_0920"),
-				_lieferung_da,
-				Spiel.z("ROT", "W1_DORF_ROT_0930"),
-				Spiel.z("XXL", "W1_DORF_XXL_0940"),
-				Spiel.z("MAX", "W1_DORF_MAX_0950"),
-				Spiel.z("ROT", "W1_DORF_ROT_0960"),
-				Spiel.z("PIX", "W1_DORF_PIX_0970"),
-				Spiel.z("ROT", "W1_DORF_ROT_0980"),
-				_lieferung.bind(false),
-			]
+			(
+				[
+					Spiel.z("MAX", "W1_DORF_MAX_0910"),
+					_lieferung_los,  # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
+					Spiel.z("NAR", "W1_DORF_NAR_0920"),
+					_lieferung_da,
+					Spiel.z("ROT", "W1_DORF_ROT_0930"),
+					Spiel.z("XXL", "W1_DORF_XXL_0940"),
+					Spiel.z("MAX", "W1_DORF_MAX_0950"),
+					Spiel.z("ROT", "W1_DORF_ROT_0960"),
+					Spiel.z("PIX", "W1_DORF_PIX_0970"),
+					Spiel.z("ROT", "W1_DORF_ROT_0980"),
+					_lieferung.bind(false),
+				]
+				+ schluss
+			)
 		)
 	)
 	_lieferung(false)
-	if Zustand.ist("W1_ZIEGE_FOLGT"):
-		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke
-		await Spiel.sagen(
-			"MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012"
-		)
 
 
 ## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
@@ -346,7 +350,8 @@ func _lieferung_los() -> void:
 
 
 func _hin_und_fertig(f: PopochiuCharacter, ziel: Vector2) -> void:
-	await (f as CQFigur).laufen_zu(ziel, 95.0)
+	# Rotkäppchen rollt den Karren gemütlich heran, statt zu trippeln
+	await (f as CQFigur).laufen_zu(ziel, 75.0 if f.script_name == "Rotkaeppchen" else 95.0)
 	_lieferung_laeuft -= 1
 
 
@@ -375,12 +380,13 @@ func _lieferung(an: bool) -> void:
 	var pos := get_marker_position("Lieferung")
 	var rechts := Vector2(width - 10.0, pos.y + 16.0)
 	if has_character("Rotkaeppchen"):
+		await C.Rotkaeppchen.ablegen("klemmbrett_weg")  # nur, wenn die Szene übersprungen wurde
 		if Spiel.testmodus or E.cutscene_skipped:
 			Spiel.figur_hier("Rotkaeppchen", false)
 		else:
 			# R5-AN-75 (c): vor der Ziege (y größer) zurück auf den Waldweg, nicht hinter ihr durch
-			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 110.0)
-			await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
+			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 85.0)
+			await C.Rotkaeppchen.laufen_zu(rechts, 85.0)
 			Spiel.figur_hier("Rotkaeppchen", false)
 	# R5-AN-75 (d): Die Ziege geht zu ihrem Platz neben Max, statt beim Zustand-Anwenden zu springen
 	if has_character("XxlZiege") and not Spiel.testmodus and not E.cutscene_skipped:
@@ -393,7 +399,35 @@ func _lieferung(an: bool) -> void:
 			var tempo := 80.0
 			if natuerlich > 0.0:
 				tempo = minf(tempo, natuerlich * CQFigur.BEINE_MAX)
-			await C.XxlZiege.laufen_zu(ziel, tempo)
+			C.XxlZiege.laufen_zu(ziel, tempo)
+			if Spiel.in_szene > 0 and Zustand.ist("W1_ZIEGE_FOLGT"):
+				await _ziege_vorbei(110.0)  # danach redet Max, sie geht weiter (_ziege_aus_dem_bild)
+				return
+			await _ziege_aus_dem_bild()
+	_zustand_anwenden()
+
+
+## Max schaut der Ziege nach, sobald sie an ihm vorbei ist; weiter, wenn sie so viele Pixel hinter ihm ist.
+func _ziege_vorbei(abstand: float) -> void:
+	var z := C.XxlZiege as CQFigur
+	while is_instance_valid(z) and z.laeuft_gerade() and not E.cutscene_skipped:
+		if is_instance_valid(C.Max) and z.position.x < C.Max.position.x - 30.0:
+			C.Max.schauen_zu(z.position.x)
+			if z.position.x < C.Max.position.x - abstand:
+				return
+		await get_tree().process_frame
+
+
+## Der Weg zu ihrem Platz ist über 1.100 px lang. Ist sie aus dem Bild, geht es weiter (30.12.2026: Max stand sieben
+## Sekunden stumm vor leerem Platz).
+func _ziege_aus_dem_bild() -> void:
+	var z := C.XxlZiege as CQFigur
+	await _ziege_vorbei(0.0)
+	while is_instance_valid(z) and z.laeuft_gerade() and not E.cutscene_skipped:
+		var links := (get_viewport().get_canvas_transform().affine_inverse() * Vector2.ZERO).x
+		if z.global_position.x < links - 110.0:
+			break
+		await get_tree().process_frame
 	_zustand_anwenden()
 
 

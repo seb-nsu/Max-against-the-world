@@ -112,11 +112,12 @@ func tiefe_anwenden() -> void:
 		chr.update_scale()
 		# Die Raum-„skala“ verkleinert die Figuren, soll sie aber nicht verlangsamen: Popochiu
 		# multipliziert das Tempo mit der Größe, auf dem Dorfplatz lief Max deshalb hinten 43 und
-		# vorn 108 px/s (Review 17.11., X-03). Ausgleich um 1/skala, die Beine laufen im selben
-		# Maß schneller (CQFigur._gang_tempo), die Tiefe hinten bleibt spürbar.
+		# vorn 108 px/s (Review 17.11., X-03). Ausgleich um 1/Wurzel(skala), die Beine laufen im selben
+		# Maß schneller (CQFigur._gang_tempo), die Tiefe hinten bleibt spürbar. Mit vollem Ausgleich
+		# liefen sie 40 % schneller als sonst (Tempo-Prüfung 28.12.2026).
 		if vorn < 1.0 and chr.walk_speed > 0.0:
-			chr.walk_speed_override = chr.walk_speed / vorn
-			chr.set_meta("gang_tempo", 1.0 / vorn)
+			chr.walk_speed_override = chr.walk_speed / sqrt(vorn)
+			chr.set_meta("gang_tempo", 1.0 / sqrt(vorn))
 		elif chr.has_meta("gang_tempo"):
 			chr.remove_meta("gang_tempo")
 			chr.walk_speed_override = 0.0
@@ -168,6 +169,9 @@ func einfrieren(an: bool, ausser: Array = []) -> void:
 		if ap == null:
 			continue
 		if an and ap.is_playing():
+			# nicht mitten im Blinzeln anhalten: Max stand die ganze Pause mit geschlossenen Augen da (1.1.2027)
+			if ap.current_animation == c.get("idle_animation"):
+				ap.seek(0.0, true)
 			ap.pause()
 		elif not an and not ap.is_playing() and ap.assigned_animation != "":
 			ap.play()
@@ -370,12 +374,28 @@ func _on_room_entered() -> void:
 	if gestellt:
 		max_in_den_raum_drehen()
 	blicke_anpassen()
+	texte_anpassen()
 	ambiente_starten()
 	vordergrund_setzen()
 	props_schatten()
 	await _raum_betreten(erster_besuch)
 	await Spiel.regel("raum_betreten", self, erster_besuch)
 	Spiel.pixel_feld_pruefen()
+	_vor_dem_ersten_bild()
+
+
+## Gleich fällt der Vorhang: Licht, Größen und bedingte Effekte einmal anwenden, sonst stand im ersten
+## sichtbaren Bild, was erst _process ausblendet (Dachboden: Lichtkreuz und Rauch aus dem Finale).
+func _vor_dem_ersten_bild() -> void:
+	if Engine.is_editor_hint():
+		return
+	if tiefe_aktiv():
+		tiefe_anwenden()
+	if bauplan().has("licht") or bauplan().has("licht_nach"):
+		licht_anwenden()
+	if not _effekte.is_empty() and not _effekte_halten:
+		_effekte_bewegen(0.0)
+	_bedingte_anpassen()
 
 
 func _on_room_transition_finished() -> void:
@@ -411,6 +431,7 @@ func _on_restore_from_savegame() -> void:
 	wird_geladen = false
 	tiefe_anwenden()
 	blicke_anpassen()
+	texte_anpassen()
 	ambiente_starten()
 	vordergrund_setzen()
 	props_schatten()
@@ -454,6 +475,23 @@ func blicke_anpassen() -> void:
 			c.blick_setzen(c.blick_fest)
 		elif is_instance_valid(C.player):
 			c.schauen_zu(C.player.global_position.x)
+
+
+## Layout „text_unter: {waldemar: 245}“: Der Text dieser Figur endet auf dieser Höhe, statt über dem Kopf zu
+## stehen. Für Figuren, die so weit oben stehen, dass über ihnen kein Platz ist.
+func texte_anpassen() -> void:
+	var unter: Dictionary = bauplan().get("text_unter", {})
+	for c in get_characters():
+		if not c is CQFigur:
+			continue
+		var y = unter.get(String(c.script_name).to_snake_case(), null)
+		if y != null:
+			var s := maxf(absf(c.scale.y), 0.01)
+			c.dialog_pos_offset = Vector2(0, (float(y) - c.position.y) / s - c.dialog_pos.y)
+			c.set_meta("text_unter", true)
+		elif c.has_meta("text_unter"):
+			c.remove_meta("text_unter")
+			c.dialog_pos_offset = Vector2.ZERO
 
 
 ## Ausgeschnittene Teile des Hintergrunds, hinter denen Figuren stehen können (Tresen, Baum):
@@ -688,6 +726,8 @@ func _partner_folgen(delta: float) -> void:
 		return
 	if Spiel.regel_wert("partner_getrennt", self) == true:
 		return
+	if Spiel.regel_wert("partner_bleibt", self) == true:
+		return  # steht mit Absicht an seinem Platz (Pixel als Ziege auf der Troll-Brücke)
 	var sn := "Max" if C.player.script_name == "Pixel" else "Pixel"
 	if not has_character(sn):
 		return
@@ -718,9 +758,9 @@ func _partner_folgen(delta: float) -> void:
 		if z.to_global(z.walk_to_point).distance_to(partner.position) <= FOLGEN_AB:
 			return
 	var seite := -1.0 if partner.position.x < C.player.position.x else 1.0
-	var ziel := partner_platz(partner, seite, partner.position)
+	var ziel := partner_platz(partner, seite, partner.position, true)
 	var hin := get_navigation_path(partner.position, ziel)
-	if hin.is_empty():
+	if hin.is_empty() or hin[-1].distance_to(partner.position) < 6.0:
 		return
 	partner.walk_to(hin[-1])
 
@@ -729,20 +769,31 @@ func _partner_folgen(delta: float) -> void:
 ## oder auf der anderen Seite, wenn dort schon eine Figur steht (Review 21.11., GD-W2-10: Pixel stand
 ## im Hofkater) oder ein hohes Prop davor liegt (4.12.: in Kapitolis verdeckte der Amboss Pixel bis
 ## auf den Kopf). Ohne freien Platz der erste Vorschlag.
-func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
+## streng (beim Nachlaufen, 30.12.2026): Der Partner bleibt nah bei der aktiven Figur und geht lieber auf
+## ihre freie Seite, statt sich vor die Figur zu setzen, mit der sie gerade spricht (Ziege, Philosoph im Fass).
+func partner_platz(
+	partner: PopochiuCharacter, seite: float, von: Vector2, streng := false
+) -> Vector2:
 	var basis := C.player.position
 	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
 	var ohne_weg := Vector2.INF  # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
+	var plaetze: Array = []  # [Seite, Abstand]
 	for sx in [seite, -seite]:
-		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0, FOLGEN_ABSTAND * 3.0]:
-			var p := basis + Vector2(sx * abstand, 0)
-			if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
-				continue
-			var weg := get_navigation_path(von, p)
-			if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
-				return p
-			if ohne_weg == Vector2.INF and abstand == FOLGEN_ABSTAND:
-				ohne_weg = p
+		for n in [1.0, 2.0, 3.0]:
+			plaetze.append([sx, FOLGEN_ABSTAND * n])
+	if streng:
+		plaetze.sort_custom(func(a, b): return a[1] < b[1] or (a[1] == b[1] and a[0] == seite))
+	for platz: Array in plaetze:
+		var p := basis + Vector2(platz[0] * platz[1], 0)
+		if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
+			continue
+		if streng and Spiel.verdeckt_figur(p, partner):
+			continue
+		var weg := get_navigation_path(von, p)
+		if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
+			return p
+		if ohne_weg == Vector2.INF and platz[1] == FOLGEN_ABSTAND:
+			ohne_weg = p
 	return ohne_weg if ohne_weg != Vector2.INF and hinter_prop(erster) != null else erster
 
 
@@ -764,7 +815,8 @@ func hinter_prop(p: Vector2) -> CQProp:
 
 
 ## Lebendige Hintergründe (P16, Review): kleine Schleifen über gemalten Stellen. Layout „effekte“:
-## {art: flackern, pos, r: [rx, ry]} Feuer, Glut, Fackeln (warmes, unruhiges Licht);
+## {art: flackern, pos, r: [rx, ry]} Feuer, Glut, Fackeln (warmes, unruhiges Licht; mit baseline hinter
+## Figuren, die davor stehen);
 ## {art: blasen, pos, breite} Blasen steigen und platzen (Kessel); {art: dampf, pos, breite} Dampf
 ## steigt auf (Fondue, Kessel); {art: glitzern, bereich: [x, y, w, h]} Lichtpunkte auf Wasser.
 ## {art: bild, bild, bilder, pos} gemalte Bildfolge (grafik/ambiente, Streifen aus tools/ambiente.py),
@@ -876,6 +928,15 @@ func _effekte_setzen() -> void:
 				n.add_child(m)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
+			n.z_index = int(e.get("z", 2))  # z 0: hinter den Figuren (Ofenfenster der Orakel-Küche)
+			if e.has("baseline"):
+				# liegt über dem gemalten Feuer, aber hinter Figuren, die davor stehen (sonst leuchtet das Oval auf Max)
+				var h := Node2D.new()
+				h.position.y = float(e.baseline)
+				get_node("Props").add_child(h)
+				n.reparent(h, false)
+				n.position.y -= h.position.y
+				n.z_index = 0
 			for k in 2:
 				var p := Polygon2D.new()
 				var punkte := PackedVector2Array()
@@ -1471,7 +1532,12 @@ func _bedingte_anpassen() -> void:
 func _hg_ueberblenden(bg: Node2D) -> void:
 	var alt := Sprite2D.new()
 	alt.texture = bg.texture
-	alt.position = bg.position
+	# Genau über das neue Bild: Der Prop zeichnet es mit seinem eigenen Sprite, der Mitte und Versatz festlegt
+	var vorlage := bg.get_node_or_null("Sprite2D") as Sprite2D
+	alt.position = bg.position + (vorlage.position if vorlage else Vector2.ZERO)
+	if vorlage:
+		alt.centered = vorlage.centered
+		alt.offset = vorlage.offset
 	alt.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	alt.z_index = bg.z_index
 	var props := get_node("Props")

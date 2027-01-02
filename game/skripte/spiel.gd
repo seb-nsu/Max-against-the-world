@@ -312,6 +312,8 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	for b in liste:
 		if ist_zuruf and _zuruf_abbruch:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
+		if b != zeile:  # Geste zur Folgeblase („…_0160_2“), Prüfung der Animationen 26.12.
+			await CQGestenEinsatz.zeile(b)
 		protokoll.append(b)
 		if kuerzel != "NAR":
 			verlauf.append({k = kuerzel, z = b})
@@ -404,6 +406,81 @@ func _sprecher_zeigen(c: Node2D) -> void:
 	await kamera_zu(c.global_position.x, 290.0)
 
 
+## Steht die Figur gerade im Kamerabild? Wer dort verschwindet, braucht einen Abgang oder einen Zeitsprung.
+func im_bild(figur: Node2D) -> bool:
+	if not is_instance_valid(E.camera) or not figur.is_inside_tree():
+		return false
+	return absf(figur.global_position.x - E.camera.get_screen_center_position().x) < 350.0
+
+
+## Abgang neben den letzten Sätzen einer Szene: Die Figur geht los, während die anderen noch reden. Vorher waren
+## Waldemar, Toadi und die Schmiedeziege nach dem letzten Satz von einem Bild aufs nächste weg (30.12.2026).
+## Danach abgaenge_zu_ende() rufen.
+var _abgaenge := {}
+
+
+func geht_ab(sn: String, ziele: Array, tempo: float) -> void:
+	var f := C.get_character(sn) as CQFigur
+	if CQFigur.gesten_aus() or f == null or not f.is_inside_tree():
+		return
+	_abgaenge[sn] = true
+	f.set_meta("platz_vor_abgang", f.position)
+	for ziel: Vector2 in ziele:
+		if _abgaenge.has(sn):
+			await f.laufen_zu(ziel, tempo)
+	_abgaenge.erase(sn)
+
+
+## Nimmt die Figuren aus dem Raum. Wer nach zwei Sekunden noch im Bild geht (schnell weitergeklickt), blendet aus.
+func abgaenge_zu_ende(namen: Array) -> void:
+	var zeit := 0.0
+	var unterwegs := func(sn: String) -> bool: return _abgaenge.has(sn)
+	while zeit < 2.0 and namen.any(unterwegs) and not E.cutscene_skipped:
+		await get_tree().process_frame
+		zeit += get_process_delta_time()
+	for sn: String in namen:
+		var f := C.get_character(sn) as CQFigur
+		if _abgaenge.erase(sn) and f.is_inside_tree() and im_bild(f):
+			await f.ausblenden_und_weg()
+		figur_hier(sn, false)
+		# Gemerkt bleibt ihr alter Platz, nicht das Ende des Wegs
+		if is_instance_valid(f) and f.has_meta("platz_vor_abgang"):
+			f.position = f.get_meta("platz_vor_abgang")
+			f.remove_meta("platz_vor_abgang")
+			f.reset_buffered_position()
+
+
+## Zwischen zwei Teilen einer Szene vergeht Zeit: kurz ins Schwarze, dort umstellen, wieder auf. Vorher standen im
+## Stadion, in der Werkstatt und am Grab mehrere Figuren von einem Bild aufs nächste da oder waren weg (30.12.2026).
+func zeitsprung(umstellen: Callable) -> void:
+	if CQFigur.gesten_aus():
+		umstellen.call()
+		return
+	var sperren: bool = not E.playing_queue
+	if sperren:
+		G.block()
+	var ebene := CanvasLayer.new()
+	ebene.layer = 40
+	var schwarz := ColorRect.new()
+	schwarz.color = Color.BLACK
+	schwarz.size = Vector2(640, 360)
+	schwarz.modulate.a = 0.0
+	ebene.add_child(schwarz)
+	get_tree().root.add_child(ebene)
+	var zu := schwarz.create_tween()
+	zu.tween_property(schwarz, "modulate:a", 1.0, 0.35)
+	await zu.finished
+	umstellen.call()
+	# So lange blendet der Raum sein Bild über (_hg_ueberblenden); das soll niemand halb sehen
+	await get_tree().create_timer(0.65).timeout
+	var auf := schwarz.create_tween()
+	auf.tween_property(schwarz, "modulate:a", 0.0, 0.45)
+	await auf.finished
+	ebene.queue_free()
+	if sperren:
+		G.unblock()
+
+
 ## Schwenkt die Kamera zu Raum-x (Mitte), wenn x weiter als ab_abstand von der Bildmitte liegt; nach der
 ## Szene oder wenn der Spieler spricht, kehrt sie über kamera_zurueck() zu ihm zurück.
 func kamera_zu(x: float, ab_abstand := 0.0) -> void:
@@ -443,11 +520,16 @@ func kamera_zurueck() -> void:
 	C.camera_owner = C.player
 
 
+const ERZAEHL_OBEN := 52
+## Oberkante der Erzählzeile; eine Bildszene setzt sie um, wenn sie oben spielt (CQW4Szenen)
+var erzaehl_y := ERZAEHL_OBEN
+
+
 ## Regiezeilen (NAR) als kurze Erzählzeile oben im Bild, ohne Klick: Was passiert, erfährt der
 ## Spieler so auch dort, wo es noch keine Animation gibt (Review Fund 18; vorher eine Sekunde Pause
 ## ohne Text). Blendet nach der Lesezeit aus.
 func _erzaehlen(text: String) -> void:
-	await text_ueber_bild("[i]%s[/i]" % text)
+	await text_ueber_bild("[i]%s[/i]" % text, {"y": erzaehl_y})
 
 
 ## Text über allem, auch über den Abspann-Fotos (Ebene 60): Erzählzeilen, das Lied im Abspann und Zeilen, die über
@@ -771,7 +853,7 @@ func gesten_loesen() -> void:
 	if not is_instance_valid(R.current):
 		return
 	for c in R.current.get_characters():
-		if c is CQFigur and c.geste_gehalten:
+		if c is CQFigur and c.geste_gehalten and not c.geste_ueber_szene:
 			c.geste_ende()
 
 
@@ -1192,6 +1274,24 @@ func blick_ziel_x(ziel: PopochiuClickable) -> float:
 	return x
 
 
+## Abstand beim Reden in Punkten des Figurenblatts, wo Stab, Horn oder ausgestreckter Arm weiter reichen als
+## üblich (sonst stieß die Stange des Fährmanns in Max; 30.12.2026, tools/nacharbeit/pruefung_3012.py)
+const REDE_ABSTAND := {
+	"Empfangsdame": 112.0,
+	"Faehrmann": 108.0,
+	"Hausmeister": 116.0,
+	"Moderwort": 104.0,
+	"Nashorn": 150.0,
+	"OrakelOma": 104.0,
+	"SitcomSohn": 102.0,
+	"SitcomVater": 106.0,
+	"Stabmacher": 98.0,
+	"SuperSiegfried": 104.0,
+	"Zappmann": 104.0,
+}
+const REDE_ABSTAND_SONST := 90.0
+
+
 ## Punkt, an den sich der Spieler von „von“ aus zu „ziel“ stellt (auch für den Test figuren_abstand).
 ## Zu einer Figur geht man nicht hinein, sondern stellt sich seitlich vor sie, auf die Seite, von der
 ## man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel). AP-05 (M-06): Abstand aus
@@ -1207,11 +1307,16 @@ func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
 	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
 		return punkt
 	var seite := -1.0 if von.x < ziel.global_position.x else 1.0
+	# Schaut die Figur laut Raumplan fest in eine Richtung, stellt er sich dorthin: Sonst redet sie mit dem
+	# Rücken zu ihm (30.12.2026, Agora)
+	if ziel is CQFigur and not ziel.blick_fest.is_empty():
+		seite = -1.0 if ziel.blick_fest == "links" else 1.0
 	var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
 	var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
 	var notfall := Vector2.INF
 	for sx in [seite, -seite]:
-		for abstand in [maxf(90.0 * s, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
+		var weit: float = REDE_ABSTAND.get(ziel.script_name, REDE_ABSTAND_SONST) * s
+		for abstand in [maxf(weit, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
 			var p: Vector2 = ziel.global_position + Vector2(sx * abstand, 0)
 			var weg: PackedVector2Array = R.current.get_navigation_path(von, p)
 			if weg.is_empty() or weg[-1].distance_to(p) >= 4.0:
@@ -1267,6 +1372,20 @@ func figur_im_weg(p: Vector2, ausser: Array) -> PopochiuCharacter:
 		if absf(d.y) < 16.0 and absf(d.x) < (breite + _figur_breite(c)) * 0.3:
 			return c
 	return null
+
+
+## Stünde „wer“ an „p“ sichtbar vor oder hinter einer anderen Figur (außer der gesteuerten)? Strenger als
+## figur_im_weg(): Schon ein Viertel Überdeckung zählt, damit Pixel niemandem auf den Füßen sitzt.
+func verdeckt_figur(p: Vector2, wer: PopochiuCharacter) -> bool:
+	if not is_instance_valid(R.current):
+		return false
+	for c in R.current.get_characters():
+		if c == wer or c == C.player or not c.visible:
+			continue
+		var d: Vector2 = c.global_position - p
+		if absf(d.y) < 24.0 and absf(d.x) < (_figur_breite(wer) + _figur_breite(c)) * 0.42:
+			return true
+	return false
 
 
 ## Breite der Klickfläche einer Figur im Raum (mit Skalierung); ohne Klickfläche 50 Pixel.
@@ -1363,6 +1482,20 @@ func geben(sn: String) -> void:
 		var leise := _leise_an()
 		await I.add_item(I.get_item_instance(sn), 1, C.Max)
 		I.is_restoring = leise
+
+
+## Zwei Gegenstände auf einmal: Die Leiste geht einmal auf und zeigt beide. Vorher ging sie zweimal nacheinander auf,
+## und alle standen über fünf Sekunden stumm da (30.12.2026).
+func geben_beide(sn: String, sn2: String) -> void:
+	if I.is_item_in_inventory(sn2, C.Max):
+		await geben(sn)
+		return
+	if not I.is_item_in_inventory(sn, C.Max):
+		var vorher: bool = I.is_restoring
+		I.is_restoring = true
+		await I.add_item(I.get_item_instance(sn), 1, C.Max)
+		I.is_restoring = vorher
+	await geben(sn2)
 
 
 ## Gegenstand aus Max' Inventar nehmen.
@@ -1563,6 +1696,10 @@ func figur_hier(sn: String, an: bool, pos := Vector2.INF) -> void:
 	elif an and pos != Vector2.INF:
 		hinstellen(c, pos)
 	elif not an and da:
+		# Einen laufenden Weg vorher beenden: Außerhalb des Baums steht sein Tween nur still und liefe beim
+		# nächsten Auftritt weiter (die Schmiedeziege ging so in der Schmiede aus dem Bild, 30.12.2026)
+		if c is CQFigur:
+			(c as CQFigur).weg_beenden()
 		R.current.remove_character(c)
 		c.reset_buffered_position()
 
@@ -1874,7 +2011,8 @@ func bedingung_text_ok(text: String) -> bool:
 
 ## Einmaliger Effekt: Bildfolge aus grafik/ambiente/<name>.png (Bilder nebeneinander) mittig über einem Punkt des
 ## aktuellen Raums, danach wieder weg (Finale: Sog, Aus dem Bildschirm, Ofenfenster). Im Testmodus nichts.
-func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> void:
+## bleiben: Sekunden, die das letzte Bild noch liegen bleibt (der Amboss)
+func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0, bleiben := 0.0) -> void:
 	if (
 		testmodus
 		or not is_instance_valid(R.current)
@@ -1893,6 +2031,11 @@ func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> vo
 			return
 		sp.frame = i
 		await get_tree().create_timer(1.0 / fps).timeout
+	if bleiben > 0.0 and is_instance_valid(sp):
+		sp.z_index = 0
+		var t := sp.create_tween()
+		t.tween_property(sp, "modulate:a", 0.0, 0.4).set_delay(bleiben)
+		await t.finished
 	if is_instance_valid(sp):
 		sp.queue_free()
 

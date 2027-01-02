@@ -7,11 +7,11 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk": {
-   "von": 4,
+   "von": 18,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -50,5 +50,6 @@
    "ms": 320,
    "schleife": true
   }
- }
+ },
+ "spalten": 18
 }

@@ -3,6 +3,7 @@
   144,
   224
  ],
+ "spalten": 57,
  "animationen": {
   "idle": {
    "von": 0,
@@ -19,7 +20,7 @@
    ]
   },
   "talk": {
-   "von": 30,
+   "von": 24,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -47,7 +48,7 @@
    ]
   },
   "gaehnen": {
-   "von": 36,
+   "von": 30,
    "bilder": 6,
    "ms": 130,
    "schleife": false,
@@ -69,40 +70,71 @@
    ]
   },
   "salutieren": {
-   "von": 16,
-   "bilder": 2,
+   "von": 36,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
-    1,
-    1,
-    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
     1,
     0,
     0
    ]
   },
   "zurueckschweben": {
-   "von": 18,
-   "bilder": 2,
-   "ms": 140,
+   "von": 75,
+   "bilder": 36,
+   "ms": 57,
    "schleife": false,
    "folge": [
     0,
     0,
-    1,
-    1,
-    1,
-    1,
+    5,
+    5,
+    7,
+    7,
+    9,
+    9,
+    13,
+    13,
+    17,
+    17,
+    20,
+    20,
+    22,
+    22,
+    24,
+    24,
+    28,
+    28,
+    32,
+    32,
+    31,
+    31,
+    33,
+    33,
+    35,
+    35,
     0,
     0
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 14,
    "bilder": 10,
    "ms": 349,
    "schleife": true,
@@ -122,6 +154,5 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (super_siegfried) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 36
+ "quelle": "tools/grafik_w4/gesten_w4.py (super_siegfried) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

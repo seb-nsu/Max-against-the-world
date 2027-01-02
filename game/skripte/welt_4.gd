@@ -313,6 +313,8 @@ const PANEL_FELD := preload("res://oberflaeche/minispiel_panels.gd")
 var _tanz_fehler := 0
 ## Verwandlungen von Käse und Banane beim Betreten, gesagt nach dem Übergang (R5-W4-12)
 var _genre_zeilen := []
+## Sturz in den Bottich oder Albtraum, solange das Bild steht (W4-215)
+var _bildszene: CQW4Szenen = null
 #endregion
 
 
@@ -347,6 +349,8 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		_comic_look(GENRE.get(obj.raum_id(), "") == "comic")  # Spielstand im Comic-Kanal geladen
 		_bonusrunde_freigeben()
 		return false
+	if art == "nach_uebergang" and _umgeschaltet:
+		await _sender_steht()
 	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
 		var zeilen := _genre_zeilen.duplicate()
 		_genre_zeilen.clear()
@@ -581,6 +585,10 @@ func _geben(id: String) -> void:
 	await Spiel.geben(Bauplan.gegenstand_script_name(id))
 
 
+func _geben_beide(id: String, id2: String) -> void:
+	await Spiel.geben_beide(Bauplan.gegenstand_script_name(id), Bauplan.gegenstand_script_name(id2))
+
+
 func _abgeben(id: String) -> void:
 	if _hat(id):
 		await Spiel.abgeben(Bauplan.gegenstand_script_name(id))
@@ -751,15 +759,17 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 ## übereinanderfallen (danach liegt der Haufen als Deko-Bild aus dem Layout, „nach: W4_ZOMBIES_LIEGEN“); am Aufzug
 ## stehen zwei Wachen. Die Kopien sind stumme Bilder der Figur (CQFigurKopien) und folgen ihren Bildern.
 const ZOMBIE_KOPIEN := [
-	# hinter der Tanzfläche, direkt vor dem Gittertor (die Leuchtfliesen liegen als Bild über allem davor)
-	{pos = Vector2(262, 235), spiegeln = true},
-	{pos = Vector2(304, 234)},
-	{pos = Vector2(346, 234), spiegeln = true},
-	{pos = Vector2(388, 235)},
-	{pos = Vector2(160, 300), spiegeln = true},
+	# zwei Reihen auf der Tanzfläche, die Figur selbst steht vorn rechts; alle zeigen in dieselbe Richtung
+	{pos = Vector2(236, 243)},
+	{pos = Vector2(304, 243)},
+	{pos = Vector2(372, 243)},
+	{pos = Vector2(270, 264)},
+	{pos = Vector2(338, 264)},
 ]
 ## „Einer verbeugt sich dabei“ (W4_FRIE_MAX_0090): verbeugen macht nur die Figur
-const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen"]
+const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen", "umfallen"]
+## Mitte des Haufens (Layout „zombie_haufen“): dorthin purzeln sie beim Umfallen
+const ZOMBIE_HAUFEN_X := 350.0
 const WACHE_KOPIE := [{pos = Vector2(900, 306), spiegeln = true, versatz = 2}]
 
 
@@ -776,20 +786,48 @@ func _kopien_anwenden(raum: CQRaum) -> void:
 			CQFigurKopien.setzen(raum, wache, WACHE_KOPIE, ["idle", "seitschritt"])
 
 
-## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): kurz ausblenden, der Haufen erscheint.
-func _zombies_fallen() -> void:
+## Staub über dem Wechsel von den liegenden Zombies zum Haufen (Fund B70)
+func _haufen_staub() -> void:
+	const STAUB := "res://grafik/ambiente/effekt_staubwolke.png"
+	for x in [300.0, 350.0, 400.0]:
+		CQEffekte.bildfolge(R.current, STAUB, 5, Vector2(x, 292), 7.0, 60, 0.2, 3.2)
+	await Spiel.get_tree().create_timer(0.25).timeout
+
+
+## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): alle kippen um und purzeln dabei
+## aufeinander zu, dann liegt der Haufen. gleich: ohne Bewegung, wenn das Tanzfeld das Umfallen schon gezeigt hat.
+func _zombies_fallen(gleich := false) -> void:
 	if Zustand.ist("W4_ZOMBIES_LIEGEN"):
 		return
 	var zombie := C.get_character("Zombie") as CQFigur
-	if is_instance_valid(zombie) and zombie.is_inside_tree() and not Spiel.testmodus:
-		var t := zombie.create_tween()
-		t.tween_property(zombie, "modulate:a", 0.0, 0.3)
-		await t.finished
+	var platz := Vector2.INF
+	if (
+		is_instance_valid(zombie)
+		and zombie.is_inside_tree()
+		and not CQFigur.gesten_aus()
+		and zombie.hat_animation("umfallen")
+		and not gleich
+	):
+		platz = zombie.position
+		var alle: Array[Node2D] = [zombie]
+		var kopien := R.current.get_node_or_null("Props/Kopien_Zombie") as CQFigurKopien
+		if kopien:
+			alle.append_array(kopien.knoten())
+		var t := zombie.create_tween().set_parallel()
+		for k in alle:
+			var ziel := ZOMBIE_HAUFEN_X + (k.position.x - 321.0) * 0.35
+			t.tween_property(k, "position:x", ziel, 0.45).set_delay(0.35)
+		Klang.geraeusch("zombie")
+		await zombie.geste("umfallen", true, CQFigur.GESTE_HALTEN)
+		await _haufen_staub()
 	Zustand.setze("W4_ZOMBIES_LIEGEN")
 	if is_instance_valid(R.current) and R.current.raum_id() == "friedhof":
 		_figuren_anwenden(R.current)
-	if is_instance_valid(zombie):
-		zombie.modulate.a = 1.0
+		if gleich and not CQFigur.gesten_aus():
+			await Spiel.get_tree().create_timer(0.3).timeout  # der Haufen im Raum steht, bevor das Tanzfeld verschwindet
+	if is_instance_valid(zombie) and platz != Vector2.INF:
+		zombie.geste_ende()
+		zombie.position = platz
 
 
 #endregion
@@ -801,6 +839,9 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tanz_fehler = 0
 	_bildvarianten(rid)
 	_comic_look(GENRE.get(rid, "") == "comic")
+	if rid == "kapitolis" and not "kapitolis" in _liste("W4_BETRETEN") and not CQFigur.gesten_aus():
+		raum.get_prop("Amboss").visible = false  # fällt erst noch; sonst läge er in der Blende schon da
+		_gehweg_ganz(raum)
 	if rid == "rauschen":  # sonst bleibt das letzte Bild von „ploppen_weg“ stehen (R6-W4-120)
 		var f = C.get_character("Flimmer")
 		if f is CQFigur and f.is_inside_tree():
@@ -812,21 +853,10 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_genre_zeilen.append_array(_genre_anwenden(GENRE.get(rid, "")))
 
 
-## Comic-Kanal (W4-G7): Max (auch als Käsemann) und Pixel mit Kontur und Rasterpunkten per Shader;
-## beim ersten Mal läuft eine Welle aus Rasterpunkten über das Bild (W4-B40). Sonst Shader aus.
+## Comic-Kanal (W4-B40): beim ersten Mal läuft eine Welle aus Rasterpunkten über das Bild. Den Figuren-Shader mit
+## dicker Kontur und Rasterpunkten (W4-G7) gibt es seit 1.1.2027 nicht mehr: Max war damit viel dunkler als alle
+## anderen im Raum, seine Augen verschwanden, und Pixel hatte einen schwarzen Rand.
 func _comic_look(an: bool) -> void:
-	var mat: ShaderMaterial = null
-	if an:
-		mat = ShaderMaterial.new()
-		mat.shader = load("res://shader/comic_figur.gdshader")
-	for sn in ["Max", "Pixel"]:
-		var c = C.get_character(sn)
-		if not is_instance_valid(c):
-			continue
-		for teil in ["Sprite2D", "Pose"]:
-			var sp := c.get_node_or_null(teil) as CanvasItem
-			if sp:
-				sp.material = mat
 	if an and _einmal("W4_COMIC_LOOK_GESEHEN") and not Spiel.testmodus:
 		_comic_welle()
 
@@ -911,7 +941,8 @@ func ansehen_inventar_bananenschale(_obj, _x) -> bool:
 
 
 ## Figuren mit zweitem Bild (tools/grafik_w4/figuren_stand.py): Fledermann hängt in Kapitolis am Laternenarm,
-## der Vater sitzt im Spukhaus-Keller auf der Kiste, Löwe mit Krone nach dem Savannen-Fall, Gepard liegt nach dem Sprint.
+## der Vater sitzt im Spukhaus-Keller auf der Kiste, Löwe mit Krone nach dem Savannen-Fall, Gepard liegt nach
+## dem Sprint.
 func _bildvarianten(rid: String) -> void:
 	_variante("Fledermann", "fledermann_kopfueber" if rid == "kapitolis" else "")
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
@@ -919,6 +950,12 @@ func _bildvarianten(rid: String) -> void:
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
 	if rid == "savanne" and _g("R4"):
 		_loewe_auf_felsen()
+	if rid == "savanne":
+		_erzaehler_heft(not _hat("drehbuch"))
+		# Der Text des Geiers steht unter ihm am Stamm, sonst verdeckt er Kopf und Hände (Runde 9, B64)
+		var geier := C.get_character("Geier")
+		if is_instance_valid(geier):
+			geier.dialog_pos_offset = Vector2(0, 110) / geier.scale.abs()
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
 	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
@@ -1197,7 +1234,111 @@ func nach_uebergang_spukhaus_halle(_raum, _x) -> bool:
 
 
 func nach_uebergang_kapitolis(_raum, _x) -> bool:
-	return await _erstes_betreten("kapitolis")
+	if "kapitolis" in _liste("W4_BETRETEN"):
+		return false
+	_amboss_holen()
+	var fertig := await _erstes_betreten("kapitolis")
+	_amboss_da()  # falls übersprungen
+	return fertig
+
+
+## Der Amboss liegt erst in seinem Krater, wenn er vom Himmel gefallen ist (Runde 9, B55: Vorher steckte er schon
+## beim Betreten im Boden, und zum Satz fiel ein zweiter, kleinerer).
+const AMBOSS_FLUG := preload("res://grafik/props/amboss_faellt.png")
+const AMBOSS_FALL := 0.38
+
+
+func _amboss_holen() -> void:
+	var prop := R.current.get_prop("Amboss") if is_instance_valid(R.current) else null
+	if CQFigur.gesten_aus() or not is_instance_valid(prop):
+		return
+	prop.visible = false
+	_gehweg_ganz(R.current)
+	Spiel.zeile_gesagt.connect(_amboss_faellt)
+
+
+## Der Krater ist ins Raumbild gemalt. Bis der Amboss ihn schlägt, liegt darüber ein Stück heiler Gehweg.
+const GEHWEG_GANZ := preload("res://grafik/props/kapitolis_gehweg_ganz.png")
+var _gehweg: Sprite2D
+
+
+func _gehweg_ganz(raum) -> void:
+	if CQFigur.gesten_aus() or is_instance_valid(_gehweg) or not raum.has_node("Props/Background"):
+		return
+	var bg := raum.get_node("Props/Background") as Node2D
+	_gehweg = Sprite2D.new()
+	_gehweg.texture = GEHWEG_GANZ
+	_gehweg.centered = false
+	_gehweg.position = Vector2(330, 295)
+	_gehweg.z_index = bg.z_index
+	bg.add_sibling(_gehweg)
+
+
+func _krater_auf() -> void:
+	if is_instance_valid(_gehweg):
+		_gehweg.queue_free()
+
+
+## Bildmitte des Ambosses: Der Raum legt die Position für die Tiefe an die Unterkante und schiebt das Bild hoch
+func _amboss_ort(prop: Node2D) -> Vector2:
+	var bild := prop.get_node_or_null("Sprite2D") as Sprite2D
+	return bild.global_position + bild.offset * prop.scale if bild else prop.position
+
+
+func _amboss_da() -> void:
+	if Spiel.zeile_gesagt.is_connected(_amboss_faellt):
+		Spiel.zeile_gesagt.disconnect(_amboss_faellt)
+	var prop := R.current.get_prop("Amboss") if is_instance_valid(R.current) else null
+	_krater_auf()
+	if is_instance_valid(prop):
+		prop.visible = true
+
+
+func _amboss_faellt(zeile: String) -> void:
+	if zeile != "W4_KAPI_NAR_0050":
+		return
+	Spiel.zeile_gesagt.disconnect(_amboss_faellt)
+	var pix := C.get_character("Pixel") as CQFigur
+	var prop := R.current.get_prop("Amboss")
+	if pix == null or not pix.is_inside_tree() or not is_instance_valid(prop):
+		_amboss_da()
+		return
+	var raum := R.current
+	var sp := Sprite2D.new()
+	sp.texture = AMBOSS_FLUG
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 60
+	var kopf := pix.position + Vector2(0, -58)
+	sp.position = Vector2(kopf.x, -50.0)
+	raum.add_child(sp)
+	var t := sp.create_tween()
+	t.tween_property(sp, "position", kopf, AMBOSS_FALL).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_IN
+	)
+	await t.finished
+	if not is_instance_valid(raum) or raum != R.current:
+		return
+	CQEffekte.wackeln(2.0, 0.4)
+	pix.strecken(Vector2(1.35, 0.45), 0.5)
+	pix.geste("benommen", false)
+	Spiel.effekt_einmal("w4_sternchen", 16, pix.position + Vector2(-4, -78), 6.0)
+	# Er prallt ab und schlägt daneben seinen Krater
+	var von := sp.position
+	var nach := _amboss_ort(prop)
+	var ab := sp.create_tween()
+	ab.tween_method(
+		func(k: float): sp.position = von.lerp(nach, k) + Vector2(0, -56.0 * 4.0 * k * (1.0 - k)),
+		0.0,
+		1.0,
+		0.5
+	)
+	await ab.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
+	if is_instance_valid(raum) and raum == R.current:
+		_krater_auf()
+		prop.visible = true
+		CQEffekte.wackeln(1.5, 0.3)
 
 
 func nach_uebergang_fondue_fabrik(_raum, _x) -> bool:
@@ -1222,7 +1363,11 @@ func nach_uebergang_werbespot_set(_raum, _x) -> bool:
 			zeilen[6] = "W4_WERB_MAX_0072"
 		if not _hat("taste_stumm"):
 			zeilen.append("W4_WERB_PIX_0510")
+		if not Spiel.zeile_gesagt.is_connected(CQW4Werbeset.handy):
+			Spiel.zeile_gesagt.connect(CQW4Werbeset.handy)
 		await _szene(zeilen)
+		if Spiel.zeile_gesagt.is_connected(CQW4Werbeset.handy):
+			Spiel.zeile_gesagt.disconnect(CQW4Werbeset.handy)
 		return true
 	return false
 
@@ -1304,7 +1449,8 @@ func _umschalten() -> void:
 
 
 ## Sprung in einen Sender. Kommissar und Bonusrunde hängen am Umschalten.
-func _sender_wechseln(ziel: String, von := "") -> void:
+## gedrueckt: Max hat eben erst gedrückt (Suchlauf), er tut es nicht gleich noch einmal
+func _sender_wechseln(ziel: String, von := "", gedrueckt := false) -> void:
 	if von == "sitcom_kueche" and Zustand.ist("W4_KOMMISSAR_IN_SITCOM"):
 		await _sag("W4_SIT_MAX_0660")
 		Zustand.setze("W4_KOMMISSAR_IN_SITCOM", false)
@@ -1327,12 +1473,63 @@ func _sender_wechseln(ziel: String, von := "") -> void:
 		and _einmal("W4_KAESEMANN_ABGELEGT")
 	):
 		await _sag("W4_FERN_MAX_0280")
-	Klang.geraeusch("umschalten")
-	_tv_effekt("kanal_999" if ziel == "empfang" else "umschalten")
-	await _sag("W4_FERN_NAR_0060")
+	await _bild_umschalten(ziel, gedrueckt)
+
+
+## Max drückt, das Bild versinkt im Rauschen, darunter wechselt der Raum, und das Rauschen gibt den neuen Sender
+## frei; erst dann kommt der Satz dazu (_sender_steht). Vorher wurde das alte Bild wieder klar, der Erzähler sagte
+## „Der neue Sender steht“, und danach blendete der Raum schwarz über (30.12.2026).
+var _umgeschaltet := false
+
+
+func _bild_umschalten(ziel: String, gedrueckt: bool) -> void:
+	if not CQFigur.gesten_aus():
+		var m := C.get_character("Max") as CQFigur
+		if not gedrueckt and m and m.is_inside_tree() and m.hat_animation("fernbedienung_druecken"):
+			m.geste("fernbedienung_druecken", false)
+			await Spiel.get_tree().create_timer(TASTE_GEDRUECKT).timeout
+		_tv_effekt("kanal_999" if ziel == "empfang" else "umschalten", 0.0, "umschalten")
+		await _tv_blende(0.0, 0.5, 0.35)
+		if m:
+			m.geste_ende()
+	else:
+		Klang.geraeusch("umschalten")
 	I.active = null
 	Spiel.herkunft_raum = ""
-	await R.goto_room(Bauplan.raum_script_name(ziel))
+	_umgeschaltet = true
+	await R.goto_room(Bauplan.raum_script_name(ziel), not is_instance_valid(_tv_ebene))
+
+
+## Im neuen Raum: Max hält die Fernbedienung noch hoch und lässt sie sinken, während das Rauschen vergeht.
+func _sender_steht() -> void:
+	_umgeschaltet = false
+	var m := C.get_character("Max") as CQFigur
+	if m and m.is_inside_tree() and C.player == m and not CQFigur.gesten_aus():
+		m.geste("fernbedienung_druecken", false, "", 13)
+	_rauschen_vergeht()
+	await _sag("W4_FERN_NAR_0060")
+
+
+func _rauschen_vergeht() -> void:
+	var ebene := _tv_ebene
+	await _tv_blende(0.5, 1.0, 0.6)
+	if is_instance_valid(ebene):
+		(ebene.get_child(0) as CanvasItem).hide()
+		if ebene.get_child_count() > 1:  # „CH 999“ steht noch einen Augenblick
+			await Spiel.get_tree().create_timer(1.4).timeout
+	if is_instance_valid(ebene):
+		ebene.queue_free()
+
+
+func _tv_blende(von: float, bis: float, dauer: float) -> void:
+	if not is_instance_valid(_tv_ebene):
+		return
+	var mat := (_tv_ebene.get_child(0) as CanvasItem).material as ShaderMaterial
+	var t := _tv_ebene.create_tween()
+	t.tween_method(
+		func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), von, bis, dauer
+	)
+	await t.finished
 
 
 func benutzen_inventar_programmzeitschrift(_obj, _x) -> bool:
@@ -1460,6 +1657,7 @@ func pixel_kriechweg(_obj, _x) -> bool:
 ## W4-B41 bis B46: Videostörung beim Druck auf eine Taste (shader/tv_stoerung.gdshader) und die Anzeige oben
 ## rechts wie bei einem alten Videorekorder. Läuft neben der Szene her, ohne sie aufzuhalten. Stumm (B44) zeigt
 ## sein Symbol schon über die Untertitel.
+const TV_GOLD := Color("ffd24a")
 const TV_ART := {
 	"umschalten": 0, "taste_pause": 1, "taste_rueckspulen": 2, "taste_sendersuchlauf": 3
 }
@@ -1469,68 +1667,104 @@ const TV_ANZEIGE := {
 	"taste_sendersuchlauf": "CH 1",
 	"kanal_999": "CH 999"
 }
-const TV_DAUER := {
-	"umschalten": 0.7,
-	"taste_pause": 1.4,
-	"taste_rueckspulen": 1.6,
-	"taste_sendersuchlauf": 1.4,
-	"kanal_999": 2.0
-}
+const TV_DAUER := {"taste_pause": 1.4, "taste_rueckspulen": 1.6, "taste_sendersuchlauf": 1.4}
+## So lange braucht Max, bis die Fernbedienung oben ist und er drückt (fernbedienung_druecken, suchlauf).
+## Vorher rauschte das Bild schon, während er sie noch aus der Tasche zog (30.12.2026).
+const TASTE_GEDRUECKT := 1.05
+## Das Zeichen (II, <<) bleibt stehen, bis der Satz zur Taste zu Ende ist
+var _tv_halten := false
+var _tv_ebene: CanvasLayer = null
 
 
-func _tv_effekt(art: String) -> void:
+func _tv_loslassen() -> void:
+	_tv_halten = false
+	if is_instance_valid(_tv_ebene):
+		_tv_ebene.queue_free()
+
+
+## Umschalten (auch auf 999) bleibt im vollen Rauschen stehen, bis _rauschen_vergeht es wieder wegnimmt.
+func _tv_effekt(art: String, verzug := 0.0, geraeusch := "") -> void:
 	if Spiel.testmodus or E.cutscene_skipped:
+		if geraeusch != "":
+			Klang.geraeusch(geraeusch)
 		return
+	if verzug > 0.0 and C.player == C.get_character("Max"):
+		var uhr := Spiel.get_tree().create_timer(verzug)
+		uhr.timeout.connect(_tv_effekt.bind(art, 0.0, geraeusch))
+		return
+	if geraeusch != "":
+		Klang.geraeusch(geraeusch)
 	var dauer: float = TV_DAUER.get(art, 1.0)
 	var ebene := CanvasLayer.new()
 	ebene.layer = 60
-	var t := ebene.create_tween()
-	if TV_ART.has(art):
-		var flaeche := ColorRect.new()
-		flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
-		flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var mat := ShaderMaterial.new()
-		mat.shader = load("res://shader/tv_stoerung.gdshader")
-		mat.set_shader_parameter("art", TV_ART[art])
-		mat.set_shader_parameter("weich", 0.0 if CQEffekte.flackern_erlaubt() else 1.0)
-		flaeche.material = mat
-		ebene.add_child(flaeche)
-		t.tween_method(
-			func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, dauer
-		)
-	else:
-		t.tween_interval(dauer)
+	if is_instance_valid(_tv_ebene):
+		_tv_ebene.queue_free()
+	_tv_ebene = ebene
+	var flaeche := ColorRect.new()
+	flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shader/tv_stoerung.gdshader")
+	mat.set_shader_parameter("art", TV_ART.get(art, 0))
+	mat.set_shader_parameter("weich", 0.0 if CQEffekte.flackern_erlaubt() else 1.0)
+	flaeche.material = mat
+	ebene.add_child(flaeche)
 	if TV_ANZEIGE.has(art):
-		var l := Label.new()
-		l.text = TV_ANZEIGE[art]
-		l.position = Vector2(440, 44)  # unter dem Pfotenknopf
-		l.size = Vector2(186, 40)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l.add_theme_font_override("font", load("res://schriften/nunito-extrabold.ttf"))
-		l.add_theme_font_size_override("font_size", 26)
-		l.add_theme_color_override("font_color", Color("5dff6a"))
-		l.add_theme_color_override("font_outline_color", Color("10301a"))
-		l.add_theme_constant_override("outline_size", 6)
-		ebene.add_child(l)
-		if art == "taste_sendersuchlauf":  # die Kanalnummer zählt hoch, bis der Suchlauf etwas findet
-			var z := ebene.create_tween()
-			for k in [7, 18, 33, 52, 71, 96, 140, 260, 512, 777, 999]:
-				z.tween_interval(dauer / 12.0)
-				z.tween_callback(func() -> void: l.text = "CH %d" % k)
-		else:
-			var b := ebene.create_tween().set_loops(int(dauer / 0.5) + 1)
-			b.tween_property(l, "modulate:a", 0.35 if CQEffekte.flackern_erlaubt() else 0.8, 0.25)
-			b.tween_property(l, "modulate:a", 1.0, 0.25)
-	t.tween_callback(ebene.queue_free)
+		ebene.add_child(_tv_zeichen(art, dauer))
 	Spiel.get_tree().root.add_child(ebene)
+	if TV_ART.get(art, 0) == 0:
+		return
+	var t := ebene.create_tween()
+	t.tween_method(
+		func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, dauer
+	)
+	t.tween_callback(flaeche.hide)
+	if art == "taste_sendersuchlauf":
+		t.tween_interval(1.8)  # die goldene 999 bleibt kurz stehen
+	t.tween_callback(_tv_fertig.bind(ebene))
+
+
+func _tv_fertig(ebene: CanvasLayer) -> void:
+	if not _tv_halten:
+		ebene.queue_free()
+
+
+## Anzeige oben rechts; blinkt, beim Suchlauf zählt sie hoch, bis die 999 in Gold einrastet.
+func _tv_zeichen(art: String, dauer: float) -> Label:
+	var l := Label.new()
+	l.text = TV_ANZEIGE[art]
+	l.position = Vector2(440, 44)  # unter dem Pfotenknopf
+	l.size = Vector2(186, 40)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_override("font", load("res://schriften/nunito-extrabold.ttf"))
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", TV_GOLD if art == "kanal_999" else Color("5dff6a"))
+	l.add_theme_color_override("font_outline_color", Color("10301a"))
+	l.add_theme_constant_override("outline_size", 6)
+	l.ready.connect(_tv_zeichen_bewegen.bind(l, art, dauer), CONNECT_ONE_SHOT)
+	return l
+
+
+func _tv_zeichen_bewegen(l: Label, art: String, dauer: float) -> void:
+	var t := l.create_tween()
+	if art == "taste_sendersuchlauf":
+		for k in [7, 18, 33, 52, 71, 96, 140, 260, 512, 777, 999]:
+			t.tween_interval(dauer / 12.0)
+			t.tween_callback(func() -> void: l.text = "CH %d" % k)
+		t.tween_callback(l.add_theme_color_override.bind("font_color", TV_GOLD))
+	elif art != "kanal_999":
+		t.set_loops()
+		t.tween_property(l, "modulate:a", 0.35 if CQEffekte.flackern_erlaubt() else 0.8, 0.25)
+		t.tween_property(l, "modulate:a", 1.0, 0.25)
 
 
 ## Taste allein (oid leer) oder auf ein Objekt/eine Figur. Erst die Rätsel, dann die Gags.
 func _taste(t: String, oid: String) -> bool:
 	var rid := _raum_id()
 	if t in TV_ART:
-		_tv_effekt(t)
+		var suchlauf := t == "taste_sendersuchlauf" and not rid in SENDERZENTRALE and not _g("R12a")
+		_tv_effekt(t, TASTE_GEDRUECKT if suchlauf else 0.0)
 	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) > 0 and not _g("R13"):
 		await _kampf(t)
 		return true
@@ -1565,7 +1799,15 @@ func _taste(t: String, oid: String) -> bool:
 				and oid in ["", "autoplay_countdown", "dr_werbepause"]
 				and not _g("R11b")
 			):
-				await _szene(["W4_WERB_NAR_0100", "W4_WERB_MAX_0110", "W4_WERB_WER_0120"])
+				await _szene(
+					[
+						"W4_WERB_NAR_0100",
+						"W4_WERB_MAX_0110",
+						CQW4Werbeset.vom_podest,
+						"W4_WERB_WER_0120",
+						CQW4Werbeset.aufs_podest
+					]
+				)
 				Zustand.loese("R11b")
 				return true
 		"taste_untertitel":
@@ -1578,9 +1820,10 @@ func _taste(t: String, oid: String) -> bool:
 				if not _g("R12a"):
 					await _sag("W4_EMPF_NAR_0010")
 					Zustand.loese("R12a")
+					await _sender_wechseln("empfang", rid, true)
 				else:
 					await _sag("W4_TAST_MAX_0200")
-				await _sender_wechseln("empfang", rid)
+					await _sender_wechseln("empfang", rid)
 				return true
 		"splitscreen_adapter":
 			if rid == "spukhaus_keller":
@@ -1598,9 +1841,11 @@ func _taste(t: String, oid: String) -> bool:
 		return await kombi_taste_untertitel_pixel()
 	if t == "taste_pause" and oid.is_empty() and rid == "spukhaus_halle":
 		if not _g("R7"):
-			await _sag("W4_HALL_MAX_0540")
+			await _taste_satz(t, "W4_HALL_MAX_0540")
 		else:
-			await _sag("W4_HALL_MAX_0510" if _zaehle("W4_PAUSE_HALLE") == 1 else "W4_TAST_MAX_0150")
+			await _taste_satz(
+				t, "W4_HALL_MAX_0510" if _zaehle("W4_PAUSE_HALLE") == 1 else "W4_TAST_MAX_0150"
+			)
 		return true
 	if (
 		t == "taste_untertitel"
@@ -1613,12 +1858,22 @@ func _taste(t: String, oid: String) -> bool:
 	if rid == "spukhaus_keller" and oid.is_empty() and t != "taste_stumm" and _g("R6"):
 		return false  # Geister weg, Tür offen: die Kellerzeilen passen nicht mehr (R6-W4-223)
 	if oid.is_empty() and TASTE_RAUM.get(t, {}).has(rid):
-		await _sag(TASTE_RAUM[t][rid])
+		await _taste_satz(t, TASTE_RAUM[t][rid])
 		return true
 	if TASTE_FIGUR.get(t, {}).has(oid):
-		await _sag(TASTE_FIGUR[t][oid])
+		await _taste_satz(t, TASTE_FIGUR[t][oid], oid)
 		return true
 	return false
+
+
+## Satz zu einer Taste; solange er läuft, tut der Raum, was Max beschreibt, und das Zeichen oben rechts bleibt
+func _taste_satz(t: String, zeile: String, oid := "") -> void:
+	_tv_halten = true
+	var bild := CQW4Tasten.new()
+	await bild.an(t, oid)
+	await _sag(zeile)
+	_tv_loslassen()
+	await bild.aus()
 
 
 ## Gegenstand auf Pixel im Raum gezogen: dasselbe wie auf sein Feld in der Leiste (R6-W4-210)
@@ -1670,10 +1925,14 @@ func pixel_balken(_obj, _x) -> bool:
 	Spiel.minispiel_schliessen()
 	if ergebnis != "fertig":
 		return true
+	# Die Balken im Raum stehen sofort so, wie Pixel sie sortiert hat (hintergrund_nach im Layout), sie hängen
+	# aber noch verschieden tief. Zum Satz „Die Balken rasten ein“ schnappen sie hoch (Runde 9, C137).
+	Zustand.setze("W4_BALKEN_SORTIERT")
+	_balken_lose()
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
-			_testbild_glitzern,
+			_testbild_glitzern_gleich,
 			"W4_TEST_NAR_0320",
 			"W4_TEST_FLI_0330",
 			"W4_TEST_MAX_0340",
@@ -1755,11 +2014,11 @@ func _bonus_pause() -> void:
 
 ## Gerd geht vor „dreht das Rad an“ (Geste rad_drehen) ans Glücksrad und danach zurück ans Pult (Raumprüfung
 ## 24.12.2026: vom Pult aus griff die Faust 140 px neben dem Rad ins Leere; Sebastian: „ja lasse ihn ans rad gehen“).
-## Weg (am Hintergrund geprüft, Schritt etwa 33 px vor und 43 px hinter der Hüfte): Gerd steht vor dem Pult
-## (Unterkante 300, x 340–403). Er tritt erst vor die Pultkante (Fuß 303) und geht dann vorn auf dem Boden nach links
-## ans Rad. Die Kiste steht seit 24.12. hinten an der Wand (x 219–289, Unterkante 284,
+## Weg: Gerd steht hinter dem Pult (Vordergrund ab Fuß 299, x 328–416), kommt links dahinter hervor und tritt erst
+## dort nach vorn (Fund B72, 27.12.2026: vorher sprang er durchs Pult nach vorn). Die Kiste steht seit 24.12.
+## hinten an der Wand (x 219–289, Unterkante 284,
 ## tools/nacharbeit/gluecksrad_kiste.py), der Radfuß endet bei x 212. Zurück denselben Weg.
-const GERD_WEG := [Vector2(366, 303), Vector2(270, 302)]
+const GERD_WEG := [Vector2(300, 298), Vector2(270, 302)]
 var _gerd_pult := Vector2.ZERO
 var _gerd_blick_links := true
 
@@ -1773,13 +2032,19 @@ func _gerd_ans_rad(hin: bool) -> void:
 		_gerd_blick_links = g.has_node("Sprite2D") and g.get_node("Sprite2D").flip_h
 	elif _gerd_pult == Vector2.ZERO:
 		return
+	elif _rad_offen and not CQFigur.gesten_aus():  # Satz weggeklickt: Er dreht trotzdem
+		g.geste("rad_drehen", false)
+		while _rad_offen and not CQFigur.gesten_aus():
+			await E.get_tree().process_frame
+		while g.geste_laeuft and not CQFigur.gesten_aus():
+			await E.get_tree().process_frame
 	var weg: Array = GERD_WEG.duplicate()
 	if not hin:
 		weg = [GERD_WEG[0], _gerd_pult]
 	for p: Vector2 in weg:
 		await g.laufen_zu(p, 120.0)  # walk_speed; schritt_px 108 in 0,84 s
 	if hin:
-		_rad_drehen(R.current, RAD_ZUG_VERZUG)  # läuft neben der Geste weiter
+		_rad_mit_griff(g)  # läuft neben dem Satz her
 	if hin or _gerd_blick_links:
 		g.schauen_zu(g.position.x - 10.0)  # zum Rad; zurück am Pult wieder wie vorher
 	else:
@@ -1791,20 +2056,33 @@ func _gerd_ans_rad(hin: bool) -> void:
 ## (tools/nacharbeit/gluecksrad_scheibe.py); die Scheibe dreht drei volle Runden und läuft aus, steht danach
 ## also genau wie im Hintergrund und verschwindet wieder.
 const RAD_MITTE := Vector2(172.5, 196.0)
-const RAD_ZUG_VERZUG := 0.75  # rad_drehen: die Faust zieht ab Bild 5 (Folge 0,1,2,3,3,4 … zu 120 ms) herunter
 const RAD_DAUER := 3.6
+var _rad_offen := false
 
 
-func _rad_drehen(raum: Node, verzug := 0.0) -> void:
+## Wartet neben dem Satz her, bis Gerds Geste „rad_drehen“ beginnt („Drehen wir es an!“), dreht ihn dabei zum Rad
+## und lässt die Scheibe los, sobald die Faust herunterzieht (Bild 7). Vorher lief das Rad eine Sekunde nach seiner
+## Ankunft los, und er zog mit dem Rücken zum Rad ins Leere (30.12.2026).
+func _rad_mit_griff(g: CQFigur) -> void:
+	_rad_offen = true
+	var ap := g.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	while is_instance_valid(g) and g.is_inside_tree() and not CQFigur.gesten_aus():
+		if g.geste_laeuft and ap and ap.current_animation == "rad_drehen":
+			g.schauen_zu(RAD_MITTE.x)
+			await E.get_tree().create_timer(g.bild_zeit("rad_drehen", 7)).timeout
+			_rad_offen = false
+			_rad_drehen(R.current)
+			return
+		await E.get_tree().process_frame
+	_rad_offen = false
+
+
+func _rad_drehen(raum: Node, richtung := 1.0) -> void:
 	if not is_instance_valid(raum) or Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
 		return
 	var props := raum.get_node_or_null("Props")
 	if props == null:
 		return
-	if verzug > 0.0:
-		await raum.get_tree().create_timer(verzug).timeout
-		if not is_instance_valid(props):
-			return
 	var scheibe := Sprite2D.new()
 	scheibe.texture = load("res://grafik/props/w4_gluecksrad_scheibe.png")
 	scheibe.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1821,7 +2099,7 @@ func _rad_drehen(raum: Node, verzug := 0.0) -> void:
 	props.move_child(zeiger, stelle + 1)
 	Klang.geraeusch("gluecksrad_ticken")  # „Rad dreht, Ticken wird langsamer“ (Regie zu W4_GLUE_GER_0050)
 	var t := scheibe.create_tween()
-	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0, RAD_DAUER)
+	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0 * richtung, RAD_DAUER)
 	dreh.set_trans(Tween.TRANS_QUART)
 	dreh.set_ease(Tween.EASE_OUT)
 	await t.finished
@@ -1854,8 +2132,7 @@ func _quiz_r2() -> void:
 		[
 			"W4_GLUE_GER_0180",
 			"W4_GLUE_MAX_0190",
-			_geben.bind("billig_fernbedienung"),
-			_geben.bind("taste_umschalten"),
+			_geben_beide.bind("billig_fernbedienung", "taste_umschalten"),
 			"W4_GLUE_GER_0200",
 			"W4_GLUE_MAX_0210",
 			"W4_GLUE_GER_0220",
@@ -2161,12 +2438,167 @@ func benutzen_drehbuch(obj, _x) -> bool:
 	if not Spiel.ist_pixel():
 		await _sag("W4_SAV_ERZ_0330")
 		return true
-	await _szene(["W4_VERH_PIX_0200", "W4_VERH_ERZ_0210", "W4_VERH_PIX_0220", "W4_VERH_MAX_0230"])
+	await _szene(
+		[
+			"W4_VERH_PIX_0200",
+			_drehbuch_diebstahl.bind(obj),
+			"W4_VERH_ERZ_0210",
+			_drehbuch_liegt_da,
+			"W4_VERH_PIX_0220",
+			"W4_VERH_MAX_0230"
+		]
+	)
 	if obj is PopochiuProp:
 		obj.hide()
+	if is_instance_valid(_heft_liegt):
+		_heft_liegt.queue_free()
 	await _geben("drehbuch")
+	_erzaehler_heft(false)
 	Zustand.loese("R4c")
 	return true
+
+
+## Während der Erzähler „Die Katze nähert sich dem Skript …“ erzählt, angelt Pixel ihm das Heft mit der Pfote unter
+## dem Arm heraus, trägt es hinter Max und legt es vor sich hin. Der Erzähler sucht es erst am Ende seines Satzes
+## („Moment.“, gesten_welt_4.gd). Runde 1.1.2027: vorher fiel es von selbst herunter, und Pixel saß bis zum Vorlesen
+## mit dem Heft im Maul vor ihm.
+const HEFT_BILD := "res://grafik/props/drehbuch_heft.png"
+const HEFT_LIEGT := "res://grafik/props/drehbuch_heft_liegt.png"  # flach auf dem Boden
+const HEFT_IN_DER_HAND := 64  # Blattbild, ab dem der Erzähler es beim Aufheben (drehbuch_zurueck) selbst hält
+const HEFT_ANGELN_X := -58.0  # Platz links vom Erzähler, von dem aus die Pfote ans Heft reicht
+const HEFT_WEG_X := 142.0  # so weit trägt er es weg
+
+var _heft_unterwegs := false
+
+
+## Nicht abwarten: läuft neben dem Satz des Erzählers her, _drehbuch_liegt_da() wartet auf das Ende.
+func _drehbuch_diebstahl(obj) -> void:
+	var p := C.get_character("Pixel") as CQFigur
+	var e := C.get_character("Erzaehler") as CQFigur
+	if CQFigur.gesten_aus() or p == null or e == null or not p.is_inside_tree():
+		_heft_vom_erzaehler(obj)
+		return
+	_heft_unterwegs = true
+	_drehbuch_klauen(obj, p, e)
+
+
+func _drehbuch_klauen(obj, p: CQFigur, e: CQFigur) -> void:
+	var zeit := func(s: float) -> void: await p.get_tree().create_timer(s).timeout
+	await zeit.call(0.5)
+	await p.laufen_zu(Vector2(e.position.x + HEFT_ANGELN_X, p.position.y), 60.0, "kriechen")
+	p.schauen_zu(e.position.x)
+	p.geste("drehbuch_angeln", false, CQFigur.GESTE_HALTEN)
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 9))  # die Pfote zieht es herunter
+	_heft_vom_erzaehler(obj)
+	var heft := _heft_rutscht(p, e)
+	await zeit.call(p.bild_zeit("drehbuch_angeln", 20) - p.bild_zeit("drehbuch_angeln", 9))
+	if is_instance_valid(heft):
+		heft.queue_free()
+	await zeit.call(0.25)
+	p.geste_ende()
+	await p.laufen_zu(p.position - Vector2(HEFT_WEG_X, 0), 92.0, "drehbuch_tragen")
+	p.schauen_zu(e.position.x)
+	p.geste("drehbuch_hinlegen", false, CQFigur.GESTE_HALTEN)
+	await zeit.call(p.bild_zeit("drehbuch_hinlegen", 2))
+	_heft_vor_die_pfoten(p)
+	await zeit.call(0.8)
+	_heft_unterwegs = false
+
+
+func _heft_vom_erzaehler(obj) -> void:
+	if is_instance_valid(obj) and obj is PopochiuProp:
+		obj.hide()
+	_erzaehler_heft(false)
+
+
+func _heft_neu(p: CQFigur) -> Sprite2D:
+	var heft := Sprite2D.new()
+	heft.texture = load(HEFT_BILD)
+	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.scale = p.scale.abs()
+	heft.z_index = 1
+	R.current.add_child(heft)
+	return heft
+
+
+## Platz des liegenden Hefts vor Pixels Nase
+func _heft_platz(p: CQFigur) -> Vector2:
+	var links := (p.get_node("Sprite2D") as Sprite2D).flip_h
+	return (p.position + Vector2(-56.0 if links else 56.0, -5.0) * p.scale.abs()).round()
+
+
+## Das Heft rutscht dem Erzähler unter dem Arm heraus und landet flach vor Pixels Nase (Runde 9, C134)
+func _heft_rutscht(p: CQFigur, e: CQFigur) -> Sprite2D:
+	var heft := _heft_neu(p)
+	heft.position = e.position + Vector2(1.0, -62.0) * e.scale.abs()
+	var ziel := _heft_platz(p)
+	var t := heft.create_tween().set_parallel()
+	t.tween_property(heft, "position:x", ziel.x, 0.38)
+	t.tween_property(heft, "position:y", ziel.y, 0.38).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.tween_callback(func() -> void: heft.texture = load(HEFT_LIEGT)).set_delay(0.3)
+	return heft
+
+
+func _heft_vor_die_pfoten(p: CQFigur) -> void:
+	_heft_liegt = _heft_neu(p)
+	_heft_liegt.texture = load(HEFT_LIEGT)
+	_heft_liegt.position = _heft_platz(p)
+
+
+## Vor dem Vorlesen: warten, bis Pixel das Heft abgelegt hat (der Satz kann schneller weggeklickt sein).
+func _drehbuch_liegt_da() -> void:
+	while _heft_unterwegs and is_instance_valid(R.current) and not CQFigur.gesten_aus():
+		await R.get_tree().process_frame
+	_heft_unterwegs = false
+
+
+var _heft_liegt: Sprite2D
+
+
+## Der Erzähler hat das Heft unter dem Arm, solange Pixel oder Max es nicht haben.
+func _erzaehler_heft(da: bool) -> void:
+	var e = C.get_character("Erzaehler")
+	if e is CQFigur and e.hat_animation("stand_ohne_heft"):
+		e.idle_animation = "idle" if da else "stand_ohne_heft"
+		e.talk_animation = "talk" if da else "talk_ohne_heft"
+		# sofort umschalten, sonst steckt das Heft noch unter dem Arm, während es schon fällt (30.12.2026)
+		if e.is_inside_tree() and not e.is_moving:
+			if e.is_talking:
+				e._play_talk()
+			else:
+				e._play_idle()
+
+
+func _erzaehler_heft_gleich() -> void:
+	if not CQFigur.gesten_aus():
+		await Spiel.get_tree().create_timer(0.8).timeout
+		_erzaehler_heft(true)
+
+
+## Zurückgegeben wird es ihm vor die Füße: Dort liegt es, bis er es bei seinem Satz aufhebt.
+func _heft_hinlegen() -> void:
+	var e := C.get_character("Erzaehler") as CQFigur
+	if CQFigur.gesten_aus() or e == null or not e.is_inside_tree():
+		return
+	var heft := Sprite2D.new()
+	heft.texture = load(HEFT_LIEGT)
+	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.scale = e.scale.abs()
+	var bild := e.get_node("Sprite2D") as Sprite2D
+	heft.position = (
+		(e.position + Vector2(-29.0 if bild.flip_h else 29.0, -3.0) * e.scale.abs()).round()
+	)
+	heft.z_index = e.z_index
+	R.current.add_child(heft)
+	for i in 120:
+		await heft.get_tree().process_frame
+		if not is_instance_valid(heft) or not is_instance_valid(bild):
+			return
+		if bild.frame >= HEFT_IN_DER_HAND and bild.frame < HEFT_IN_DER_HAND + 7:
+			break
+	heft.queue_free()
 
 
 func pixel_drehbuch(obj, x) -> bool:
@@ -2206,10 +2638,12 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 			_loewe_kroent_sich,
 			"W4_VERH_PIX_0380",
 			"W4_VERH_KOM_0390",
+			func(): CQW4Leine.kommen(),  # läuft neben dem Satz
 			"W4_VERH_HYA_0400",
-			"W4_VERH_ERZ_0405",
 			_zur_hyaene_schwenken,
-			_hyaene_abgang,
+			CQW4Leine.abfuehren,
+			"W4_VERH_ERZ_0405",
+			CQW4Leine.ende,
 			"W4_VERH_KOM_0410",
 			_geben.bind("taste_rueckspulen"),
 			"W4_VERH_MAX_0420",
@@ -2247,7 +2681,7 @@ const KRONE_ROLLZEIT := 1.9
 const HYAENE_KIPPT_NACH := 7.2
 
 ## Bild von lachen_umfallen (gezählt ab dem kleinsten Bild der Folge), in dem sie auf den Rücken fällt
-const HYAENE_AUF_RUECKEN := 15
+const HYAENE_AUF_RUECKEN := 7
 
 var _krone: Node2D = null
 var _krone_rollt_noch := false
@@ -2453,30 +2887,6 @@ func _loewe_auf_felsen() -> void:
 	l.walk_to_point = l.to_local(LOEWE_GEHE)
 
 
-## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
-## (tools/grafik_w4/tier_meshy.py). Erst nach vorn an den Bildrand, dann links hinaus, damit sie nicht über den
-## liegenden Geparden läuft; danach ist sie weg (Abgang ohne Rückfall in den Stand).
-func _hyaene_abgang() -> void:
-	var h = C.get_character("Hyaene")
-	if not h is CQFigur or not h.is_inside_tree():
-		return
-	# Der Kommissar geht hin und führt sie ab (PC-Liste Zeile 20): Gang aus dem Lauf-Rig, danach zurück an seinen Platz
-	var k = C.get_character("Kommissar")
-	var k_platz := Vector2.ZERO
-	if k is CQFigur and k.is_inside_tree() and k.visible:
-		k_platz = k.position
-		await k.laufen_zu(Vector2(h.position.x + 50.0, h.position.y), 90.0)
-	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 70.0)
-	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
-	Spiel.figur_hier("Hyaene", false)
-	if k_platz != Vector2.ZERO:
-		# Zu Max statt an seinen Platz 500 Pixel weiter: Er übergibt ihm gleich die Taste (R6-W4-108). Beim nächsten
-		# Betreten steht er wieder am Absperrband.
-		var ziel := Vector2(C.Max.position.x + 64.0, C.Max.position.y)
-		await k.laufen_zu(ziel if C.Max.is_inside_tree() else k_platz, 90.0)
-		k.schauen_zu(C.Max.position.x)
-
-
 func gegenstand_geier(_obj, iid) -> bool:
 	if iid == "notizbuch":
 		await _sag("W4_VERH_MAX_0450")
@@ -2496,13 +2906,97 @@ func pixel_felsenthron(_obj, _x) -> bool:
 
 #endregion
 
-
 #region R5 Friedhof und R6 Keller ##################################################################
+## „Sie schieben mich zurück. Im Takt.“ Max weicht in drei Schüben rückwärts, der Blick bleibt bei den Zombies.
+const SCHUB := Vector2(-26, 4)
+const SCHUEBE := 3
+const SCHUB_DAUER := 0.42
+
+
+func _zombies_schieben() -> void:
+	var m = C.get_character("Max")
+	if not m is CQFigur or not m.is_inside_tree() or CQFigur.gesten_aus():
+		return
+	var ap: AnimationPlayer = m.get_node("AnimationPlayer")
+	var kopien := R.current.get_node_or_null("Props/Kopien_Zombie") as CQFigurKopien
+	var platz := Vector2.ZERO
+	if kopien and kopien.bild(SCHIEBER):
+		platz = kopien.knoten()[SCHIEBER].position
+		await _schieber_geht(kopien, m.position + SCHIEBER_ABSTAND, true)
+	for i in SCHUEBE:
+		if m.position.x + SCHUB.x < 40.0:
+			break
+		ap.play_backwards("walk")
+		_schieber_schiebt(kopien, m.position + SCHIEBER_ABSTAND + SCHUB)
+		var t: Tween = m.create_tween()
+		# hinstellen() statt position: Popochiu setzt eine bloße position beim nächsten Bild zurück
+		t.tween_method(
+			func(p: Vector2) -> void: m.hinstellen(p.round()),
+			m.position,
+			(m.position + SCHUB).round(),
+			SCHUB_DAUER
+		)
+		await t.finished
+		m._zur_ruhe()
+		await m.get_tree().create_timer(0.16).timeout
+	if platz != Vector2.ZERO:
+		_schieber_zurueck(kopien, platz)  # nicht abwarten: Er reiht sich ein, während Max redet
+
+
+## Der vordere Zombie tritt aus der Reihe, legt Max die Hand auf und geht bei jedem Schub mit (Runde 9, B69).
+const SCHIEBER := 4  # Nummer der Kopie (ZOMBIE_KOPIEN), vorn in der Mitte
+const SCHIEBER_ABSTAND := Vector2(57, -4)
+const SCHIEBER_MITTE := 42.0  # so weit links von der Bildmitte steht er in den Bildern von „aufstehen“
+
+
+func _schieber_geht(kopien: CQFigurKopien, ziel: Vector2, links: bool) -> void:
+	kopien.ausgenommen = SCHIEBER
+	var k := kopien.knoten()[SCHIEBER]
+	var b := kopien.bild(SCHIEBER)
+	b.flip_h = links
+	var ruhe := (kopien.figur.get_node("Sprite2D") as Sprite2D).offset
+	b.offset = ruhe + Vector2(-SCHIEBER_MITTE if links else SCHIEBER_MITTE, 0)
+	var raum := R.current as CQRaum
+	var von := k.position
+	var dauer := von.distance_to(ziel) / 95.0
+	var t := k.create_tween()
+	t.tween_method(
+		func(w: float) -> void:
+			if not is_instance_valid(k) or not is_instance_valid(b):
+				return
+			k.position = von.lerp(ziel, w).round()
+			k.scale = Vector2.ONE * raum.skala_bei(k.position.y)
+			b.frame = kopien.figur.sheet_bild("aufstehen", 20 + int(w * dauer / 0.12) % 8),
+		0.0,
+		1.0,
+		dauer
+	)
+	await t.finished
+
+
+func _schieber_schiebt(kopien: CQFigurKopien, ziel: Vector2) -> void:
+	if not is_instance_valid(kopien) or kopien.ausgenommen != SCHIEBER:
+		return
+	var k := kopien.knoten()[SCHIEBER]
+	kopien.bild(SCHIEBER).frame = kopien.figur.sheet_bild("aufstehen", 19)
+	k.create_tween().tween_property(k, "position", ziel.round(), SCHUB_DAUER)
+
+
+func _schieber_zurueck(kopien: CQFigurKopien, platz: Vector2) -> void:
+	await Spiel.get_tree().create_timer(0.35).timeout
+	if not is_instance_valid(kopien):
+		return
+	await _schieber_geht(kopien, platz, false)
+	if is_instance_valid(kopien):
+		kopien.bild(SCHIEBER).offset = (kopien.figur.get_node("Sprite2D") as Sprite2D).offset
+		kopien.ausgenommen = -1
+
+
 func _tanzflaeche() -> bool:
 	if _g("R5"):
 		return false
 	if not Zustand.ist("W4_ZOMBIES_START"):
-		await _szene(["W4_FRIE_ZOM_0080", "W4_FRIE_MAX_0090"])
+		await _szene(["W4_FRIE_ZOM_0080", _zombies_schieben, "W4_FRIE_MAX_0090"])
 		return true
 	# Optionen, Barrierefreiheit: „Rhythmus-Minispiel überspringen“. Flimmer macht sein Angebot sofort
 	# und Max nimmt an, wie nach zwei Fehlversuchen (Steam: „Playable without Quick Time Events“).
@@ -2519,9 +3013,8 @@ func _tanzflaeche() -> bool:
 	var ohne: bool = feld.ohne_rhythmus
 	if gewonnen:
 		await _sag("W4_FRIE_ZOM_0250")
+		await _zombies_fallen(true)  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	Spiel.minispiel_schliessen()
-	if gewonnen:
-		await _zombies_fallen()  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	if ohne:  # Prüffund 395: wie die Option „Rhythmus-Minispiel überspringen“
 		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
 		await _r5_geloest()
@@ -2888,10 +3381,46 @@ func benutzen_inventar_sonnenbrille(_obj, _x) -> bool:
 
 #region R10 Käsemann ###############################################################################
 func option_fledermann_0340() -> bool:
+	await _laken_fliegt()
 	Zustand.setze("W4_LAKEN_GEWORFEN")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
 	return false
+
+
+## Der Fledermann lässt das Laken dorthin segeln, wo es danach liegt (Runde 9, B20: Vorher hing es in der Luft und
+## war dann weg).
+const LAKEN_FLUG := preload("res://grafik/props/laken_fliegt.png")
+
+
+func _laken_fliegt() -> void:
+	var fle := C.get_character("Fledermann") as CQFigur
+	var prop := R.current.get_prop("Bettlaken") if is_instance_valid(R.current) else null
+	if CQFigur.gesten_aus() or fle == null or not fle.is_inside_tree() or prop == null:
+		return
+	fle.geste("laken_werfen", false)
+	await fle.get_tree().create_timer(fle.bild_zeit("laken_werfen", 2)).timeout
+	var sp := Sprite2D.new()
+	sp.texture = LAKEN_FLUG
+	sp.hframes = 2
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 60
+	R.current.add_child(sp)
+	var bild := fle.get_node("Sprite2D") as Sprite2D
+	var von := fle.position + Vector2(48.0 if bild.flip_h else -48.0, -30.0)
+	var nach := prop.position + Vector2(0, -22)
+	var segeln := func(k: float) -> void:
+		sp.position = von.lerp(nach, k) + Vector2(sin(k * TAU * 1.25) * 26.0 * (1.0 - k), 0.0)
+		sp.rotation = sin(k * TAU * 1.25 + 0.6) * 0.3 * (1.0 - k)
+		sp.frame = int(k * 8.0) % 2
+	segeln.call(0.0)
+	var t := sp.create_tween()
+	t.tween_method(segeln, 0.0, 1.0, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	# am Boden sackt es zu dem Häufchen zusammen, das danach dort liegt
+	t.tween_property(sp, "scale", Vector2(0.95, 0.35), 0.16)
+	t.parallel().tween_property(sp, "position", nach + Vector2(0, 21), 0.16)
+	await t.finished
+	sp.queue_free()
 
 
 func kombi_bettlaken_pixel() -> bool:
@@ -2960,12 +3489,12 @@ func _einzelbilder() -> void:
 	await _szene(
 		[
 			"W4_FABR_MAX_0260",
+			func(): _bildszene = CQW4Szenen.sturz_an(),
 			"W4_FABR_NAR_0270",
-			_max_pose.bind(EINZELBILD_POSE[2]),
+			_variante.bind("Max", "max_kaesemann"),  # Käsemann steigt aus dem Bottich
+			func(): await CQW4Szenen.sturz_aus(_bildszene),
 			"W4_FABR_MAX_0280",
-			_max_pose.bind(""),
 			"W4_FABR_PIX_0290",
-			_variante.bind("Max", "max_kaesemann"),  # Käsemann ab hier (Geste bei 0340)
 			"W4_FABR_WIL_0300",
 			"W4_FABR_MAX_0310",
 			"W4_FABR_SIE_0320",
@@ -2977,6 +3506,8 @@ func _einzelbilder() -> void:
 	Zustand.loese("R10c")
 	Zustand.loese("R10")
 	_bildvarianten(_raum_id())  # jetzt Käsemann
+	if is_instance_valid(_bildszene):
+		_bildszene.queue_free()  # ab hier zeigt der Hintergrund selbst den offenen Bottich
 
 
 #endregion
@@ -2987,7 +3518,15 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 	match iid:
 		"bananenschale":
 			if _zustand_gegenstand("bananenschale") != "Stinkbombe":
-				await _szene(["W4_WERB_NAR_0160", "W4_WERB_WER_0170", "W4_WERB_MAX_0180"])
+				await _szene(
+					[
+						CQW4Werbeset.schale_werfen,
+						"W4_WERB_NAR_0160",
+						CQW4Werbeset.aufs_podest,
+						"W4_WERB_WER_0170",
+						"W4_WERB_MAX_0180"
+					]
+				)
 				return true
 			if not _g("R10"):
 				await _sag("W4_WERB_MAX_0490")
@@ -3000,6 +3539,7 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 					_wurf_vorbereiten,
 					"W4_WERB_MAX_0190",
 					_wurf_abschliessen,
+					CQW4Werbeset.stinkbombe,
 					"W4_WERB_NAR_0200",
 					"W4_WERB_WER_0210",
 					_werbepause_flucht,
@@ -3022,9 +3562,8 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 ## „PFFFT“ kommt erst, wenn die Schale aus der Hand ist.
 const WURF_ZEILE := "W4_WERB_MAX_0190"
 const WURF_VORLAUF := 1.5
-const WURF_FLUG := 1.3  # Sekunden vom Ausholen, bis die Schale weg ist
 var _wurf_offen := false
-var _wurf_start := 0
+var _wurf_laeuft := false
 
 
 func _wurf_vorbereiten() -> void:
@@ -3042,8 +3581,9 @@ func _wurf_auf_stichwort() -> void:
 
 func _werfen() -> void:
 	_wurf_offen = false
-	_wurf_start = Time.get_ticks_msec()
-	C.Max.geste("werfen", false)
+	_wurf_laeuft = true
+	await CQW4Werbeset.bombe_werfen()  # bis sie bei Werbepause platzt
+	_wurf_laeuft = false
 
 
 func _wurf_abschliessen() -> void:
@@ -3052,20 +3592,13 @@ func _wurf_abschliessen() -> void:
 		return
 	if _wurf_offen:
 		_werfen()
-	while (
-		C.Max.geste_laeuft
-		and Time.get_ticks_msec() - _wurf_start < WURF_FLUG * 1000
-		and not CQFigur.gesten_aus()
-	):
+	while _wurf_laeuft and not CQFigur.gesten_aus():
 		await E.get_tree().process_frame
 
 
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
 func _werbepause_flucht() -> void:
-	var w = C.get_character("DrWerbepause")
-	if not w is CQFigur or not w.is_inside_tree():
-		return
-	await w.laufen_zu(Vector2(1400, w.position.y), 330.0, "rennen")
+	await CQW4Werbeset.flucht_zu_ende()
 	Spiel.figur_hier("DrWerbepause", false)
 
 
@@ -3282,9 +3815,13 @@ func _angebot() -> void:
 				await _szene(
 					[
 						"W4_STUD_MAX_0070",
+						func(): _bildszene = await CQW4Szenen.albtraum_an(),
 						"W4_STUD_NAR_0100",
+						func(): CQW4Szenen.albtraum_pixel_kommt(_bildszene),
 						"W4_STUD_MAX_0110",
+						func(): await CQW4Szenen.albtraum_pixel(_bildszene),
 						"W4_STUD_PIX_0120",
+						func(): CQW4Szenen.albtraum_aus(_bildszene),
 						"W4_STUD_NAR_0130",
 						"W4_STUD_ZAP_0140"
 					]
@@ -3307,6 +3844,66 @@ func _angebot() -> void:
 
 ## R6-FA-17: „Die Balken rasten ein.“ Eine Sekunde lang glitzert das ganze Bild (Lichtpunkte wie
 ## der Effekt „glitzern“, nur bildfüllend und dichter). Läuft neben dem Satz her.
+## Das Glitzerlicht kommt erst mit seinem Satz („Glitzerlicht fällt durchs Bild“), der zweiten Blase (Runde 9, C61)
+func _testbild_glitzern_gleich() -> void:
+	_testbild_glitzern_warten()  # nicht abwarten, die Szene läuft weiter
+
+
+func _testbild_glitzern_warten() -> void:
+	while not Spiel.testmodus and not E.cutscene_skipped:
+		var zeile: String = await Spiel.zeile_gesagt
+		if zeile == "W4_TEST_NAR_0320_2":
+			_testbild_glitzern()
+			return
+		if not zeile.begins_with("W4_TEST_NAR_0320"):
+			return
+
+
+const BALKEN_X := [109, 171, 233, 295, 356, 416, 478]
+const BALKEN_BREIT := 54
+const BALKEN_UNTEN := 250
+const BALKEN_TIEFER := [9, 4, 12, 6, 10, 3, 8]
+
+
+func _balken_lose() -> void:
+	if Spiel.testmodus or CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var props := R.current.get_node_or_null("Props")
+	if props == null:
+		return
+	var halter := Node2D.new()
+	var bild: Texture2D = load("res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png")
+	for i in BALKEN_X.size():
+		var b := Sprite2D.new()
+		b.centered = false
+		b.texture = bild
+		b.region_enabled = true
+		b.region_rect = Rect2(BALKEN_X[i], 0, BALKEN_BREIT, BALKEN_UNTEN)
+		b.position = Vector2(BALKEN_X[i], BALKEN_TIEFER[i])
+		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		halter.add_child(b)
+	props.add_child(halter)
+	props.move_child(halter, 0)
+	halter.modulate.a = 0.0
+	halter.create_tween().tween_property(halter, "modulate:a", 1.0, 0.5)  # wie der neue Hintergrund
+	while not E.cutscene_skipped:
+		var zeile: String = await Spiel.zeile_gesagt
+		if not is_instance_valid(halter):
+			return
+		if zeile != "W4_TEST_PIX_0310":
+			break
+	if not is_instance_valid(halter):
+		return
+	var t := halter.create_tween()
+	for b: Node2D in halter.get_children():
+		t.tween_property(b, "position:y", 0.0, 0.13).set_trans(Tween.TRANS_BACK).set_ease(
+			Tween.EASE_OUT
+		)
+	await t.finished
+	if is_instance_valid(halter):
+		halter.queue_free()
+
+
 func _testbild_glitzern() -> void:
 	var raum := R.current
 	if not is_instance_valid(raum) or not raum.has_node("Props") or CQFigur.gesten_aus():
@@ -3361,9 +3958,17 @@ func _studio_pause(an: bool) -> void:
 		return
 	raum.einfrieren(an, ["Zappmann"])
 	var z = C.get_character("Zappmann")
-	if an and z is CQFigur and z.hat_animation("starren"):
-		z.geste_halten("starren", 30.0, false)
+	# Er steht mitten im Studio; „starren“ ist die Fassung auf dem Sofa
+	if an and z is CQFigur and z.hat_animation("starren_steht"):
+		z.geste_halten("starren_steht", 30.0, false)
 	elif not an and z is CQFigur:
+		z.geste_ende()
+
+
+## Zappmann hört auf zu starren und redet, während um ihn herum alles angehalten ist.
+func _zappmann_regt_sich() -> void:
+	var z := C.get_character("Zappmann") as CQFigur
+	if z and not CQFigur.gesten_aus():
 		z.geste_ende()
 
 
@@ -3376,13 +3981,15 @@ func _kampf(t: String) -> void:
 			await _sag("W4_STUD_ZAP_0510")
 		"taste_pause":
 			if schritt == 1:
-				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt
+				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt. Es steht auch
+				# noch, während er sich darüber beschwert (30.12.2026: vorher spielte die Show schon weiter)
 				await _szene(
 					[
 						_studio_pause.bind(true),
 						"W4_STUD_NAR_0200",
-						_studio_pause.bind(false),
+						_zappmann_regt_sich,
 						"W4_STUD_ZAP_0210",
+						_studio_pause.bind(false),
 						"W4_STUD_MAX_0220"
 					]
 				)
@@ -3488,6 +4095,62 @@ func _archivband_bild(an: bool) -> void:
 	Spiel.get_tree().root.add_child(_archiv)
 
 
+## Die Übergabe (Runde 9, B73): Max stellt sich so vor das Sofa, dass die Hände sich treffen, und nimmt Zappmann
+## die Goldene zum zweiten Satzteil ab („Sie gehört einem alten Mann“).
+func _max_zur_goldenen() -> void:
+	var mx := C.get_character("Max") as CQFigur
+	var z := C.get_character("Zappmann") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or z == null or not mx.is_inside_tree():
+		return
+	# Auf der Seite bleiben, auf der er steht: Dreht Zappmann sich im Sitzen um, springt er
+	var seite := -1.0 if mx.position.x < z.position.x else 1.0
+	var platz := Vector2(z.position.x + seite * ZAPP_HAND * absf(z.scale.x), ZAPP_GESPRAECH.y)
+	platz.x += seite * MAX_HAND * (R.current as CQRaum).skala_bei(platz.y)
+	var px := C.get_character("Pixel") as CQFigur
+	if px != null and px.is_inside_tree() and absf(px.position.x - platz.x) < 50.0:
+		px.laufen_zu(Vector2(platz.x + seite * 62.0, px.position.y), 110.0)
+	await mx.laufen_zu(platz, 110.0)
+	if px != null and px.is_inside_tree():
+		px.schauen_zu(z.position.x)
+	mx.schauen_zu(z.position.x)
+	z.schauen_zu(mx.position.x)
+	if not Spiel.zeile_gesagt.is_connected(_goldene_nehmen):
+		Spiel.zeile_gesagt.connect(_goldene_nehmen)
+
+
+## Max steht nach der Übergabe dicht am Sofa. Er macht Platz, sonst steht Zappmann verdeckt hinter ihm auf (30.12.2026).
+func _zappmann_steht_auf() -> void:
+	var mx := C.get_character("Max") as CQFigur
+	if not CQFigur.gesten_aus() and mx != null and mx.is_inside_tree():
+		var seite := -1.0 if mx.position.x < ZAPP_SOFA.x else 1.0
+		var platz := Vector2(ZAPP_SOFA.x + seite * 66.0, ZAPP_GESPRAECH.y + 12.0)
+		if absf(mx.position.x - ZAPP_SOFA.x) < 60.0:
+			await mx.laufen_zu(platz, 80.0)
+			mx.schauen_zu(ZAPP_SOFA.x)
+	await _zappmann_sitzt(false, true)
+
+
+const ZAPP_HAND := -4.0  # Fernbedienung in „fernbedienung“, vom Fußpunkt aus im Maß des Blatts
+const MAX_HAND := 47.0  # Fingerspitze in „goldene_nehmen“
+
+
+func _goldene_nehmen(blase: String) -> void:
+	if blase in ["W4_STUD_ZAP_0390", "W4_STUD_ZAP_0390_1"]:
+		return
+	Spiel.zeile_gesagt.disconnect(_goldene_nehmen)
+	var mx := C.get_character("Max") as CQFigur
+	var z := C.get_character("Zappmann") as CQFigur
+	if CQFigur.gesten_aus() or E.cutscene_skipped or mx == null or z == null:
+		return
+	if blase != "W4_STUD_ZAP_0390_2" or not mx.hat_animation("goldene_nehmen"):
+		return
+	mx.geste("goldene_nehmen", false)
+	await mx.auf_bild("goldene_nehmen", 4)  # Auf das Bild warten: Sonst halten kurz beide eine Fernbedienung
+	if is_instance_valid(z) and z.geste_laeuft:
+		z.geste_ende()
+		(z.get_node("AnimationPlayer") as AnimationPlayer).advance(0.0)
+
+
 func _sieg() -> void:
 	var zeilen := [
 		"W4_STUD_ZAP_0340",
@@ -3495,10 +4158,11 @@ func _sieg() -> void:
 		"W4_STUD_NAR_0360",
 		"W4_STUD_ZAP_0370",
 		"W4_STUD_MAX_0380",
+		_max_zur_goldenen,
 		"W4_STUD_ZAP_0390",
 		"W4_STUD_MAX_0400",
 		_geben.bind("goldene_fernbedienung"),
-		_zappmann_sitzt.bind(false, true),
+		_zappmann_steht_auf,
 		"W4_STUD_ZAP_0410"
 	]
 	if not _hinweis_stufe_3():
@@ -3614,8 +4278,11 @@ func ansehen_inventar_drehbuch(_obj, _x) -> bool:
 func gegenstand_erzaehler(_obj, iid) -> bool:
 	if iid != "drehbuch":
 		return false
+	_erzaehler_heft_gleich()  # nicht abwarten: Er hebt es zu seinem Satz auf und hat es danach unter dem Arm
+	_heft_hinlegen()
 	await _sag("W4_VERH_ERZ_0240")
 	await _abgeben("drehbuch")
+	_erzaehler_heft(true)
 	return true
 
 

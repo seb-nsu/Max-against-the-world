@@ -4,7 +4,9 @@ Thread „Offene Grafik und Animationen“, 5. Dezember 2026. Der Gemini-Bogen (
 die gemalte Band steht als dunkle Silhouette hinter Applausschild und Quotensäule, ein Bild darüber hätte beides
 verdeckt. Darum nur zwei hochgereckte Arme in der Silhouettenfarbe über dem Kopf des Musikers links der Säule
 (Kopf bei x 495–510, y 163–178): Bild 1 Hände auseinander, Bild 2 Hände zusammen über dem Kopf.
-Ausgabe: game/grafik/ambiente/w4_band_klatscht.png (2 Bilder 40 × 40), Lage im Layout pos [482, 140].
+Ausgabe: game/grafik/ambiente/w4_band_klatscht.png (2 Bilder 40 × 40), linke obere Ecke bei (482, 140).
+Im Layout steht die Mitte der Unterkante: pos [502, 180] (bis 1.1.2027 stand dort die Ecke, die Arme hingen 40 px zu
+hoch in der Luft und sahen aus wie fliegende Schlagzeugstöcke).
 
 Aufruf: python3 tools/nacharbeit/band_klatscht.py
 """

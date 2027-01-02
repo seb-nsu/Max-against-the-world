@@ -13,8 +13,9 @@ gemessen und nach game/daten/figuren_stand.json geschrieben werden:
   fuss    [Mitte, halbe Breite] des unteren Fünftels der Figur (Beine, Pfoten, Rocksaum) in Pixeln, Mitte
           relativ zur Bildmitte; so liegt der Schatten bei Vierbeinern unter dem ganzen Körper
   boden   Leerraum unter den Füßen in Pixeln (der Schatten liegt dort, wo die Füße wirklich enden)
-  atmen   true, wenn die Ruhe-Schleife höchstens 4 Bilder und höchstens 6 Schritte hat und die Figur
-          ein Lebewesen ist (DINGE atmen nicht)
+  atmen   true, wenn sich in der Ruhe-Schleife nichts bewegt (ein einziges Bild) und die Figur ein
+          Lebewesen ist (DINGE atmen nicht). Hebt sich der Körper schon in den Ruhebildern, atmete die
+          Figur sonst doppelt und wippte hastig (Tempo-Prüfung 28.12.2026)
   schatten  false für Figuren, die schweben, hängen oder im Wasser stehen (SCHWEBEN)
           (Figuren mit Leerraum unter den Füßen, etwa die Zwei-Bild-Figuren aus Welt 3, bekommen den
           Schatten an der Unterkante der Füße, siehe boden)
@@ -73,7 +74,7 @@ def messen(fid: str, daten: dict) -> dict | None:
         "brust": brust,
         "fuss": [round((fl + fr) / 2 - w / 2, 1), round((fr - fl) / 2, 1)],
         "boden": h - unten,
-        "atmen": fid not in DINGE and int(idle["bilder"]) <= 4 and len(folge) <= 6,
+        "atmen": fid not in DINGE and int(idle["bilder"]) == 1 and len(folge) <= 6,
         "schatten": fid not in SCHWEBEN,
     }
 

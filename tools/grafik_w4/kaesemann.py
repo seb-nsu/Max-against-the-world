@@ -7,6 +7,10 @@ von game/grafik/figuren/max.png eine Auflage. So hat der Käsemann alle Bewegung
   Max' Kopf gesucht, Ausnahmen in AUGE_FEST; tools/kaesemann_pruefen.py prüft den Sitz in allen Bildern.
 - Umhang: hinter dem Rücken vom Nacken bis kurz über die Knie, nach unten breiter, nur auf leeren Pixeln (hinter
   der Figur), mit Kontur. Die Figuren schauen im Blatt nach rechts, der Rücken ist links.
+Seit 31.12.2026 sind Maske und Umhang im Spiel nicht mehr aus diesem Skript: Sebastian („die maske sitzt nicht
+richtig“). Die Maske ist eine gemalte Vorlage, die am Kopf ausgerichtet wird, der Umhang endet an der Figur. Der Stand
+kommt mit tools/nacharbeit/pruefung_3112.py. Ein Lauf dieses Skripts setzt die alte Maske zurück, also nicht mehr
+aufrufen; maske() und umhang() bleiben für die älteren Nacharbeits-Skripte.
 Schreibt game/grafik/figuren/max_kaesemann.png und game/daten/figuren/max_kaesemann.json (Animationen wie max).
 
 Aufruf: python3 tools/grafik_w4/kaesemann.py [vorschau.png]

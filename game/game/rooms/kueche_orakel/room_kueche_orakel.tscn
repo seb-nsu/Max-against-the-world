@@ -120,11 +120,11 @@ walk_to_point = Vector2(10, 92)
 interaction_polygon = PackedVector2Array(-24, -54, 24, -54, 24, 54, -24, 54)
 
 [node name="Scherben" parent="Hotspots" unique_id=108497739 instance=ExtResource("16_x488x")]
-position = Vector2(456, 297)
+position = Vector2(423, 344)
 description = "UI_OBJ_SCHERBEN"
-baseline = 17
-walk_to_point = Vector2(0, 33)
-interaction_polygon = PackedVector2Array(-28, -17, 28, -17, 28, 17, -28, 17)
+baseline = 14
+walk_to_point = Vector2(39, -10)
+interaction_polygon = PackedVector2Array(-25, -14, 25, -14, 25, 14, -25, 14)
 
 [node name="AusgangStadtstrasse" parent="Hotspots" unique_id=422752743 instance=ExtResource("17_aflun")]
 position = Vector2(525, 201)

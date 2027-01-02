@@ -43,18 +43,18 @@ REDEGESTEN = {
     "beamter_1": ["reden_pose", "gaehnen"],
     "beamter_2": ["reden_pose", "haare_richten"],
     "brian": ["reden_pose", "abwehren", "reden_pose", "seufzen"],
-    "cicero": ["reden_pose", "rede", "reden_pose", "raeuspern", "toga_zupfen"],
+    "cicero": ["reden_pose", "rede", "reden_pose", "toga_zupfen_rede"],  # Räuspern: Faust vor dem Mund, nur ohne Satz
     "faecherwedler": ["arm_ausschuetteln"],
     "faehrmann": ["bart_kratzen"],
     "hermes": ["reden_pose", "tasche"],
     "hieron": ["bart_streichen", "ungeduld", "finger_trommeln"],
-    "leonidas": ["bruellen", "pfeife_drehen"],
+    "leonidas": ["bruellen_satz", "pfeife_drehen"],
     "maklerin": ["notieren_reden"],  # notieren mit Mundbewegung (Stufe C, Sebastian 13.12.)
     "moderwort": ["zaubern", "nase_putzen"],
     "nebet": ["reden_pose", "abschmecken"],
     "philosoph": ["schimpfen", "bart_kratzen"],
     "ramses": ["zepter_wiegen", "unentschlossen", "kopftuch"],
-    "schreiber": ["reden_pose", "stift_kauen"],
+    "schreiber": ["reden_pose"],  # mit dem Stift im Mund kann er nicht vorlesen (Tempo-Prüfung B25)
     "steinmetz": ["stirn_wischen"],
     "tiro": ["reden_pose", "umsehen", "reden_pose", "tafel_glaetten"],
     "tourist": ["reden_pose", "hut_faecheln", "stirn_wischen"],
@@ -63,7 +63,21 @@ REDEGESTEN = {
     "zeldina": ["reden_pose"],
     "strassenmusiker": ["reden_pose"],
 }
-ART = {"reden_pose": "statt_talk", "schniefen": "statt_talk"}  # sonst "mit"
+ART = {"reden_pose": "statt_talk", "dort_ich": "statt_talk", "schniefen": "statt_talk", "bruellen_satz": "statt_talk"}  # sonst "mit"
+AM_ENDE = {"abschmecken": 0.3}  # nach dem Satz: mit dem Löffel im Mund redet sie nicht (Runde 9, B13)
+SEKUNDEN = {"haende_ringen": 2.4}  # Schleifen, die so lange mit dem Satz laufen (halten_mit)
+FEST = {
+    "W1_TAV_HUM_1530": "reden_pose",  # Warnruf, da poliert er nicht (Tempo-Prüfung C31)
+    # Runde 11 (Sebastian 29.12.: „nicht nur nach 2. Wahl“): Wer warnt oder verkündet, hebt den Finger statt zu grübeln
+    "W2_WERK_ARC_0080": "finger_heben",
+    "W2_WERK_ARC_0420": "finger_heben",
+    "W2_HEBL_ARC_0100": "finger_heben",
+    "W2_HEBL_ARC_0190": "finger_heben",
+    "W2_TRAI_ARC_0010": "finger_heben",
+    "W2_TRAI_ARC_0100": "finger_heben",
+    "W2_PARA_ARC_0080": "finger_heben",
+    "W2_GRAB_CIC_0170": "dort_ich",  # zeigt auf die Dornen, bei „Ich!“ die Hand auf der Brust
+}
 ANFANG, ENDE = "\t# <reden_pose>", "\t# </reden_pose>"
 WELTEN = {"welt-1": ("W1_", "gesten_welt_1.gd"), "welt-2": ("W2_", "gesten_welt_2.gd")}
 
@@ -116,7 +130,7 @@ def auswahl(ab, praefix, tx, belegt):
             wahl.append(k)
             if len(wahl) >= ziel:
                 break
-        gewaehlt += [(k, kz, gesten[i % len(gesten)], text(k)) for i, k in enumerate(sorted(wahl))]
+        gewaehlt += [(k, kz, FEST.get(k, gesten[i % len(gesten)]), text(k)) for i, k in enumerate(sorted(wahl))]
     return gewaehlt
 
 
@@ -124,7 +138,8 @@ def block(gewaehlt):
     zeilen = [ANFANG + " Redegesten aus tools/reden_gesten.py (AP-02), nicht von Hand ändern"]
     for k, kz, g, t in gewaehlt:
         kurz = t if len(t) <= 40 else t[:39] + "…"
-        zeilen.append(f'\t"{k}": ["{kz}", "{g}", "{ART.get(g, "mit")}"],  # {kurz}')
+        art = f'"halten_mit", {SEKUNDEN[g]}' if g in SEKUNDEN else f'"am_ende", {AM_ENDE[g]}' if g in AM_ENDE else f'"{ART.get(g, "mit")}"'
+        zeilen.append(f'\t"{k}": ["{kz}", "{g}", {art}],  # {kurz}')
     zeilen.append(ENDE)
     return "\n".join(zeilen)
 

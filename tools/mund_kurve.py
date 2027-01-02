@@ -81,11 +81,16 @@ def figuren() -> dict:
         if not t or "idle" not in d["animationen"]:
             continue
         von = int(t["von"])
-        if int(t["bilder"]) == len(ZELLEN) and t.get("folge") == FOLGE:
-            lagen = {}
-            for j, (ruhe, stufe) in enumerate(ZELLEN):
-                lagen.setdefault(ruhe, {})[stufe] = von + j
-            out[fid] = {"stufen": [[lagen[r][s] for s in ("zu", "halb", "offen")] for r in sorted(lagen)]}
+        # Gruppen (Flamingos) haben je Sprecher einen eigenen Block aus sechs Bildern; sie reden reihum.
+        sprecher = range(int(t["bilder"]) // len(ZELLEN))
+        if t.get("folge") == [b + k * len(ZELLEN) for k in sprecher for b in FOLGE]:
+            stufen = []
+            for k in sprecher:
+                lagen = {}
+                for j, (ruhe, stufe) in enumerate(ZELLEN):
+                    lagen.setdefault(ruhe, {})[stufe] = von + k * len(ZELLEN) + j
+                stufen += [[lagen[r][s] for s in ("zu", "halb", "offen")] for r in sorted(lagen)]
+            out[fid] = {"stufen": stufen}
             continue
         _, zellen = laden(fid)
         ruhe = bilder(d, zellen, "idle")[0].astype(int)

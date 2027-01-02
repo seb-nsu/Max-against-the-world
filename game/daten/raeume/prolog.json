@@ -60,6 +60,10 @@
     "von_treppenhaus": [
      570,
      312
+    ],
+    "von_dachboden": [
+     488,
+     334
     ]
    },
    "tiefe": 0.85,
@@ -88,6 +92,17 @@
       253
      ],
      "wenn": "FI_KUCHEN_AN"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_messer_tisch.png",
+     "bilder": 1,
+     "pos": [
+      313,
+      258
+     ],
+     "wenn": "F1d",
+     "sonst": "FI_MESSER_HAND"
     },
     {
      "art": "bild",

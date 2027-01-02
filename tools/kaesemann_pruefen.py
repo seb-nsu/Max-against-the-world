@@ -26,8 +26,22 @@ import kaesemann as K  # noqa: E402
 
 # Neue Max-Bilder seit P22 (22.12.2026). Der Käsemann behält seine alten Bilder, gespielt werden sie nur in Welt 1 bis 3
 # mit dem normalen Max; ein Vergleich Bild für Bild passt darum nicht mehr.
-NUR_MAX = ("tasche", "sneaker", "wenden")
-MASKE = [K.GELB, K.GELB_D, K.GELB_K]
+# diskus und hinsetzen (24.12.2026, PR 181) macht der Käsemann im Spiel nie; Sebastian: nur nachziehen, was vorkommt.
+# lichtroehre_schwingen (26.12.2026): der Käsemann hat seit der siebten Nacharbeit eigene Bilder (18 statt der von Max),
+# Maske in jedem Bild vergrößert angesehen.
+# werfen (01.01.2027): Max wirft seit heute eine Schale aus der Hand, der Käsemann holt seine Banane aus der Tasche.
+NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_schwingen", "werfen")
+# Ab dieser Bildnummer hat der Käsemann eigene Zwischenbilder (30.12.2026, PixelLab), der Vergleich mit Max passt dort
+# nicht. Alle neun Bilder vergrößert angesehen.
+EIGENE_AB = {"aufheben": 8}
+# Von hinten liegt das Band der Maske mit seinem Knoten im Haar (25.12.2026)
+RUECKEN = ("gehen_hinten",)
+# Hier verdeckt sein Arm den Kopf oder das Maskenfeld; vergrößert angesehen (31.12.2026)
+VERDECKT = ("kopf_kratzen", "gaehnen")
+# Seit 31.12.2026 (Sebastian: „maske passt nicht“) ist die Maske an jedem Kopf neu gesetzt, mit eigenen Farben:
+# Käse hell und schattiert. Rand und Band haben die Farbe der Kontur und zählen hier nicht.
+KAESE = [(253, 200, 52), (227, 147, 42)]
+MASKE = [K.GELB, K.GELB_D, K.GELB_K, *KAESE]
 
 
 def pruefen(blatt):
@@ -39,13 +53,15 @@ def pruefen(blatt):
     km = np.asarray(Image.open(blatt).convert("RGBA"))
     # Bildpaare je Animation: Max-Bild i und Käsemann-Bild i derselben Bewegung (die Zellen müssen nicht gleich
     # liegen, seit Max-Bewegungen Zwischenbilder bekommen und dafür umziehen, Stufe C 13.12.)
-    paare = set()
+    paare, ruecken = set(), set()
     for name, ak in dk["animationen"].items():
         am = d["animationen"].get(name)
-        if am is None or name in NUR_MAX:
+        if am is None or name in NUR_MAX or name in VERDECKT:
             continue
-        for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
+        for i in range(min(int(am["bilder"]), int(ak["bilder"]), EIGENE_AB.get(name, 10 ** 6))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))
+            if name in RUECKEN:
+                ruecken.add(int(ak["von"]) + i)
     gesamt = len(paare)
     fehler, mit = [], 0
     for nm, n in sorted(paare, key=lambda p: p[1]):
@@ -70,10 +86,13 @@ def pruefen(blatt):
         nachbar = ndimage.binary_dilation(grund)
         lab, teile = ndimage.label(maske, structure=np.ones((3, 3)))
         for i in range(1, teile + 1):
-            if not (nachbar & (lab == i)).any():
-                ys, xs = np.nonzero(lab == i)
+            teil = lab == i  # die losen Enden des Knotens wehen neben dem Kopf, aber dicht am übrigen Band
+            if teil.sum() < 0.25 * maske.sum() and (ndimage.binary_dilation(teil, iterations=8) & maske & ~teil).any():
+                continue
+            if not (nachbar & teil).any():
+                ys, xs = np.nonzero(teil)
                 fehler.append(f"Bild {n}: Maskenteil bei y{int(ys.mean())} x{int(xs.mean())} grenzt nicht an Haut oder Haar")
-        feld = neu & (K.farbe(b, K.GELB) | K.farbe(b, K.GELB_D))
+        feld = neu & np.logical_or.reduce([K.farbe(b, f) for f in (K.GELB, K.GELB_D, *KAESE)])
         if not feld.any():
             fehler.append(f"Bild {n}: nur Band, kein Maskenfeld")
             continue
@@ -84,7 +103,7 @@ def pruefen(blatt):
             fehler.append(f"Bild {n}: Maskenmitte y{my:.0f} x{mxx:.0f} nicht in der oberen Kopfhälfte "
                           f"(Kopf y{oben}-{kinn} x{links}-{rechts})")
         haar = int(kopf[feld].sum())
-        if haar > 0.65 * feld.sum():
+        if n not in ruecken and haar > 0.65 * feld.sum():
             fehler.append(f"Bild {n}: Maskenfeld liegt im Haar ({haar}/{int(feld.sum())})")
     return fehler, mit, gesamt
 

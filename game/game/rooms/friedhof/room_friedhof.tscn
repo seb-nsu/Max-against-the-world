@@ -43,18 +43,18 @@ description = "UI_RAUM_FRIEDHOF"
 [node name="Hotspots" type="Node2D" parent="." unique_id=1699213722]
 
 [node name="Zombies" parent="Hotspots" unique_id=1361848113 instance=ExtResource("5_bvela")]
-position = Vector2(530, 242.5)
+position = Vector2(436, 209)
 description = "UI_OBJ_ZOMBIES"
-baseline = 47
-walk_to_point = Vector2(-30, 67.5)
-interaction_polygon = PackedVector2Array(-90, -47.5, 90, -47.5, 90, 47.5, -90, 47.5)
+baseline = 59
+walk_to_point = Vector2(-151, 83)
+interaction_polygon = PackedVector2Array(-55, -59, 55, -59, 55, 59, -55, 59)
 
 [node name="Leuchtfliesen" parent="Hotspots" unique_id=1285834122 instance=ExtResource("6_4401j")]
-position = Vector2(324, 251)
+position = Vector2(297, 251)
 description = "UI_OBJ_LEUCHTFLIESEN"
 baseline = 19
-walk_to_point = Vector2(-4, 31)
-interaction_polygon = PackedVector2Array(-111, -19, 111, -19, 111, 19, -111, 19)
+walk_to_point = Vector2(23, 31)
+interaction_polygon = PackedVector2Array(-84, -19, 84, -19, 84, 19, -84, 19)
 
 [node name="Graeber" parent="Hotspots" unique_id=1106185018 instance=ExtResource("7_bb6bg")]
 position = Vector2(105, 240)
@@ -95,7 +95,7 @@ interaction_polygon = PackedVector2Array(-85, -60, 85, -60, 85, 60, -85, 60)
 position = Vector2(322.5, 170)
 description = "UI_RAUM_SPUKHAUS_KELLER"
 baseline = 50
-walk_to_point = Vector2(-2.5, 106)
+walk_to_point = Vector2(-77.5, 110)
 cursor = 9
 interaction_polygon = PackedVector2Array(-57.5, -50, 57.5, -50, 57.5, 50, -57.5, 50)
 
@@ -107,7 +107,7 @@ interaction_polygon = PackedVector2Array(-57.5, -50, 57.5, -50, 57.5, 50, -57.5,
 position = Vector2(320, 330)
 
 [node name="VonSpukhausKeller" parent="Markers" unique_id=1787106736 instance=ExtResource("16_ymkry")]
-position = Vector2(320, 276)
+position = Vector2(226, 282)
 
 [node name="VonGluecksrad" parent="Markers" unique_id=842589171 instance=ExtResource("17_dr2hp")]
 position = Vector2(320, 330)
@@ -130,4 +130,4 @@ position = Vector2(320, 330)
 [node name="Characters" type="Node2D" parent="." unique_id=1063538078]
 
 [node name="CharacterZombie *" parent="Characters" unique_id=1417922835 instance=ExtResource("23_pwnpc")]
-position = Vector2(480, 300)
+position = Vector2(406, 264)

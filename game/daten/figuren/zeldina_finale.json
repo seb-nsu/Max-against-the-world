@@ -3,21 +3,16 @@
   138,
   201
  ],
+ "spalten": 50,
  "animationen": {
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 310,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3
-   ]
+   "ms": 710,
+   "schleife": true
   },
   "talk": {
-   "von": 32,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,16 +40,16 @@
    ]
   },
   "walk": {
-   "von": 46,
-   "bilder": 12,
-   "ms": 78,
+   "von": 34,
+   "bilder": 16,
+   "ms": 70,
    "schleife": true,
-   "schritt_px": 84
+   "schritt_px": 134
   },
   "abstauben": {
-   "von": 38,
+   "von": 26,
    "bilder": 5,
-   "ms": 120,
+   "ms": 140,
    "schleife": false,
    "folge": [
     0,
@@ -76,88 +71,106 @@
    ]
   },
   "decke_ansehen": {
-   "von": 18,
-   "bilder": 2,
+   "von": 80,
+   "bilder": 11,
    "ms": 130,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    9,
+    10,
+    9,
+    10,
+    10,
+    9,
+    8,
+    3,
+    2,
     1,
-    1,
-    1,
-    1,
-    0,
     0
    ]
   },
   "kuchenteller": {
-   "von": 43,
-   "bilder": 3,
+   "von": 70,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
+    3,
     2,
-    2,
-    2,
+    4,
+    5,
     1,
     1,
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    4,
     2,
-    2,
+    3,
     0,
     0
    ]
   },
   "massband": {
-   "von": 22,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
-  "zauberstab_einsetzen": {
-   "von": 24,
+   "von": 60,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
     2,
     3,
+    1,
+    1,
+    1,
     3,
-    3,
-    3,
-    3,
-    3,
-    3,
+    2,
+    0
+   ]
+  },
+  "zauberstab_einsetzen": {
+   "von": 64,
+   "bilder": 6,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
     0,
+    4,
+    5,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
     0
    ]
   },
   "ruhe_gemalt": {
-   "von": 28,
+   "von": 16,
    "bilder": 4,
    "ms": 310,
    "schleife": true
@@ -168,6 +181,5 @@
    "ms": 126,
    "schleife": true
   }
- },
- "spalten": 38
+ }
 }

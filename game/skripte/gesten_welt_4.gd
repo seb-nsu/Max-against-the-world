@@ -11,27 +11,26 @@ extends RefCounted
 
 const ZEILE := {
 	# Max mit der Fernbedienung (Bogen W4-P01)
-	"W4_FERN_NAR_0060": ["MAX", "fernbedienung_druecken", "vor"],  # Umschalt-Effekt, jedes Mal
+	# W4_FERN_NAR_0060 (Umschalten): Max drückt in welt_4.gd (_bild_umschalten), der Satz kommt erst im neuen Raum
 	"W4_FERN_MAX_0270": ["MAX", "fernbedienung_schuetteln", "mit"],  # im Studio geht Umschalten nicht
 	"W4_WERB_MAX_0040": ["MAX", "erstarren", "mit"],  # Countdown: kann sich nicht bewegen
-	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "vor"],  # Sendersuchlauf
+	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "mit"],  # Sendersuchlauf
 	# Max mit der Lichtröhre (Bogen W4-P02)
 	"W4_GLUE_MAX_0540": ["MAX", "lichtroehre_heben", "mit"],  # summt, außerhalb des Comic-Kanals
 	"W4_SAV_MAX_0440": ["MAX", "lichtroehre_heben", "mit"],  # leuchtet nur ein bisschen
 	"W4_FRIE_MAX_0380": ["MAX", "lichtroehre_heben", "mit"],  # leuchtet im Nebel
-	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "vor"],  # WRRUMM im Comic-Kanal
+	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "mit"],  # WRRUMM im Comic-Kanal
 	"W4_KAPI_MAX_0010": ["MAX", "haende_ansehen", "mit"],  # betrachtet seine Hände
 	# Pixel (Bögen W4-P05a, W4-P05b; Farben an das Grundblatt angeglichen, pixel_farben_nach.py)
 	"W4_KAPI_PIX_0030": ["PIX", "kerzengerade", "mit"],  # sitzt kerzengerade und zählt auf
-	"W4_VERH_PIX_0200": ["PIX", "drehbuch_stibitzen", "mit"],  # nimmt das Drehbuch ins Maul
 	"W4_STUD_PIX_0120": ["PIX", "hoodie_ziehen", "mit"],  # zieht Max am Hoodie aus dem Sofa
 	"W4_FABR_PIX_0350": ["PIX", "heldenpose", "mit"],  # macht die Heldenpose nach
 	# Friedhof: ein Zombie verbeugt sich beim Zurückschieben (tools/nacharbeit/zombie_verbeugen.py, 6.12.)
-	"W4_FRIE_MAX_0090": ["ZOM", "verbeugen", "mit"],  # „Einer verbeugt sich dabei.“
+	"W4_FRIE_MAX_0090": ["ZOM", "verbeugen", "am_ende", 1.8],  # „Einer verbeugt sich dabei.“
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],  # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],  # Preisschild am Ärmel baumelt
-	"W4_GLUE_GER_0050": ["GER", "rad_drehen", "vor"],  # dreht das Rad an
+	"W4_GLUE_GER_0050": ["GER", "rad_drehen", "am_ende", 1.3],  # dreht das Rad an
 	"W4_GLUE_GER_0180": ["GER", "praesentieren", "mit"],  # Preis-Podest dreht sich
 	"W4_GLUE_GER_0220": ["GER", "blister", "mit"],  # hält die Blisterpackung ins Licht
 	"W4_GLUE_GER_0270": ["GER", "winken", "mit"],
@@ -59,13 +58,13 @@ const ZEILE := {
 	"W4_SAV_KOM_0050": ["KOM", "seufzen", "mit"],  # seufzt, kaut auf der Zigarre
 	"W4_SAV_ERZ_0460": ["ERZ", "fluestern", "statt_talk"],
 	"W4_VERH_KOM_0020": ["KOM", "notieren", "mit"],  # ins Notizbuch
-	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "mit"],  # Pixel stibitzt das Drehbuch
+	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "am_ende", 3.0],  # „… Moment.“ Er greift ins Leere
+	"W4_VERH_PIX_0220": ["PIX", "drehbuch_lesen", "statt_talk"],  # liest „Seite 14“ aus dem Heft vor
 	"W4_VERH_ERZ_0240": ["ERZ", "drehbuch_zurueck", "mit"],
 	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],  # klappt das Notizbuch zu
-	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
 	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],  # gibt die Taste Rückspulen
 	# Tiere der Savanne (Bögen W4-T01 bis T06)
-	"W4_SAV_LOE_0060": ["LOE", "schnauben", "mit"],  # GRRROAAAR, schmollt (vor der Krone)
+	"W4_SAV_LOE_0060": ["LOE", "bruellen_auf", "mit"],  # GRRROAAAR; springt aus dem Liegen auf
 	"W4_SAV_LOE_0130": ["LOE", "augen_rollen", "mit"],
 	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],  # der vordere tuschelt, dann „oh!“
 	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],  # frisch eingecremte Glatze
@@ -88,7 +87,7 @@ const ZEILE := {
 	"W4_KELL_GST_0290": ["GST", "fliehen", "mit"],  # fliehen in Panik
 	"W4_HALL_AGE_0330": ["AGE", "geraet", "mit"],  # richtet das Gerät auf Max
 	"W4_HALL_AGE_0430": ["AGE", "lesen", "mit"],  # liest, Taschenlampe zittert
-	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "vor"],  # gibt die Taste Untertitel
+	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "mit"],  # gibt die Taste Untertitel
 	"W4_HALL_AGE_0470": ["AGE", "brille", "mit"],  # Sonnenbrille erkannt
 	# Kapitolis, Fondue-Fabrik, Werbespot (Rätsel 10, 11)
 	"W4_KAPI_PIX_0070": ["PIX", "benommen", "mit"],  # nach dem Amboss, Sternchen kreisen (W4-B15)
@@ -96,18 +95,17 @@ const ZEILE := {
 	"W4_KAPI_FLE_0100": ["FLE", "reden_finger", "mit"],  # kopfüber an der Laterne
 	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],
 	"W4_KAPI_SIE_0240": ["SIE", "zurueckschweben", "mit"],  # schwebt einen Meter zurück
-	"W4_KAPI_FLE_0350": ["FLE", "laken_werfen", "vor"],
 	"W4_KAPI_WIL_0410": ["WIL", "seil_werfen", "vor"],
-	"W4_FABR_WIL_0300": ["WIL", "zeigen", "mit"],  # zeigt auf die Sprechblase über Max
+	"W4_FABR_WIL_0300": ["WIL", "zeigen", "am_ende", 2.3],  # zeigt auf die Sprechblase über Max
 	"W4_FABR_SIE_0320": ["SIE", "salutieren", "mit"],  # salutiert, gähnt
 	"W4_WERB_SIE_0340": ["SIE", "gaehnen", "mit"],
 	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],
 	"W4_WERB_WER_0060": ["WER", "handy_nehmen", "mit"],  # nimmt Max' Handy, gibt es zurück
-	"W4_WERB_WER_0120": ["WER", "sprung", "vor"],  # springt vom Podest
-	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "vor"],  # Bananenschale
-	"W4_WERB_WER_0170": ["WER", "aufkleber_polieren", "mit"],  # grinst, unverletzt im Angebot
-	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],  # hält sich die Nase, rennt weg
-	"W4_WERB_NAR_0230": ["WER", "amboss", "vor"],  # Amboss knapp daneben, blinzelt
+	# Schale werfen, hingehen, Aufrappeln und der Weg zurück aufs Podest: cq_w4_werbeset.gd
+	"W4_WERB_NAR_0160_2": ["WER", "ausrutschen", "teil_mit", 1, 29],  # tritt drauf, rutscht aus
+	"W4_WERB_WER_0170": ["WER", "aufkleber_kurz", "mit"],  # grinst, unverletzt im Angebot
+	# Stinkbombe (0200 bis 0200_3): Nase zuhalten, weglaufen und die Taste ebenfalls dort
+	"W4_WERB_NAR_0230_2": ["WER", "amboss", "mit"],  # der Amboss liegt daneben (effekte.gd), er blinzelt
 	# Empfang (Rätsel 12)
 	"W4_EMPF_SIC_0180": ["SIC", "seitschritt", "mit"],  # beide treten vor den Aufzug
 	# Zappmanns Studio (Finale). Ab dem Archivband sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt:
@@ -117,10 +115,10 @@ const ZEILE := {
 	"W4_STUD_ZAP_0180": ["ZAP", "publikum", "mit"],  # redet ins Publikum
 	"W4_STUD_ZAP_0210": ["ZAP", "monitorwand", "mit"],  # zeigt auf die Monitorwand
 	"W4_STUD_ZAP_0240": ["ZAP", "starren", "mit"],  # starrt auf das Bild
-	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "vor"],  # sitzt und sagt nichts
+	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "mit"],  # sitzt und sagt nichts
 	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "mit"],  # steht halb auf
-	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "vor"],  # Aufgeben
-	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],  # hält Max die Goldene hin
+	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "mit"],  # Aufgeben
+	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],  # hält sie hin, bis Max sie nimmt (_goldene_nehmen)
 }
 
 const RUHE := {
@@ -168,7 +166,7 @@ const WARTEN := {
 	],
 	# 9.12. (Prüfung der Werkzeuge): Figuren, die bisher nur ihre Ruhe-Schleife hatten. Nur Gesten,
 	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
-	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
+	# passende Bewegung im Bogen (hinlegen und davonschweben enden anders, der Seitschritt gehört zum Aufzug).
 	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
 	# Fable-Review R6-AN-103: drehbuch_suchen nicht als Warte-Geste (das Heft klemmt im Stand schon unter dem Arm)
 	"erzaehler": [{gesten = ["fluestern"], raum = "savanne", abstand = [20.0, 40.0]}],

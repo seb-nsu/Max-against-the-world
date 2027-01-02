@@ -1,0 +1,100 @@
+{
+ "gerd_glueck": {
+  "rad_drehen": {"zellen": 14, "ms": 110, "folge": [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 0]}
+ },
+ "hausmeister": {
+  "warten": {"zellen": 3}
+ },
+ "max": {
+  "treppe_ab_walk": {"zellen": 16, "ms": 95},
+  "treppe_walk": {"zellen": 16, "ms": 95},
+  "wackeln": {"zellen": 13, "ms": 110, "folge": [0, 0, 1, 2, 3, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 10, 8, 12, 0, 0]}
+ },
+ "max_kaesemann": {
+  "kopf_kratzen": {"zellen": 16, "ms": 120, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0]},
+  "talk_hand": {"zellen": 16, "ms": 130, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+ },
+ "max_pilz": {
+  "gehen_hinten": {"zellen": 10, "ms": 90, "schleife": true, "schritt_px": 58},
+  "gehen_vorn": {"zellen": 12, "ms": 75, "schleife": true, "schritt_px": 58},
+  "idle": {"zellen": 8, "ms": 160, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1], "schleife": true},
+  "talk": {"zellen": 6, "ms": 110, "folge": [2, 1, 0, 4, 5, 5, 4, 3, 1, 2, 2, 0, 4, 3, 5, 4, 0, 1, 2, 1], "schleife": true},
+  "walk": {"zellen": 16, "ms": 44, "schleife": true, "schritt_px": 96}
+ },
+ "minka": {
+  "talk": {"zellen": 6, "ms": 110, "folge": [2, 1, 0, 4, 5, 5, 4, 3, 1, 2, 2, 0, 4, 3, 5, 4, 0, 1, 2, 1]}
+ },
+ "modell_0815": {
+  "warten": {"zellen": 3}
+ },
+ "moderwort": {
+  "talk": {"zellen": 6}
+ },
+ "piepsi": {
+  "idle": {"zellen": 8, "ms": 170, "schleife": true, "folge": [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7]}
+ },
+ "pixel": {
+  "auf_schrank": {"zellen": 8, "ms": 260, "schleife": true},
+  "haare": {"zellen": 14, "ms": 85, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]},
+  "handtuch_schlafen": {"zellen": 8, "ms": 320, "schleife": true},
+  "minka_umgarnen": {"zellen": 24, "ms": 130, "folge": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0]},
+  "schnuppern": {"zellen": 17, "ms": 130, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 0]},
+  "walk": {"zellen": 12, "ms": 32, "schritt_px": 42}
+ },
+ "pixel_ziege": {
+  "talk": {"zellen": 6, "ms": 110, "folge": [2, 1, 0, 4, 5, 5, 4, 3, 1, 2, 2, 0, 4, 3, 5, 4, 0, 1, 2, 1]}
+ },
+ "ramses": {
+  "zepter_tauschen": {"zellen": 5}
+ },
+ "rotkaeppchen": {
+  "idle": {"zellen": 4},
+  "pakete": {"zellen": 15, "ms": 120, "folge": [0, 0, 1, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 0, 0]},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "talk_alt": {"zellen": 4}
+ },
+ "schildkroete": {
+  "idle": {"zellen": 4},
+  "talk": {"zellen": 4}
+ },
+ "schmidt": {
+  "fliege": {"zellen": 9, "ms": 120, "folge": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 7, 8, 8, 7, 8, 8, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0]}
+ },
+ "schmiede_ziege": {
+  "talk": {"zellen": 6, "ms": 110, "folge": [2, 1, 0, 4, 5, 5, 4, 3, 1, 2, 2, 0, 4, 3, 5, 4, 0, 1, 2, 1]}
+ },
+ "schwan": {
+  "talk": {"zellen": 6, "ms": 110, "folge": [2, 1, 0, 4, 5, 5, 4, 3, 1, 2, 2, 0, 4, 3, 5, 4, 0, 1, 2, 1]}
+ },
+ "schwarze_katze": {
+  "walk": {"zellen": 12, "ms": 55, "schritt_px": 27}
+ },
+ "sicherheitsmann": {
+  "seitschritt": {"zellen": 33, "folge": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 31, 29, 27, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1, 0, 0]}
+ },
+ "sitcom_mutter": {
+  "reden_huefte": {"zellen": 2}
+ },
+ "sitcom_vater_kiste": {
+  "talk": {"zellen": 6}
+ },
+ "toadi": {
+  "walk": {"zellen": 16, "ms": 40, "schritt_px": 58}
+ },
+ "waldemar": {
+  "walk": {"zellen": 16, "ms": 64, "schritt_px": 180}
+ },
+ "zeldina_finale": {
+  "abstauben": {"zellen": 5},
+  "decke_ansehen": {"zellen": 2},
+  "idle": {"zellen": 4},
+  "kuchenteller": {"zellen": 3},
+  "massband": {"zellen": 2},
+  "reden_pose": {"zellen": 4},
+  "ruhe_gemalt": {"zellen": 4},
+  "talk": {"zellen": 6},
+  "walk": {"zellen": 16, "ms": 70, "schritt_px": 134},
+  "zauberstab_einsetzen": {"zellen": 4}
+ }
+}

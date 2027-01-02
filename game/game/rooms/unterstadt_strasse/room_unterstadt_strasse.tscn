@@ -67,7 +67,7 @@ interaction_polygon = PackedVector2Array(-145, -105, 145, -105, 145, 105, -145, 
 position = Vector2(500, 192.5)
 description = "UI_OBJ_TELEFONZELLE"
 baseline = 100
-walk_to_point = Vector2(0, 113.5)
+walk_to_point = Vector2(-14, 101.5)
 interaction_polygon = PackedVector2Array(-50, -100.5, 50, -100.5, 50, 100.5, -50, 100.5)
 
 [node name="TelefonbuchInDerZelle" parent="Hotspots" unique_id=103867590 instance=ExtResource("9_md4uo")]
@@ -165,16 +165,16 @@ position = Vector2(652, 296)
 position = Vector2(1018, 296)
 
 [node name="CharacterDeckert *" parent="Characters" unique_id=1552755411 instance=ExtResource("24_vjb3x")]
-position = Vector2(822, 290)
+position = Vector2(828, 300)
 
 [node name="CharacterHerrVier *" parent="Characters" unique_id=1125115703 instance=ExtResource("25_tf4qj")]
-position = Vector2(208, 284)
+position = Vector2(234, 268)
 
 [node name="CharacterWeinenderMann *" parent="Characters" unique_id=463555414 instance=ExtResource("26_rjs58")]
-position = Vector2(262, 302)
+position = Vector2(106, 302)
 
 [node name="CharacterFrauRegenschirm *" parent="Characters" unique_id=629299622 instance=ExtResource("27_3qknm")]
-position = Vector2(880, 338)
+position = Vector2(888, 338)
 
 [node name="CharacterStrassenmusikerW3 *" parent="Characters" unique_id=1924275449 instance=ExtResource("29_bwcnd")]
-position = Vector2(760, 292)
+position = Vector2(704, 292)

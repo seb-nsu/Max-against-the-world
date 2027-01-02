@@ -8,12 +8,25 @@ extends RefCounted
 ##           Klang.zeilen_klang() auf. Arten:
 ##             vor         Geste abwarten, dann die Sprechblase
 ##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
+##             vor_rede    erst die Geste, dann ist der 4. Eintrag die Redebewegung des Satzes
+##             vor_dann    erst die Geste, danach neue Ruhe-Bewegung (4. Eintrag, mit eigenem Reden), etwa
+##                         Rotkäppchen mit dem Klemmbrett
 ##             mit         Geste und Sprechblase gleichzeitig
+##             dann        wie mit, danach neue Ruhe-Bewegung (4. Eintrag)
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
 ##                         Geste kommt, die Figur losläuft oder die Szene endet (Max sitzt auf dem Hebel)
 ##             halten      Schleife so viele Sekunden (4. Eintrag, Standard 2) abwarten, dann der Satz
 ##             halten_mit  Schleife so viele Sekunden, gleichzeitig mit dem Satz
+##             bleibt_mit  wie bleibt, aber gleichzeitig mit dem Satz (Teig im Gesicht)
+##             teil        nur Bild a bis b (4. und 5. Eintrag) abwarten und auf b stehen bleiben
+##             teil_mit    wie teil, gleichzeitig mit dem Satz
+##             am_ende     beginnt so viele Sekunden (4. Eintrag) vor dem Ende der Aufnahme (Moderwort
+##                         niest erst auf „HAAATSCHIIII“); ohne Stimme gleich mit dem Satz
+##             regel       eigene Regie vor dem Satz (CQW3Kehren.vor_zeile: die Orakel-Oma kommt erst zu den Scherben)
+##             vorlauf     beginnt so viele Sekunden (4. Eintrag) vor dem Satz und läuft in ihm weiter
+##                         (Max gießt schon, wenn er „Gießen.“ sagt)
+##           Die Zeilen-ID kann auch eine Folgeblase sein („W4_WERB_NAR_0160_2“).
 ##   RUHE    Figur-ID → Liste von {geste, Bedingungen}: Ruhe-Schleife statt idle (CQRaum wendet sie
 ##           in _zustand_anwenden() an). Die erste passende gilt.
 ##   WARTEN  Figur-ID → Liste von {gesten, abstand: [min, max] Sekunden, Bedingungen}: zufällige
@@ -60,7 +73,7 @@ const ZEILE := {
 	"P0_DACH_OPA_0070": ["OPA", "erklaeren", "statt_talk"],  # zählt an den Fingern
 	"P0_DACH_OPA_0080": ["OPA", "erklaeren", "statt_talk"],  # zählt weiter
 	"P0_DACH_OPA_0110": ["OPA", "reden_pose", "statt_talk"],  # Ehrenwort
-	"P0_DACH_OPA_0130": ["OPA", "dirigieren", "vor"],  # „Erst die vier Dinge“, Zeigefinger
+	"P0_DACH_OPA_0130": ["OPA", "dirigieren", "mit"],  # „Erst die vier Dinge“, Zeigefinger
 	"ZS1_DACH_OPA_0100": ["OPA", "erklaeren", "statt_talk"],  # „Für Spezialzwecke“
 	"P0_DACH_OPA_0690": ["OPA", "panik", "statt_talk"],  # „Halt! Erst die Tasche!“
 	"P0_DACH_OPA_1676": ["OPA", "panik", "statt_talk"],  # „Nicht den Hebel!“
@@ -74,21 +87,19 @@ const ZEILE := {
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],  # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],  # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],  # Drehknopf auf Kanal 3
-	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],  # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
-	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],  # geht in die Hocke, Teetasse vor Pixel (B9)
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vorlauf", 0.9],  # geht in die Hocke, Dose unter Pixels Nase (B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "mit"],  # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],  # fällt ihm erst jetzt ein
-	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],  # „Letzter … aber im Ziel“
-	"W2_DISK_MAX_0210": ["MAX", "zeigen", "vor"],  # „Du warst es.“
-	"W2_DISK_MAX_0230": ["MAX", "zeigen", "vor"],
-	"W2_DISK_MAX_0250": ["MAX", "zeigen", "vor"],
-	"W2_DISK_MAX_0270": ["MAX", "zeigen", "vor"],
-	"W2_NIL_MAX_0400": ["MAX", "zeigen", "vor"],  # „Dann nimm halt Pixel als Fahrkarte“
-	"FI_DACH_MAX_0050": ["MAX", "zeigen", "vor"],
-	"FI_AUFL_MAX_0320": ["MAX", "zeigen", "vor"],
+	"W2_DISK_MAX_0210": ["MAX", "zeigen_kurz", "mit"],  # „Du warst es.“
+	"W2_DISK_MAX_0230": ["MAX", "zeigen_kurz", "mit"],
+	"W2_DISK_MAX_0250": ["MAX", "zeigen_kurz", "mit"],
+	"W2_DISK_MAX_0270": ["MAX", "zeigen_kurz", "mit"],
+	"W2_NIL_MAX_0400": ["MAX", "zeigen_sprechen", "mit"],  # „Dann nimm halt Pixel als Fahrkarte“
+	"FI_DACH_MAX_0050": ["MAX", "zeigen_sprechen", "mit"],
+	"FI_AUFL_MAX_0320": ["MAX", "zeigen_sprechen", "mit"],
 	"W2_TRAI_MAX_0040": ["MAX", "hinsetzen", "bleibt"],  # setzt sich auf den Hebel
 	"W2_TRAI_MAX_0130": ["MAX", "hinsetzen", "bleibt"],
-	"W2_TRAI_MAX_0110": ["MAX", "vom_boden_aufstehen", "vor"],  # „steht von selbst auf“
 	"W2_KRON_MAX_0040": ["MAX", "benutzen", "vor"],  # Waage und Wanne
 	"W2_KRON_MAX_0050": ["MAX", "benutzen", "vor"],
 	"W2_KRON_MAX_0070": ["MAX", "benutzen", "vor"],
@@ -108,9 +119,9 @@ const ZEILE := {
 	"W2_DUEL_PIX_0080": ["PIX", "fauchen", "vor"],
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Gebaut, aber bisher nie aufgerufen (Review 17.11., W1-06, W1-19)
-	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],  # Haarspur auf die Kreuzung
-	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
-	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],
+	"W1_TURM_PIX_0200": ["PIX", "haare", "mit"],  # Haarspur auf die Kreuzung
+	"W1_TURM_PIX_0210": ["PIX", "haare", "mit"],
+	"W1_TURM_PIX_0220": ["PIX", "haare", "mit"],
 	# Zwischenspiele: Erzählsätze mit Bewegung (Fable-Review R6-FA-19, R6-FA-20)
 	"ZS2_DACH_NAR_0090": ["PIX", "niesen", "mit"],  # Staubwolke, Pixel niest
 	"ZS3_DACH_NAR_0170": ["OPA", "panik", "mit"],  # Opa verschluckt sich
@@ -217,7 +228,7 @@ const REDE_MAX := {
 	"W1_SCHM_MAX_0230": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0250": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0430": ["MAX", "talk_hand", "statt_talk"],
-	"W1_SCHM_MAX_0460": ["MAX", "talk_hand", "statt_talk"],
+	"W1_SCHM_MAX_0460": ["MAX", "hochhalten_krug", "mit"],  # „ein ganzer Krug“
 	"W1_SCHM_MAX_0490": ["MAX", "talk_hand", "statt_talk"],
 	"W1_SCHM_MAX_0720": ["MAX", "talk_hand", "statt_talk"],
 	"W1_STAB_MAX_0224": ["MAX", "talk_hand", "statt_talk"],
@@ -567,6 +578,20 @@ const REDE_MAX := {
 	"FI_AUFL_MAX_0270": ["MAX", "talk_hand", "statt_talk"],
 	"FI_AUFL_MAX_0376": ["MAX", "talk_hand", "statt_talk"],
 	"FI_WOHN_MAX_0380": ["MAX", "talk_hand", "statt_talk"],
+	# Max hält jemandem etwas hin („Hier. …“): vorher blieben die Hände dabei in den Taschen (30.12.2026)
+	"W1_BRUE_MAX_0950": ["MAX", "talk_hand", "statt_talk"],
+	"W1_BERG_MAX_0510": ["MAX", "talk_hand", "statt_talk"],
+	"W1_THRO_MAX_0280": ["MAX", "talk_hand", "statt_talk"],
+	"W2_KUCH_MAX_0270": ["MAX", "talk_hand", "statt_talk"],
+	"W2_KUCH_MAX_0400": ["MAX", "talk_hand", "statt_talk"],
+	"W2_BUER_MAX_0450": ["MAX", "talk_hand", "statt_talk"],
+	"W2_BUER_MAX_0530": ["MAX", "talk_hand", "statt_talk"],
+	"W2_SAND_MAX_0330": ["MAX", "talk_hand", "statt_talk"],
+	"W2_GRAB_MAX_0010": ["MAX", "talk_hand", "statt_talk"],
+	"W3_EING_MAX_0190": ["MAX", "talk_hand", "statt_talk"],
+	"W3_EING_MAX_0240": ["MAX", "talk_hand", "statt_talk"],
+	"W3_SUPP_MAX_0010": ["MAX", "talk_hand", "statt_talk"],
+	"W4_HALL_MAX_0420": ["MAX", "talk_hand", "statt_talk"],
 }
 
 const RUHE := {
@@ -634,7 +659,10 @@ static func hat_zeile(id: String) -> bool:
 
 ## Zweite Figur, die zur selben Zeile gleichzeitig eine Geste spielt (Art immer „mit“ oder
 ## „halten_mit“), etwa Pixels entsetztes Gesicht neben Omas Hundekuchen (R6-FA-22).
-const ZEILE_DAZU := {"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5]}
+const ZEILE_DAZU := {
+	"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5],
+	"W3_TEST_DEC_0310": ["MAX", "hand_hinhalten", "nach", 1.1],  # „Hand her.“: Der Stempel trifft seine Hand
+}
 
 ## Geste nur mit diesem Gegenstand im Inventar (Zeile → Gegenstand-ID)
 const NUR_MIT := {"W3_ANK_MAX_0100": "handy"}
@@ -659,12 +687,19 @@ static func zeile(id: String) -> void:
 	var c = Spiel.figur(e[0])
 	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation(e[1]):
 		return
+	if c.sitzt_im_bad() and not String(e[1]).begins_with("bad_"):
+		return  # Waldemar blättert sein Regelbuch nur im Stehen
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
 		"vor_frei":  # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
 			if not c.geste_gehalten:
 				await c.geste(e[1])
+		"vor_rede":  # erst die Geste, dann redet sie in der Bewegung e[3] (Fährmann mit der Dose)
+			await c.geste(e[1])
+			c.rede_geste(e[3])
+		"vor_dann":
+			await c.geste(e[1], true, e[3])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":
@@ -675,6 +710,60 @@ static func zeile(id: String) -> void:
 			await c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0)
 		"halten_mit":
 			c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+		"bleibt_mit":
+			c.geste(e[1], false, CQFigur.GESTE_HALTEN)
+		"teil":
+			await c.geste(e[1], true, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
+		"teil_mit":
+			c.geste(e[1], false, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
+		"am_ende":
+			_am_ende(c, e[1], id, float(e[3]), e[4] if e.size() > 4 else "")
+		"vorlauf":
+			await _vorlauf(c, e[1], float(e[3]))
+		"nach":
+			_nach(c, e[1], float(e[3]))
+		"dann":
+			c.geste(e[1], false, e[3])
+		"regel":
+			if id.begins_with("W2_"):
+				await CQW2Dose.vor_zeile(id)
+			else:
+				await CQW3Kehren.vor_zeile(id)
+
+
+## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.
+static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float, danach := "") -> void:
+	if not Klang.hat_stimme(id):
+		c.geste(anim, false, danach)
+		return
+	var lief := false
+	while is_instance_valid(c) and c.is_inside_tree() and not CQFigur.gesten_aus():
+		await Klang.get_tree().process_frame
+		var rest := Klang.stimme_rest(id)
+		if rest <= vorlauf:
+			c.geste(anim, false, danach)
+			return
+		if lief and is_inf(rest):
+			return  # weitergeklickt
+		lief = not is_inf(rest)
+
+
+## Geste erst einige Sekunden nach dem Satzanfang (Erzählzeilen haben keine Aufnahme, darum kein am_ende).
+static func _nach(c: CQFigur, anim: String, sekunden: float) -> void:
+	var stand := Spiel.protokoll.size()
+	await Klang.get_tree().create_timer(sekunden).timeout
+	# höchstens diese eine Blase dazu: weggeklickt heißt auch keine verspätete Geste
+	if is_instance_valid(c) and c.is_inside_tree() and Spiel.protokoll.size() <= stand + 1:
+		c.geste(anim, false)
+
+
+## Beginnt die Geste und wartet nur den Anfang ab; der Rest läuft neben dem Satz her.
+static func _vorlauf(c: CQFigur, anim: String, sekunden: float) -> void:
+	c.geste(anim, false)
+	var zeit := 0.0
+	while zeit < sekunden and is_instance_valid(c) and c.geste_laeuft and not CQFigur.gesten_aus():
+		await Klang.get_tree().process_frame
+		zeit += Klang.get_process_delta_time()
 
 
 ## Geste der zweiten Figur einer Zeile, ohne zu warten.
@@ -684,6 +773,8 @@ static func _dazu(e: Array) -> void:
 		return
 	if e[2] == "halten_mit":
 		c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+	elif e[2] == "nach":
+		_nach(c, e[1], float(e[3]))
 	else:
 		c.geste(e[1], false)
 

@@ -7,8 +7,7 @@ extends RefCounted
 const ZEILE := {
 	# Heimkehr und Maschine (Abschnitt 4)
 	"FI_DACH_OPA_0070": ["MAX", "goldene_fernbedienung", "mit"],  # Max hält die goldene Fernbedienung
-	"FI_DACH_NAR_0080": ["OPA", "ei_einsetzen", "vor"],  # legt das Ei feierlich in die Fassung
-	"FI_DACH_NAR_0110": ["OPA", "batterie_einlegen", "mit"],  # schiebt die Zelle in die Fernbedienung
+	"FI_DACH_NAR_0110_2": ["OPA", "batterie_einlegen", "mit"],  # schiebt die Zelle in die Fernbedienung
 	"FI_DACH_OPA_0120": ["OPA", "zuendkapsel_hoch", "mit"],  # hält sie hoch wie ein Schwert
 	"FI_DACH_NAR_0190": ["OPA", "fernbedienung_zielen", "mit"],  # richtet die Zündkapsel auf den Empfänger
 	# Zeldina kommt (Abschnitt 6; Blatt zeldina_finale)
@@ -18,7 +17,9 @@ const ZEILE := {
 	"FI_RIEG_PIX_0270": ["PIX", "entsetzt", "mit"],
 	"FI_RAET_NAR_0030": ["ZEL", "zauberstab_einsetzen", "mit"],  # rammt den Stab in den Riegel, Funken (PF-B06)
 	"FI_RAET_OPA_0080": ["OPA", "suchen", "mit"],  # sucht am Boden nach der Zündkapsel
-	"FI_RAET_NAR_0350": ["MAX", "teig_gesicht", "halten_mit", 2.5],  # Teig im Gesicht
+	"FI_RAET_NAR_0260": ["MAX", "fernbedienung_druecken", "teil_mit", 0, 11],  # zielt; gedrückt wird mit der Wahl
+	# FI_RAET_NAR_0350 (Teig im Gesicht): finale.gd, _teig_flug, nach dem Flug aus der Ofentür
+	"FI_RAET_MAX_0360": ["MAX", "teig_weg", "vor"],  # rutscht ihm vom Gesicht
 	# Auflösung (Abschnitt 8)
 	"FI_AUFL_OPA_0100": ["OPA", "klein", "mit"],  # ganz klein, Goggles rutschen
 	"FI_AUFL_OPA_0330": ["OPA", "klein", "mit"],  # „Ich habe ihn vergessen.“
@@ -30,20 +31,18 @@ const ZEILE := {
 	"FI_AUFL_OMA_0550": ["OMA", "zeigefinger", "mit"],  # „Alle kommen runter.“
 	"FI_AUFL_OMA_0555": ["OMA", "zeigefinger", "mit"],  # dasselbe ohne Modell 08/15
 	# Wohnzimmer (Abschnitt 9)
-	"FI_WOHN_NAR_0010": ["OMA", "kuchen_schneiden", "mit"],  # Oma schneidet an
 	"FI_WOHN_OMA_0020": ["OMA", "gabel", "mit"],  # probiert
 	"FI_WOHN_OMA_0040": ["OMA", "arme_verschraenken", "mit"],  # „Kuchen ohne Milch? Konrad.“
 	"FI_WOHN_OMA_0360": ["OMA", "zeigefinger", "mit"],  # „Du nicht, Konrad.“
 	"FI_WOHN_ZEL_0370": ["ZEL", "kuchenteller", "mit"],  # Zeldina mit Kuchen
-	"FI_WOHN_NAR_0220": ["MUT", "erschrocken", "mit"],  # Tür auf, Schlüssel in der Hand
-	"FI_WOHN_NAR_0225": ["MUT", "erschrocken", "mit"],  # dasselbe ohne Modell 08/15
+	"FI_WOHN_NAR_0220_2": ["MUT", "erschrocken", "mit"],  # Tür auf, Schlüssel in der Hand
+	"FI_WOHN_NAR_0225_2": ["MUT", "erschrocken", "mit"],  # dasselbe ohne Modell 08/15
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],  # „Ich frage nicht.“
-	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“
+	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“, behält sie danach
 	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],  # liest vor (PF-B05)
-	"FI_WOHN_NAR_0280": ["OPA", "zettel_reichen", "halten_mit", 3.0],  # hält das WLAN-Passwort hin
-	"FI_WOHN_OPA_0340": ["OPA", "zettel_reichen", "mit"],  # hält den Zettel noch in der Luft
+	"FI_WOHN_NAR_0250": ["MUT", "zettel_nehmen", "bleibt_mit"],  # hebt die Einkaufsliste vom Couchtisch auf
+	"FI_WOHN_NAR_0280_2": ["OPA", "zettel_zeigen", "dann", "zettel_halten"],  # hält das WLAN-Passwort hin, bis Max ablehnt
 	"FI_WOHN_NAR_0300": ["MAX", "kopf_schuetteln", "mit"],  # nimmt ihn nicht
-	"FI_WOHN_OPA_0290": ["OPA", "mehl_lachen", "mit"],
 }
 
 const RUHE := {}

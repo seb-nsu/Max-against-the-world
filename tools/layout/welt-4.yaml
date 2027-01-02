@@ -21,7 +21,7 @@ testbild:
     - {art: ausschnitt, rect: [0, 0, 64, 240], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand links
     - {art: ausschnitt, rect: [534, 0, 106, 250], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand rechts
   hintergrund_nach:
-    R1: res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png
+    R1|W4_BALKEN_SORTIERT: res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png   # gleich nach dem Minispiel
   skala: 0.9
   tiefe: 0.8
   laufbereich: [[100, 252], [540, 252], [636, 300], [636, 356], [4, 356], [4, 300]]
@@ -69,7 +69,6 @@ gluecksrad:
   tiefe: 0.95
   laufbereich: [[20, 276], [620, 276], [630, 304], [10, 304]]
   effekte:
-    - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
     - {art: ausschnitt, rect: [430, 258, 127, 49], bewegung: glanz, tempo: 0.22, breite: 9, schwelle: 0.5}   # W4-B17: Glanz läuft um das Podest, als drehe es sich
     - {art: ausschnitt, rect: [105, 8, 430, 84], bewegung: glanz, tempo: 0.5, breite: 30, schwelle: 0.9, dunkel: 1.0}   # 9.12.: Lauflicht: Birnen glimmen bernsteinfarben, das Band schaltet sie weiß an
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
@@ -87,6 +86,8 @@ gluecksrad:
   figuren:
     gerd_glueck: [375, 298]
     troedel_experte: [585, 300]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    troedel_experte: [500, 303]
   hotspots:
     gluecksrad: {rect: [100, 110, 145, 170], gehe: [170, 295]}
     moderationspult: {rect: [325, 195, 90, 105], gehe: [300, 298]}
@@ -126,9 +127,9 @@ sitcom_kueche:
     von_werbespot_set: [540, 314]
     von_empfang: [540, 314]
   figuren:
-    sitcom_vater: [700, 300]
+    sitcom_vater: [700, 306]
     sitcom_mutter: [860, 300]
-    sitcom_sohn: [1000, 304]
+    sitcom_sohn: [1005, 314]
     kommissar: [330, 306]
   hotspots:
     lachkonserven_maschine: {rect: [30, 250, 60, 45], gehe: [80, 310]}
@@ -177,9 +178,11 @@ savanne:
     geier: [830, 140]
     nashorn: [940, 330]
     flamingos: [320, 306]       # R6-AN-104: 30 px nach rechts, nicht mehr halb hinter der Hyäne
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    erzaehler: [1124, 338]
   hotspots:
     felsenthron: {rect: [430, 95, 180, 205], gehe: [460, 320]}
-    mikrofonangel: {rect: [525, 0, 115, 80], gehe: [580, 320]}
+    mikrofonangel: {rect: [610, 0, 125, 82], gehe: [660, 320]}
     absperrband: {rect: [640, 170, 85, 110], gehe: [690, 320]}
     wasserloch: {rect: [150, 275, 250, 45], gehe: [270, 330]}
     sonnenplatz_am_felsen: {rect: [20, 195, 185, 110], gehe: [110, 320]}
@@ -203,7 +206,7 @@ friedhof:
   laufbereich: [[0, 296], [210, 284], [215, 270], [435, 270], [440, 284], [640, 296], [640, 358], [0, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, kapitolis, werbespot_set, empfang]
   effekte:
-    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3}   # W4-B23: Leuchtfliesen
+    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3, baseline: 228}   # W4-B23: Leuchtfliesen, liegen unter den Schuhen der Zombies (Sebastian 24.12.)
     - {art: bild, bild: 'res://grafik/ambiente/w4_discokugel.png', bilder: 4, pos: [178, 114], fps: 6}   # W4-B24: Discokugel dreht
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [136, 250], fps: 5, start: 0.0}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [179, 225], fps: 5, start: 0.15}   # W4-B25: Hand winkt
@@ -211,10 +214,10 @@ friedhof:
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
   vordergrund:
-    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [528, 303], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“ (PixelLab 24.12., Farben aus dem Zombie-Blatt)
+    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [350, 268], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“, dort, wo sie getanzt haben (tools/nacharbeit/raeume_2412.py)
   marker:
     start: [320, 330]
-    von_spukhaus_keller: [320, 276]
+    von_spukhaus_keller: [226, 282]
     von_gluecksrad: [320, 330]
     von_sitcom_kueche: [320, 330]
     von_savanne: [320, 330]
@@ -222,17 +225,19 @@ friedhof:
     von_werbespot_set: [320, 330]
     von_empfang: [320, 330]
   figuren:
-    zombie: [480, 300]
+    zombie: [406, 264]           # vorn rechts auf der Tanzfläche, fünf Kopien daneben (ZOMBIE_KOPIEN in welt_4.gd)
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    zombie: [464, 292]
   hotspots:
-    zombies: {rect: [440, 195, 180, 95], gehe: [500, 310]}
-    leuchtfliesen: {rect: [213, 232, 222, 38], gehe: [320, 282]}
+    zombies: {rect: [381, 150, 110, 118], gehe: [285, 292]}   # stehend und als Haufen; Max bleibt links davon
+    leuchtfliesen: {rect: [213, 232, 168, 38], gehe: [320, 282]}
     graeber: {rect: [20, 190, 170, 100], gehe: [120, 312]}
     discokugel: {rect: [158, 75, 40, 40], gehe: [170, 300]}
     mond: {rect: [375, 10, 70, 60], gehe: [400, 300]}
     nebel: {rect: [0, 320, 100, 40], gehe: [60, 330]}
     scheinwerfer: {rect: [450, 0, 170, 120], gehe: [500, 300]}
   ausgaenge:
-    spukhaus_keller: {rect: [265, 120, 115, 100], gehe: [320, 276]}
+    spukhaus_keller: {rect: [265, 120, 115, 100], gehe: [245, 280]}
 spukhaus_keller:
   ohne: [bananenschale_im_keller]   # Zeilen am Inventar (R6-W4-225)
   alias: {sitcom_vater_im_keller: sitcom_vater, roehrenfernseher_mit_rauschen: roehrenfernseher, kassetten_sammlung: kassetten, geruempel_unter_laken: geruempel, auf_die_verkettete_tuer: verkettete_tuer, sitcom_tuer_im_keller: ausgang_spukhaus_halle, grabplatte_im_boden: ausgang_friedhof}
@@ -254,6 +259,8 @@ spukhaus_keller:
   figuren:
     sitcom_vater: [240, 300]
     geist: [470, 262]   # R6-W4-226: größer, darum vor das abgedeckte Sofa statt vor den Fernseher
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    geist: [398, 284]
   hotspots:
     roehrenfernseher: {rect: [285, 160, 75, 55], gehe: [320, 290]}
     kassetten: {rect: [345, 228, 75, 50], gehe: [380, 300]}
@@ -321,6 +328,7 @@ kapitolis:
     fledermann: [354, 160]             # hängt kopfüber am Laternenarm (Bild fledermann_kopfueber)
     wonder_wilma: [470, 320]
   gespraech:
+    wonder_wilma: [578, 322]
     fledermann: [262, 318]   # neben der Laterne statt hinten auf der Straße (R6-W4-218)
   hotspots:
     umhaenge_schild_nicht_der_fledermann: {rect: [115, 145, 65, 95], gehe: [150, 310]}
@@ -331,7 +339,7 @@ kapitolis:
     laterne: {rect: [295, 10, 30, 285], gehe: [330, 300]}
   props:
     amboss: {rect: [340, 262, 120, 70], gehe: [300, 330]}
-    bettlaken: {rect: [400, 328, 24, 16], gehe: [390, 340]}
+    bettlaken: {rect: [384, 325, 52, 20], gehe: [368, 344]}   # als Häufchen mit Augenlöchern, so groß wie das Laken im Flug
   ausgaenge:
     fondue_fabrik: {rect: [580, 200, 60, 100], gehe: [600, 300]}
 fondue_fabrik:
@@ -345,8 +353,8 @@ fondue_fabrik:
   tiefe: 0.85
   laufbereich: [[50, 250], [600, 250], [636, 290], [636, 356], [4, 356], [4, 290]]
   effekte:
-    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [115, 169], fps: 4}   # W4-B30: Käse blubbert im linken Bottich
-    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 8, pos: [140, 160], fps: 5}   # W4-B30: Käse blubbert im linken Bottich
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 8, pos: [203, 160], fps: 4}   # W4-B30: und im zweiten
     - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
     start: [180, 330]   # Prüffund 37: links vor den Bottichen
@@ -356,6 +364,8 @@ fondue_fabrik:
     fledermann: [350, 300]
     wonder_wilma: [435, 304]
     fabrikarbeiter: [575, 272]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    fabrikarbeiter: [500, 276]
   hotspots:
     suchscheinwerfer: {rect: [160, 0, 115, 65], gehe: [220, 290]}
     bottiche: {rect: [100, 140, 210, 125], gehe: [200, 300]}
@@ -396,7 +406,9 @@ werbespot_set:
     super_siegfried: [860, 330]
     fledermann: [920, 330]
     wonder_wilma: [980, 330]
-    dr_werbepause: [760, 310]
+    dr_werbepause: [693, 271]   # auf dem Podest (W4_WERB_WER_0010, NAR_0160)
+  gespraech:
+    dr_werbepause: [586, 332]   # Max unten links vor dem Podest, Sessel und Werbepause frei
   hotspots:
     werbepause: {rect: [572, 125, 138, 130], gehe: [640, 320]}
     comic_panels: {rect: [740, 320, 230, 25], gehe: [850, 330]}
@@ -436,6 +448,8 @@ empfang:
   figuren:
     empfangsdame: [470, 302]
     sicherheitsmann: [826, 306]   # R6-W4-211: zwei Wachen am Aufzug (die zweite ist eine Kopie, welt_4.gd WACHE_KOPIE), Max geht zwischen ihnen durch
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    sicherheitsmann: [722, 312]
   hotspots:
     zahlenfeld_mit_code: {rect: [926, 180, 22, 30], gehe: [920, 300]}
     portraet: {rect: [582, 75, 112, 140], gehe: [630, 300]}
@@ -483,7 +497,7 @@ zappmanns_studio:
     - {art: ausschnitt, rect: [245, 127, 33, 26], bewegung: stoerung, pause: [3, 8], dauer: 0.4}
     - {art: glitzern, bereich: [240, 172, 170, 40]}   # Glanz auf dem Goldsofa
     - {art: bild, bild: 'res://grafik/ambiente/w4_publikum_jubel.png', bilder: 2, pos: [573, 252], fps: 3, sonst: W4_APPLAUS_AUS}   # Publikum jubelt, solange der Applaus an ist (Gemini-Bild 5.12., nur die Silhouetten)
-    - {art: bild, bild: 'res://grafik/ambiente/w4_band_klatscht.png', bilder: 2, pos: [482, 140], fps: 4, sonst: W4_APPLAUS_AUS}   # W4-B38: die Band klatscht mit (tools/nacharbeit/band_klatscht.py)
+    - {art: bild, bild: 'res://grafik/ambiente/w4_band_klatscht.png', bilder: 2, pos: [502, 180], fps: 4, sonst: W4_APPLAUS_AUS}   # W4-B38: die Band klatscht mit (tools/nacharbeit/band_klatscht.py)
   hintergrund_nach:
     W4_APPLAUS_AUS: res://grafik/hintergruende/w4_bg_zappmanns_studio_applaus_aus_v01.png
     W4_QUOTE_ROT: res://grafik/hintergruende/w4_bg_zappmanns_studio_quote_rot_v01.png
@@ -498,6 +512,8 @@ zappmanns_studio:
     zappmann: [450, 306]
     junger_zappmann: [320, 240]
     wettkandidat: [252, 284]
+  gespraech:                    # 30.12.2026: Max verdeckt die Figur nicht und steht außer Reichweite ihrer Hände
+    wettkandidat: [312, 304]
   hotspots:
     goldenes_sofa: {rect: [230, 170, 195, 100], gehe: [330, 300]}
     moderationspult: {rect: [100, 205, 125, 95], gehe: [190, 310]}

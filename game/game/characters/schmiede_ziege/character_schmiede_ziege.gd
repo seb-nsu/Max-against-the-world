@@ -77,15 +77,34 @@ func melken() -> void:
 ## R5-AN-76: Die Geste „melken“ enthält die Ziege. Die Raum-Ziege ist so lange unsichtbar (wie Minka
 ## bei minka_umgarnen), und Max melkt über 0440 bis nach dem „MÄÄÄH“, statt nach einer Sekunde
 ## aufzustehen.
+const MELKEN_PLATZ := Vector2(-47, 0)  # vom Fußpunkt der Ziege zu Max, Blattpixel
+const ABSTAND_DANACH := Vector2(-84, 0)
+
+
 func _melken_zeigen(an: bool) -> void:
 	var m := C.player as CQFigur
 	if not an:
-		if is_instance_valid(m) and m.geste_laeuft:
+		var stand_auf := is_instance_valid(m) and m.geste_laeuft
+		if stand_auf:
+			if not CQFigur.gesten_aus() and not E.cutscene_skipped:
+				CQW1Krug.hinstellen(m)
 			m.geste_ende()
 		visible = true
+		# Sie schaut weiter dorthin, wohin sie beim Melken schaute; er tritt einen Schritt zurück, damit er nicht in
+		# ihr steht
+		if stand_auf and not CQFigur.gesten_aus():
+			schauen_zu(position.x + 100.0)
+			await m.laufen_zu(position + ABSTAND_DANACH * scale.y, 90.0, "walk", true)
+			m.schauen_zu(position.x)
+			await m.geste("aufheben", true, "", -1, 10)  # Er nimmt den Krug mit (CQW1Krug)
 		return
 	if CQFigur.gesten_aus() or not is_instance_valid(m) or not m.hat_animation("melken"):
 		return
-	m.schauen_zu(position.x)
+	# Im Blatt kniet Max links von der Ziege: Er stellt sich so hin, dass die gezeichnete Ziege genau auf der im Raum
+	# liegt (Fund B1 der zweiten Gegenprüfung: sie sprang vorher zur Seite und drehte sich um)
+	await m.laufen_zu(position + MELKEN_PLATZ * scale.y, 110.0)
+	if CQFigur.gesten_aus():
+		return
+	m.schauen_zu(position.x + 100.0)
 	visible = false
 	m.geste_halten("melken", 120.0, false)

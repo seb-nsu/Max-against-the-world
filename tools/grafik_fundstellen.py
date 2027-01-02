@@ -51,11 +51,16 @@ ZURUECKGESTELLT = {
     "max/kapsel_aufstehen": "zeigt die seitliche Kapsel der ersten Fassung; abgelöst durch w3_kapsel_max_v02.png "
                             "(Kasten der _v02-Basis, welt_3.gd _kapsel_aussteigen)",
     "max/kapsel_hinlegen": "wie kapsel_aufstehen (welt_3.gd _kapsel_einsteigen)",
+    "max/hexenschuss": "abgelöst durch das Ende von zeitlupe (welt_3.gd _zeitlupe_aufrichten): er richtet sich dort mit der "
+                       "Hand im Kreuz auf",
+    "orakel_oma/feger_weg": "abgelöst durch feger_weg_voll (cq_w3_kehren.gd): Die Scherben liegen dabei in der Schaufel",
+    "max/hochhalten": "abgelöst durch hochhalten_sack (welt_2.gd): Max hob beim Mehlsack eine Tasse hoch (30.12.2026)",
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
     "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
                         "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
-    "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
+    # morphaeus/fangen ist abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64). Der Name
+    # steht hier nicht mehr, weil seit dem 01.01.2027 Max eine Bewegung „fangen“ hat (cq_w4_werbeset.gd).
     "deckert/walk": "Deckert geht im Skript nirgends hin",
     "schmidt/walk": "Schmidt geht im Skript nirgends hin",
     "kalle_ohne_laptop/idle": "Stand ohne Laptop ist nur die Quelle der Gesten im Kalle-Blatt",
@@ -113,7 +118,9 @@ def main() -> int:
             if n == "walk" and fig not in ("max", "pixel", "schwarze_katze"):   # die Katze läuft per _katze_schleife
                 da = geladen and fig in gehen
             else:
-                da = geladen and (n in IMMER or n in strings)
+                # „X_ein“ spielt CQFigur beim Reden von selbst vor X: Es zählt der Aufruf von X
+                stamm = n.removesuffix("_ein") if n.removesuffix("_ein") in d["animationen"] else n
+                da = geladen and (n in IMMER or n in strings or stamm in strings)
             if schluessel in ZURUECKGESTELLT:
                 (fehler if da else offen).append(f"{schluessel}: zurückgestellt, hat aber eine Fundstelle" if da
                                                  else schluessel)

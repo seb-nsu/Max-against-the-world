@@ -651,6 +651,7 @@ raetsel:
     optional: false
 
 weitere_schalter:
+  - W4_BALKEN_SORTIERT         # Testbild-Balken sind sortiert, Hintergrund zeigt sie gleich nach dem Minispiel geordnet
   - W4_GENRE_GEMERKT           # erste Genre-Verwandlung von Käse oder Banane; Notizbuch nennt die Kette (Prüffund 396)
   - W4_GOLD_ANGESEHEN          # Wert: wie oft die Goldene Fernbedienung angesehen wurde (0420 beim zweiten Mal, Prüffund 435)
   - W4_GAST_HINWEIS            # Hinweis „Jetzt umschalten“ im Kommissar-Gespräch gezeigt (Prüffund 394)
