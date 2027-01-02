@@ -6,7 +6,7 @@ extends Object
 
 ## Mitte der Dose vom Fußpunkt aus im Maß der Blätter (faehrmann/dose_beissen Bild 0, max/dose_geben letztes Bild)
 const DOSE_FAEHRMANN := Vector2(41, -119)
-const DOSE_MAX := Vector2(64, -107)
+const DOSE_MAX := Vector2(47, -102)
 
 static var _ruhe := ""  # Ruhe-Bewegung des Fährmanns, solange er die Dose in der Hand hält
 
