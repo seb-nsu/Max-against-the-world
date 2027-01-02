@@ -1559,9 +1559,8 @@ Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max 
 - **Angesehen wurde auf hellem Grund und zu klein.** Ein Pulli ohne Umriss wirkt dort heil, im dunklen Raum endet er plötzlich. Immer mindestens vierfach ansehen, und die Ränder zählen statt schätzen.
 - **`tools/umriss_pruefen.py` zählt jetzt in jedem Bild die Pixel ohne Umriss** und läuft in `alles_pruefen.py` mit. Ursache waren Freistellen und Farbangleich: Beide hatten die dunkle Außenlinie mit weggenommen.
 
-**Hände**
-- **Eine Grundhand für die ganze Figur.** Faust, offene Hand, Zeigefinger und Griff stammen aus „werfen“ und werden je Blickwinkel gedreht oder gespiegelt eingesetzt. Jede neue Bewegung bekommt ihre Hände aus diesem Satz.
-- **Die Hand mit dem Ärmelbund zusammen einsetzen.** Sitzt nur die Hand, bleibt am Handgelenk eine Lücke oder eine doppelte Linie.
+**Hände** (überholt, siehe Kapitel 73)
+- **Der Versuch:** Faust, offene Hand, Zeigefinger und Griff aus „werfen“ wurden je Blickwinkel gedreht oder gespiegelt in die Bilder gesetzt. Umriss und Farbe stimmten, die Hände schwebten trotzdem oder sahen beim Greifen wie Brocken aus. Nicht wiederholen.
 
 **Pulli, Symbol, Gegenstand**
 - **Das Symbol auf der Brust ist ein festes Teil mit fester Größe.** Es fehlt nur, wenn ein Arm oder Gegenstand davor ist.
@@ -1582,3 +1581,23 @@ Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max 
 - **Übergaben auf das Bild legen, nicht auf die Zeit** (`CQFigur.auf_bild()`). Mit einem Timer hielten Max und Zappmann rund 70 ms lang beide eine goldene Fernbedienung.
 - **Zwischen zwei Bewegungen mit demselben Gegenstand darf er nicht verschwinden.** Der Milchkrug war nach dem Melken eine halbe Sekunde weg. Jetzt steht er am Boden, und Max hebt ihn auf (`cq_w1_krug.gd`).
 - **Ein Gegenstand sieht in jeder Bewegung gleich aus.** Der Krug war beim Melken dunkelbraun und danach hell.
+
+## 73. Achte Runde: Hände nie einsetzen, immer die ganze Figur (2. Januar 2027)
+
+Sebastian: „Sie sehen immer noch nicht gut aus, sind oftmals unpassend positioniert, schweben immer noch in der luft, sehen beim greifen noch aus wie brocken... Unter zum Überfliegen sieht das besser aus, warum?“ Verbrauch: 189 von 300 freigegebenen PixelLab-Generierungen. Nächster Vergleich im Prüfablauf gegen den Commit dieser Runde.
+
+**Warum es dort besser aussah**
+- **Die Bewegungen zum Überfliegen waren am Stück gezeichnet, die anderen zusammengesetzt.** In den Runden vom 1. Januar wurden fertige Hände per Skript in fremde Arme gesetzt. Eine Hand passt aber nur zu dem Unterarm, mit dem sie gezeichnet wurde: Winkel, Größe und Handgelenk gehören zusammen.
+- **Regel: Hände nie per Skript zeichnen oder einsetzen.** Erst schauen, ob eine ältere Fassung im Git die Hand schon richtig hat (18 Bewegungen kamen so zurück, ohne Kosten). Sonst die ganze Figur neu zeichnen lassen.
+
+**So gelingen neue Posen mit PixelLab**
+- **`edit_image_pro_flash` mit einer guten Pose derselben Figur als Ausgangsbild.** Ein Satz zur Änderung („naher Arm nach vorn, offene Hand“), alles andere bleibt stehen. Zwischenbilder macht `animate_image_pixminimax`.
+- **Nur der nahe Arm bewegt sich.** Gesten mit beiden Armen von der Seite verwirren bei dieser Bildgröße.
+- **Gesicht, Saum, Kordel und Umriss danach aus dem Stand übernehmen.** Das ist erlaubt, weil diese Teile in jeder Pose an derselben Stelle sitzen. Hände sitzen das nie.
+- **Der Übergang aus dem Stand ist immer derselbe:** das erste Bild von „Zeigen“. So springt am Anfang und am Ende nichts.
+
+**Bewegung und Gegenstand**
+- **Ein Gegenstand kommt irgendwo her.** Lichtröhre und Fernbedienung holt Max sichtbar aus der Bauchtasche, statt dass sie in der Hand erscheinen.
+- **Greifen sind zwei Bilder: offene Hand, dann schließt sie sich.** Der Gegenstand verschwindet erst im zweiten Bild (`sheet_bild("benutzen", 5)`).
+- **Was die Bewegung bedeutet, muss man ohne Text sehen.** Der Turnschuh wird umgedreht, der Sand fällt aus der Öffnung. Die Fernbedienung wird aus dem Ellbogen geschüttelt, nicht nur gewackelt.
+- **Nach jedem Einbau `umriss_pruefen.py`.** Neu gezeichnete Bilder kommen mit offenen Rändern zurück.

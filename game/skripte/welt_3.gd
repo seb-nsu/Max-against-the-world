@@ -1330,7 +1330,7 @@ func _karte_zu_max() -> void:
 	if m != null and karte.visible and not CQFigur.gesten_aus():
 		m.schauen_zu(karte.position.x)
 		var sp := m.get_node("Sprite2D") as Sprite2D
-		var genommen := m.sheet_bild("benutzen", 4)
+		var genommen := m.sheet_bild("benutzen", 5)  # Bild 5: die Hand schließt sich
 		var weg := func():
 			if is_instance_valid(karte) and sp.frame == genommen:
 				karte.visible = false
