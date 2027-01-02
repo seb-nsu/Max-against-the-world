@@ -1584,7 +1584,7 @@ Sebastian: „Kannst du nicht hier die Grundhand nehmen Max: Werfen und bei max 
 
 ## 73. Achte Runde: Hände nie einsetzen, immer die ganze Figur (2. Januar 2027)
 
-Sebastian: „Sie sehen immer noch nicht gut aus, sind oftmals unpassend positioniert, schweben immer noch in der luft, sehen beim greifen noch aus wie brocken... Unter zum Überfliegen sieht das besser aus, warum?“ Verbrauch: 189 von 300 freigegebenen PixelLab-Generierungen. Nächster Vergleich im Prüfablauf gegen den Commit dieser Runde.
+Sebastian: „Sie sehen immer noch nicht gut aus, sind oftmals unpassend positioniert, schweben immer noch in der luft, sehen beim greifen noch aus wie brocken... Unter zum Überfliegen sieht das besser aus, warum?“ Verbrauch: 219 von 300 freigegebenen PixelLab-Generierungen. Nächster Vergleich im Prüfablauf gegen den Commit dieser Runde.
 
 **Warum es dort besser aussah**
 - **Die Bewegungen zum Überfliegen waren am Stück gezeichnet, die anderen zusammengesetzt.** In den Runden vom 1. Januar wurden fertige Hände per Skript in fremde Arme gesetzt. Eine Hand passt aber nur zu dem Unterarm, mit dem sie gezeichnet wurde: Winkel, Größe und Handgelenk gehören zusammen.
@@ -1601,3 +1601,4 @@ Sebastian: „Sie sehen immer noch nicht gut aus, sind oftmals unpassend positio
 - **Greifen sind zwei Bilder: offene Hand, dann schließt sie sich.** Der Gegenstand verschwindet erst im zweiten Bild (`sheet_bild("benutzen", 5)`).
 - **Was die Bewegung bedeutet, muss man ohne Text sehen.** Der Turnschuh wird umgedreht, der Sand fällt aus der Öffnung. Die Fernbedienung wird aus dem Ellbogen geschüttelt, nicht nur gewackelt.
 - **Nach jedem Einbau `umriss_pruefen.py`.** Neu gezeichnete Bilder kommen mit offenen Rändern zurück.
+- **Gelingt eine Hand nach drei Versuchen an derselben Stelle nicht, die Haltung ändern.** Der Erzähler ohne Heft hatte viermal eine unklare Hand auf dem Knie. Mit der Hand in der Hüfte sieht man fünf Finger, schon die erste Zeichnung war brauchbar. `use_color_palette_correction` dabei weglassen, sonst bekommt das Hemd hautfarbene Flecken.
